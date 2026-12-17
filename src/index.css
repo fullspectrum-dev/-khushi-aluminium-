@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-frame: #17191A;
+  --color-bronze: #4A332B;
+  --color-alu: #C9CED0;
+  --color-alu-dark: #8E9699;
+  --color-wall: #EEF0EC;
+  --color-wall-deep: #E1E4DD;
+  --color-field: #5E8C3A;
+  --color-sign-red: #D3221C;
+  --color-sign-red-hover: #B51B16;
+  --color-sign-red-text: #B21B16;
+  --color-sign-yel: #E8DC2A;
+  --color-wa: #146B3A;
+  --color-wa-hover: #0F562E;
+  --color-ink: #17191A;
+  --color-ink-soft: #52595B;
+
+  --font-display: "Anek Devanagari Variable", "Anek Devanagari", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-body: "Mukta", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --ease-shutter: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-wall);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-wall);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem; /* 17px minimum on mobile */
+    line-height: 1.68;
+    letter-spacing: 0;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+
+  /* Ensure Devanagari matras are never clipped */
+  h1 {
+    line-height: 1.18;
+  }
+
+  h2,
+  h3 {
+    line-height: 1.24;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-sign-red);
+    outline-offset: 2px;
+  }
+
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    background: var(--color-frame);
+    color: #ffffff;
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    left: 0.75rem;
+    top: 0.75rem;
+  }
+}
+
+/* Custom utility for horizontal gallery strip scrollbar restraint */
+.track-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 206, 208, 0.45) #17191a;
+}
+
+.track-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.track-scroll::-webkit-scrollbar-track {
+  background: #17191a;
+}
+
+.track-scroll::-webkit-scrollbar-thumb {
+  background: rgba(201, 206, 208, 0.4);
+}
+
+/* Safe area padding for fixed mobile action bar */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

@@ -1,0 +1,6 @@
+{
+  "name": "खुशी एल्युमिनियम — Khushi Aluminium Fabrication & Glass House",
+  "description": "कोईनी बाजार, गोपालगंज में एल्युमिनियम दरवाजे, खिड़की, पार्टीशन, स्टील रेलिंग, ग्लास और फोटो फ्रेमिंग का काम।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
