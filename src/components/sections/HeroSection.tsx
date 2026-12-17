@@ -31,14 +31,14 @@ export function HeroSection({ locale }: { locale: Locale }) {
             <div className="mt-4 flex flex-wrap items-stretch gap-2.5 sm:mt-6 sm:gap-3">
               <a
                 href="#enquiry-section"
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[2px] bg-wa px-4 py-2.5 text-sm font-bold text-white no-underline transition-colors hover:bg-wa-hover sm:flex-none sm:px-6 sm:text-base"
+                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-wa px-4 py-2.5 text-sm font-bold text-white no-underline transition-colors hover:bg-wa-hover sm:flex-none sm:px-6 sm:text-base"
               >
                 <WhatsAppIcon size={18} className="shrink-0" />
                 <span>{copy.primaryCta}</span>
               </a>
               <a
                 href={buildTelHref(primary.id)}
-                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[2px] border-2 border-frame bg-transparent px-4 py-2.5 text-sm font-bold text-ink no-underline transition-colors hover:bg-frame hover:text-white sm:px-5 sm:text-base"
+                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border-2 border-frame bg-transparent px-4 py-2.5 text-sm font-bold text-ink no-underline transition-colors hover:bg-frame hover:text-white sm:px-5 sm:text-base"
               >
                 <PhoneIcon size={17} className="shrink-0" />
                 <span>{copy.secondaryCta}</span>

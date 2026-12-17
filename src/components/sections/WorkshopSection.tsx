@@ -31,7 +31,7 @@ export function WorkshopSection({ locale }: { locale: Locale }) {
 
           {/* Exact verbatim signboard trust statement */}
           <div className="lg:col-span-6">
-            <blockquote className="m-0 border border-frame/25 bg-[#F6F7F4] p-5 sm:p-6">
+            <blockquote className="m-0 border border-frame/25 bg-surface shadow-card p-5 sm:p-6">
               <p lang="hi" className="m-0 font-display text-lg font-semibold leading-[1.6] text-ink sm:text-xl">
                 “{BUSINESS.signboardStatement}”
               </p>

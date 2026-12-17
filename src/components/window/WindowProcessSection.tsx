@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import type { Locale } from '../../content/business.ts';
 import { getCopy } from '../../content/copy.ts';
 import { prefersReducedMotionOrLowPower } from '../../lib/motion.ts';
@@ -40,7 +41,8 @@ export function WindowProcessSection({ locale }: WindowProcessSectionProps) {
         ]);
         if (!active || !pinRef.current || !sectionRef.current) return;
         gsap.registerPlugin(ScrollTrigger);
-        setUseStatic(false);
+        // Commit now: ScrollTrigger must not measure the panel while it is still hidden.
+        flushSync(() => setUseStatic(false));
 
         // Wait one frame for the interactive pinned container layout to settle
         await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()));
@@ -145,9 +147,9 @@ export function WindowProcessSection({ locale }: WindowProcessSectionProps) {
                       key={stage.id}
                       viewBox="0 0 100 6"
                       preserveAspectRatio="none"
-                      className="h-1.5 flex-1 border border-frame/20 bg-wall-deep"
+                      className="h-1.5 flex-1 border border-frame/20 bg-wall-deep text-ink"
                     >
-                      <rect x="0" y="0" width={pct} height="6" fill="#17191A" />
+                      <rect x="0" y="0" width={pct} height="6" fill="currentColor" />
                     </svg>
                   );
                 })}
@@ -165,7 +167,7 @@ export function WindowProcessSection({ locale }: WindowProcessSectionProps) {
                         type="button"
                         onClick={() => setProgress(idx)}
                         aria-current={isCurrent ? 'step' : undefined}
-                        className={`flex min-h-12 w-full flex-col items-start justify-center rounded-[2px] px-2.5 py-2 text-left transition-colors lg:flex-row lg:items-baseline lg:justify-between lg:px-3 lg:py-4 ${
+                        className={`flex min-h-12 w-full flex-col items-start justify-center rounded-md px-2.5 py-2 text-left transition-colors lg:flex-row lg:items-baseline lg:justify-between lg:px-3 lg:py-4 ${
                           isCurrent
                             ? 'bg-frame text-white'
                             : 'bg-transparent text-ink-soft hover:bg-wall-deep hover:text-ink'
@@ -190,7 +192,7 @@ export function WindowProcessSection({ locale }: WindowProcessSectionProps) {
               </ol>
 
               {/* Active stage explanation */}
-              <div className="mt-4 min-h-[112px] border border-frame/15 bg-[#F6F7F4] p-4 sm:p-5">
+              <div className="mt-4 min-h-[112px] border border-frame/15 bg-surface shadow-card p-4 sm:p-5">
                 <p className="font-mono text-xs font-semibold tabular-nums text-sign-red-text">
                   {copy.stageLabel} {activeStage.index} / 04 - {activeStage.title}
                 </p>
@@ -217,7 +219,7 @@ export function WindowProcessSection({ locale }: WindowProcessSectionProps) {
           {copy.stages.map((stage, idx) => (
             <li
               key={stage.id}
-              className="flex flex-col border border-frame/20 bg-[#F6F7F4] p-4 sm:p-5"
+              className="flex flex-col border border-frame/20 bg-surface shadow-card p-4 sm:p-5"
             >
               <WindowProcessStage
                 progress={idx}

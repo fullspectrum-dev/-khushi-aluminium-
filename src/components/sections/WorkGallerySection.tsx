@@ -12,7 +12,7 @@ import { PhotoFrame } from '../ui/PhotoFrame.tsx';
 
 /**
  * The single full black (--color-frame) section on the home page so photos glow.
- * Photos scroll in an endless loop (1px every 10ms), pausing while hovered, focused or touched.
+ * Photos glide in an endless loop, pausing while hovered, focused or touched.
  */
 export function WorkGallerySection({ locale }: { locale: Locale }) {
   const copy = getCopy(locale).gallery;
@@ -28,15 +28,19 @@ export function WorkGallerySection({ locale }: { locale: Locale }) {
     const el = trackRef.current;
     if (!el || lightboxIndex !== null || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let pos = el.scrollLeft;
-    const timer = window.setInterval(() => {
-      if (pausedRef.current || performance.now() < holdUntilRef.current) return;
+    let last = performance.now();
+    let frame = window.requestAnimationFrame(function step(now) {
+      frame = window.requestAnimationFrame(step);
+      const elapsed = Math.min(now - last, 50); // no jump after a background tab
+      last = now;
+      if (pausedRef.current || now < holdUntilRef.current) return;
       // The list is rendered twice, so jumping back by one list width is invisible.
       const loop = (el.children[featured.length] as HTMLElement).offsetLeft - (el.children[0] as HTMLElement).offsetLeft;
       if (Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft; // the visitor scrolled
-      pos = (pos + 1) % loop;
+      pos = (pos + elapsed * 0.08) % loop; // 80px per second
       el.scrollLeft = pos;
-    }, 10);
-    return () => window.clearInterval(timer);
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, [lightboxIndex, featured.length]);
 
   const scrollTrack = (direction: -1 | 1) => {
@@ -70,7 +74,7 @@ export function WorkGallerySection({ locale }: { locale: Locale }) {
               type="button"
               onClick={() => scrollTrack(-1)}
               aria-label={copy.prevLabel}
-              className="hidden h-12 w-12 items-center justify-center rounded-[2px] border border-alu/35 text-white transition-colors hover:border-white hover:bg-white/10 md:inline-flex"
+              className="hidden h-12 w-12 items-center justify-center rounded-md border border-alu/35 text-white transition-colors hover:border-white hover:bg-white/10 md:inline-flex"
             >
               <ArrowLeftIcon size={18} />
             </button>
@@ -78,13 +82,13 @@ export function WorkGallerySection({ locale }: { locale: Locale }) {
               type="button"
               onClick={() => scrollTrack(1)}
               aria-label={copy.nextLabel}
-              className="hidden h-12 w-12 items-center justify-center rounded-[2px] border border-alu/35 text-white transition-colors hover:border-white hover:bg-white/10 md:inline-flex"
+              className="hidden h-12 w-12 items-center justify-center rounded-md border border-alu/35 text-white transition-colors hover:border-white hover:bg-white/10 md:inline-flex"
             >
               <ArrowRightIcon size={18} />
             </button>
             <AppLink
               href={workPath(locale)}
-              className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-[2px] border border-sign-yel/80 px-4 text-sm font-semibold text-sign-yel no-underline transition-colors hover:bg-sign-yel hover:text-frame"
+              className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-md border border-sign-yel/80 px-4 text-sm font-semibold text-sign-yel no-underline transition-colors hover:bg-sign-yel hover:text-frame"
             >
               <span>{copy.viewAll}</span>
               <ArrowRightIcon size={16} />

@@ -37,7 +37,7 @@ export function Footer({ locale }: { locale: Locale }) {
                   <span className="font-medium text-white">{person.name[locale]}:</span>
                   <a
                     href={buildTelHref(person.id)}
-                    className="font-mono tabular-nums text-alu underline-offset-4 hover:text-white hover:underline"
+                    className="inline-flex min-h-11 items-center font-mono tabular-nums text-alu underline-offset-4 hover:text-white hover:underline"
                   >
                     {person.phoneDisplay}
                   </a>
@@ -59,6 +59,20 @@ export function Footer({ locale }: { locale: Locale }) {
                     className="text-alu no-underline underline-offset-4 hover:text-white hover:underline"
                   >
                     {copy.services.items[svc.slug].name}
+                  </AppLink>
+                </li>
+              ))}
+              {/* No service pages for these two, so they link to the uPVC section and contact page. */}
+              {[
+                { href: `${homePath(locale)}#upvc`, name: locale === 'hi' ? 'uPVC दरवाजे और खिड़की' : 'uPVC doors and windows' },
+                { href: contactPath(locale), name: locale === 'hi' ? 'फाइबर का काम' : 'Fiber work' },
+              ].map((item) => (
+                <li key={item.href}>
+                  <AppLink
+                    href={item.href}
+                    className="text-alu no-underline underline-offset-4 hover:text-white hover:underline"
+                  >
+                    {item.name}
                   </AppLink>
                 </li>
               ))}
@@ -100,7 +114,7 @@ export function Footer({ locale }: { locale: Locale }) {
                   href={BUSINESS.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-alu no-underline underline-offset-4 hover:text-white hover:underline"
+                  className="inline-flex min-h-11 items-center inline-flex items-center gap-1 text-alu no-underline underline-offset-4 hover:text-white hover:underline"
                 >
                   <span>{copy.footer.facebookLink}</span>
                   <ArrowUpRightIcon size={14} />
@@ -117,6 +131,19 @@ export function Footer({ locale }: { locale: Locale }) {
           <p className="m-0">{copy.footer.rights}</p>
         </div>
       </div>
+      {/* Oversized faded wordmark */}
+      <svg aria-hidden="true" viewBox="0 0 1000 270" className="mx-auto block w-full max-w-6xl select-none px-4 pb-4 font-display font-extrabold">
+        <defs>
+          <linearGradient id="wordmark-fade" x1="0" y1="0" x2="0" y2="270" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#C9CED0" stopOpacity="0.32" />
+            <stop offset="1" stopColor="#C9CED0" stopOpacity="0.07" />
+          </linearGradient>
+        </defs>
+        <g fill="url(#wordmark-fade)" textAnchor="middle">
+          <text x="500" y="112" fontSize="128" textLength="990" lengthAdjust="spacingAndGlyphs">Khushi Aluminium</text>
+          <text x="500" y="244" fontSize="136" textLength="990" lengthAdjust="spacingAndGlyphs">Koini Bazar</text>
+        </g>
+      </svg>
       {/* Spacer so the fixed 48px mobile bottom bar never covers footer text */}
       <div className="h-14 md:hidden" aria-hidden="true" />
     </footer>

@@ -31,7 +31,7 @@ for (const { file, size } of iconSizes) {
 
 // 1200x630 Open Graph share card grounded in the window + signboard palette
 const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
-  <rect width="1200" height="630" fill="#EEF0EC"/>
+  <rect width="1200" height="630" fill="#F7F5F1"/>
   <!-- Outer double-track border -->
   <rect x="28" y="28" width="1144" height="574" fill="none" stroke="#17191A" stroke-width="4"/>
   <rect x="38" y="38" width="1124" height="554" fill="none" stroke="#17191A" stroke-width="1.5" stroke-opacity="0.45"/>
@@ -87,7 +87,7 @@ const manifest = {
   short_name: 'Khushi Aluminium',
   start_url: '/',
   display: 'standalone',
-  background_color: '#EEF0EC',
+  background_color: '#F7F5F1',
   theme_color: '#17191A',
   icons: [
     { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },

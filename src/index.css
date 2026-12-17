@@ -1,27 +1,51 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --color-frame: #17191A;
+  --color-frame: #14181B;
   --color-bronze: #4A332B;
   --color-alu: #C9CED0;
   --color-alu-dark: #8E9699;
-  --color-wall: #EEF0EC;
-  --color-wall-deep: #E1E4DD;
+  --color-wall: #F7F5F1;
+  --color-wall-deep: #EDEAE3;
   --color-field: #5E8C3A;
   --color-sign-red: #D3221C;
   --color-sign-red-hover: #B51B16;
   --color-sign-red-text: #B21B16;
-  --color-sign-yel: #E8DC2A;
-  --color-wa: #146B3A;
-  --color-wa-hover: #0F562E;
-  --color-ink: #17191A;
-  --color-ink-soft: #52595B;
+  --color-sign-yel: #F5D90A;
+  --color-wa: #0F6B37;
+  --color-wa-hover: #0B552B;
+  --color-surface: #FFFFFF;
+  --shadow-card: 0 1px 2px rgb(20 24 27 / 0.06), 0 8px 24px -12px rgb(20 24 27 / 0.18);
+  --color-ink: #14181B;
+  --color-ink-soft: #474E52;
 
   --font-display: "Anek Devanagari Variable", "Anek Devanagari", "Noto Sans Devanagari", system-ui, sans-serif;
   --font-body: "Mukta", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --ease-shutter: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dark mode: flip the page colours. "frame" stays dark because it also fills the dark panels. */
+html.dark {
+  color-scheme: dark;
+  --color-wall: #0E1012;
+  --color-wall-deep: #1C2023;
+  --color-surface: #171A1D;
+  --color-ink: #F1F2F0;
+  --color-ink-soft: #AEB5B9;
+  --color-sign-red-text: #FF6F67;
+}
+
+html.dark [class*="border-frame/"],
+html.dark [class*="divide-frame/"] > * {
+  border-color: rgb(255 255 255 / 0.16);
+}
+
+html.dark .bg-white:not(img) {
+  background-color: var(--color-surface);
 }
 
 @layer base {
@@ -32,6 +56,28 @@
     font-size: 16px;
     scroll-behavior: smooth;
     overflow-x: clip;
+  }
+
+  /* Large monitors and TVs: scale the whole rem-based layout instead of leaving it tiny. */
+  @media (min-width: 1800px) {
+    html {
+      font-size: 18px;
+    }
+  }
+
+  @media (min-width: 2400px) {
+    html {
+      font-size: 21px;
+    }
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
   }
 
   @media (prefers-reduced-motion: reduce) {

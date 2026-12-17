@@ -23,7 +23,7 @@ export const PHOTO_MANIFEST: Record<string, PhotoManifestEntry> = {
     "widths": [
       480
     ],
-    "blurDataUrl": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwAwCdASoUAA0APt1apkyopSOiMAgBEBuJYwDE2B6XUufKAdxlgXwAAP1rfsk+UcF32O6JEq3aOWq6+E7wS0cTdyHkr4CRTu+xYS/Wydmv31XY3q3ssAbYI+kNPbFhxlFAX3kuQ7Q4+Md7C9qUjGyTYS6QAA=="
+    "blurDataUrl": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQAwCdASoUAA0APt1cpkyopSOiMAgBEBuJQBibBEArRVugiBsD0BAA/Wt+yT5MKJqU7HaJqE9W2kWv4sVP47p+i92INENGid1b+/qeffx3IYNtHWwtuqiWzMcfc6CBrcbtZ9u15JJUPHZaRWIro2e0EJ5JwAAA"
   },
   "window-kitchen": {
     "id": "window-kitchen",
@@ -35,7 +35,7 @@ export const PHOTO_MANIFEST: Record<string, PhotoManifestEntry> = {
       480,
       800
     ],
-    "blurDataUrl": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACwAwCdASoUAA8APt1apkyopSOiMAgBEBuJZQAAXrVZzm+Q+fUkAADyey+gyG/8JIrytUx8jNdjnQF7zXWKZDjR7Myll3yLXHtTthGK17ILsGgvzggiRV/09NrwxHkcST6wgwITbMrEfzecwXxugDTRSM0CTAAA"
+    "blurDataUrl": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoUAA8APt1apkyopSOiMAgBEBuJZQC7ACBjuwMFFRMybYZjgADyey+1g8JLs0H0aQ7lgnU9HdqDVnShEv0yWxBjr1nfkWfL0tDcszKXV4PUur6giRf9mHo3e5uVkUj2l0sXgRH4p3OyH7MIzueAAA=="
   },
   "window-three-panel": {
     "id": "window-three-panel",
@@ -46,7 +46,7 @@ export const PHOTO_MANIFEST: Record<string, PhotoManifestEntry> = {
     "widths": [
       480
     ],
-    "blurDataUrl": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADQBACdASoUABsAPt1irE8opaSiKAqpEBuJYwCo9AtT/B3nvWBcd8o0HjN531iZAADskgVFc2K4NGeJ9ZyqP+s4qJwJj5kSDDyNWvdoYx6Ii37tSIgsLi22Uni0FuYLk6bjaz5N0GFOb9DS1CyML90G5nl/DmLyiCWYdhUKr4lf1aetIhB2vFNzcS5gWY2YVRbPYXA0VTAAAA=="
+    "blurDataUrl": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAQBQCdASoUABsAPt1irU6opaSiKAqpEBuJYwCdMwBBE+uS/ehORxYhSk/TCaAyt6oAAOySBY3WIpFyYlabVOAcvVNeat2otZj2JNbzqpczAu2HFSnF4AtZ0f94hXLpYwJz2XGAhh5dVXidJgz53wB7Y2ELYPlxwwKDgFx66PvTp3XLlnUB70BVc7SEf9EEJcgwgl10VvOIuxHFgmQAAA=="
   },
   "window-brown-grille": {
     "id": "window-brown-grille",
@@ -57,7 +57,7 @@ export const PHOTO_MANIFEST: Record<string, PhotoManifestEntry> = {
     "widths": [
       480
     ],
-    "blurDataUrl": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAAAQBQCdASoUABsAPt1iq08opaQiKAqpEBuJQBdgAWjchgpgI9AdJxeDgtB2gHR5uQ+gAPE5mby4Pc8FqYOLdbF5pkYG1AsFp3DTIbh78MBQOCtRzQUr8ddF10Jgc59FaiyF1QSXlmAAA9xWtl5WR0f3E+28SVk2HX//SeZwXWE1APqpw4Hta6MN04dKhvO4NlGzCuBNXl35jmdkRNl2ByWeSK7UOw4bkMTgcEPA+ELSUuxdWLWNmrEQcnxh2u7cJSJnFNhy/HHjCN8QIAA="
+    "blurDataUrl": "data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAAAQBQCdASoUABsAPt1irE8opaQiKAqpEBuJQBdkGxAgVH/s6cmpqDhEkQAomiPZs5uAAMo24rNOEPPC2SifxSWnNGc3T7rnpW5n5+wJGDgzqEtUCd4uEvQHaBrnLbPxkUbjzV1d9xlwwydESNRZ9zWz8VH5n8vQR5D4SwQ/epCPHtf7yL/q443lyyewd77w+hNoXKje58sriLXij2bNkt5X9AiTfmuengoSN8kCHFAmJ1OpYVVHZgIVV+vMlBJE7CoqEi16fDQ4IN/kMjHTTcAA"
   },
   "window-arch-grille": {
     "id": "window-arch-grille",
@@ -68,7 +68,7 @@ export const PHOTO_MANIFEST: Record<string, PhotoManifestEntry> = {
     "widths": [
       480
     ],
-    "blurDataUrl": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAABQBQCdASoUABsAPt1iqk8opaOiKAqpEBuJYwDA3A67fFDv2QMaCM2yu9oZUx9w8eJ54AAA/tS2X0it76BBRnR0mbNUVEBn2kDCIPfsE/3o1iudlQ9Ud9kjtCwmUw2ZMGCx2Vc1BW5pfiVGBuPmdbaORfZ3m3bXIbf0myjZrSfc7yiouU1xO40iLN6qfOP3DlbnUXs5eN4BaRpVTFxX6KwwMTSaABKksiuqdHy4OgVtRzojOzVwAA=="
+    "blurDataUrl": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAABwBQCdASoUABsAPt1iqk8opSOiKAqpEBuJYwC7AA36jeNlY4AX0H5mZ7T8nEdfd4IVWGbAAP7fwjvvyWhxfVAhWiR8bXejK9IrU0nu6xoPX65kCC59M1LDX1YYZDrY8q36eGkUDeBBQ0Y1X+ecUZGNRBoBNN/u46kyhVVX0om8YTxxdiEtev8YRCretmTj9w5W51F7OXjZfNoFOOVcKHnA1LczxI8cX6abARfcqRDp1ZDGfh0HYAAA"
   },
   "window-arch-black": {
     "id": "window-arch-black",
@@ -80,7 +80,7 @@ export const PHOTO_MANIFEST: Record<string, PhotoManifestEntry> = {
       480,
       800
     ],
-    "blurDataUrl": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACQAwCdASoUAA8APt1apkyopSOiMAgBEBuJZwCsAB6Qes8RXdFAAP7Y/XsXmwVgjMDHMQoiu6AYoy64lrlCXEzshEJNVWPa/Hpglj6aAzcbPJjnqY1rxyD8JaTs0ajZ9SzS+V0RcLcHW5MCBQAAAA=="
+    "blurDataUrl": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACQAwCdASoUAA8APt1apkyopSOiMAgBEBuJZQCdAB6LVTaTBa6gAP7Y/XtErn4S6G5LdnMRjMw8IU+DrVh8aEvA/ZCIPcRnxgw6Ha1LLbn2kMATejmpwUofToNxfVdHg/4X405XRFwtwddeuHVVE/AA"
   },
   "door-new": {
     "id": "door-new",
@@ -91,7 +91,7 @@ export const PHOTO_MANIFEST: Record<string, PhotoManifestEntry> = {
     "widths": [
       480
     ],
-    "blurDataUrl": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAADQBQCdASoUABsAPt1iqk+opaOiKAqpEBuJQBdkFUcKXAKY2yh5Gi+euZRsA2jbWc9zQWD4AUAAAP04ljQqjy2RW3Yjkyldue7LAdG4qU885ecV73f7N9ZStkyy3MZmL9jmo2NG2DjYEXkzs9ho+1YMAawZpn0CiIOzRP+J9yRzEPWqF9d912QO/JgtshJAInLvepKknXWxsyPI8+UQeIooLxhpC89N1MW4n0pB4Qdm4yAzuxzAIwWGKULIbhp8Y3BFnd+faRSWOYHaCjmBnbXdoiEpr0QOGwgjhg8AAAA="
+    "blurDataUrl": "data:image/webp;base64,UklGRvYAAABXRUJQVlA4IOoAAABwBgCdASoUABsAPt1iqk+opaOiKAqpEBuJQBahGQ8TNgHeZYbTeqMJBI2K4DDP/MzJyC7WzmJmNhmnanoA+kVI3hiJUSUtw04NcC/6D73Vw6vc56uQS4VRawHRYlyd6xMqUdOALsJFnZlxebDesWlVZ5qDJPg6LymMqp9cB0xZVRfxOz189sTa4FHUSlshd+muWRZWpTyNnyIirEizr8yx5DxH/vwVjmaE+EOWkZdWk7BrVSvuOnDRdCSNiz4ViHuG0uCHBpg9TFKFysOAySS97uB0qbhY8/BAbWCGLfQF4jXwgbtbBOAAAAA="
   },
   "door-brown": {
     "id": "door-brown",
@@ -102,7 +102,7 @@ export const PHOTO_MANIFEST: Record<string, PhotoManifestEntry> = {
     "widths": [
       480
     ],
-    "blurDataUrl": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADQBACdASoUABsAPt1cp06opKMiMBgIARAbiWMAsOwQ7/fqCtSaOXmOmoHM1W6b4AD+64V1m3DNCRV6s/HKE9UyLaCvekTO1lOPEyiGSUxXUG96lb/nDUR8UKVnZiT934HNxPj6pQ1C5IQqh55OxtoF8xzdHirqMsB0r6F+uHOaP0NZvNWRlc9NV+BU1+2m9/51EEC4hpgeBkYA"
+    "blurDataUrl": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADQBACdASoUABsAPt1epk6opKMiMBgIARAbiWMAAC6NwjnMdnW6PcFKQFN34IbjgAD+7jVlTMzrtzrg0YyXpMt6kyB5ELe+uWTgxTk4Yoj3A5rwtjW9HpHRCbNAjD6e4+1S60fD8XkiaJ1ifH1ShqFw/E38/wxe1U60Z/1PiZ6hqkXMG4vw9wIYMFKjjUWygPWwosBBi4yR6MUQyO/FrNYQAAA="
   },
   "door-floral": {
     "id": "door-floral",
@@ -113,7 +113,7 @@ export const PHOTO_MANIFEST: Record<string, PhotoManifestEntry> = {
     "widths": [
       480
     ],
-    "blurDataUrl": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAABwBQCdASoUABsAPt1irE8opaSiKAqpEBuJZgCzmult/8A/LM91IoBEi1/LRbZySx/rRxQOAP6iOH6Tm0e8HIXBjHLv/EA/tn3ttv8bHuzznAn3lX+/QAyg4nMoVkA8X5jBDLBQws0zgfi8MDyK8oZH8EShfyUXrnNyn+nJoiHFgZ346KM/sHXgwziq/iG6ntmQEirBPZhiCh15KIAnLLLA+YKexagRrQ1fQjXZlkv2kFYY1aa2eVuTV3Kp1GiQgjs+h5OIsJb/fv/rtcSqR5Q/bXAoJm7jBVCNqG0jaAA="
+    "blurDataUrl": "data:image/webp;base64,UklGRvgAAABXRUJQVlA4IOwAAADQBQCdASoUABsAPt1iq08opSQiKAqpEBuJaAC+Wf/jedcLJk/OSjs11o5L6zEphNGEdsW0DDPgAP7NV0dviHWjWYHebz7s8RZcU/hSrXsBNIq+ngul5/Zbea8AjNFjsnapBUBwrbEdMHLcNT2KRJdoU3wUsVkM8330vTw3g7psCZ380lUvp3lUDfxjTqWg1ZjttbQY9sCAzzcy04ZF4WiNgTTKNSe382csXdicfZR6Ja4Hht2I4yjSw7vQQbr/DTWgh+YsIqnOF6oZv/U/UHk9uQ6/N57/dS54QE3PRDS4tOcSg13jFTJSx/8AAA=="
   },
   "cupboard-wood": {
     "id": "cupboard-wood",
@@ -125,7 +125,7 @@ export const PHOTO_MANIFEST: Record<string, PhotoManifestEntry> = {
       480,
       800
     ],
-    "blurDataUrl": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABQBACdASoUAA8APt1apkyopSOiMAgBEBuJbACxGwABpW98/Mr3gHM+5vAeAP7SGCxzZsut7Vsp0m6RGC7qEDdi50Qm3lt8peHVQwWnAs+8UjZc1C0UV8y2yB85OzK1hY9UJn9hfbYJOr+7T2AoULzmQx8QxABvgeJwwlbRuy2F2gHe+a6gMfWSYd/q9SztXniSjpYggAA="
+    "blurDataUrl": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBACdASoUAA8APt1apkyopSOiMAgBEBuJbACdMoBOABhCyG799iWYZCQAAP7qPLzSynxZtxP/i35dxKPiWdPVvBEBR2UpdbEZH7fkNN2C10XhHXuLm9uo8pvIIQh6jyX8Tt0HM4Q09FKp/FMRWLMFkrDC0GGNiWTvrcT4fgTNvzzQbVN9GDxOq7BYh4/j5Z5dLFchfXzQKHYWOfxCLoAA"
   },
   "sliding-shutters": {
     "id": "sliding-shutters",
@@ -137,7 +137,7 @@ export const PHOTO_MANIFEST: Record<string, PhotoManifestEntry> = {
       480,
       800
     ],
-    "blurDataUrl": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQAwCdASoUAA8APt1apkyopSOiMAgBEBuJZgCdABcVjDavlwXhogAA/odE8BMNpsnuCrXYpTh7NQGvLWvF1OUL/8l7++wYJe4RTQYLipFLe8xbwY82we3QxF4DW9ItVt738C6kTvc2LNiJSeZZLfl3a6Q56tFp/o0Fb4AA"
+    "blurDataUrl": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQAwCdASoUAA8APt1apkyopSOiMAgBEBuJagCdABe9xVgO/GN1CwAA/odE9PfRvt6EH8vM+zWPidrPsHGiD685m/8z4E6+SIHaC5yPadZ7qkIMw0f7TE9IgmG2fLn/KHj/n0MUKzmwd006+eXCOI3dCwAgv97EIFN69YAA"
   },
   "glass-sliding-door": {
     "id": "glass-sliding-door",
@@ -148,7 +148,7 @@ export const PHOTO_MANIFEST: Record<string, PhotoManifestEntry> = {
     "widths": [
       480
     ],
-    "blurDataUrl": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBQCdASoUABsAPt1irE8opaQiKAqpEBuJYwC+TbJAuct5YiHLXJYl/Rk28Zk9GAMFrqPDTAD0/w6/61qfMOnNGPIaaklMQ7BtFngZ238lSGnMe35gTCTjXY0xNxVfjDKZgthi/ZVaVQksFI2YF3zqMHNod0VWIkapxeaomS+kZ3xBEenD0kXPnzU2EsWX/M+j+xvTlRSVTXp3lH6VvR+QwwLCKhQCAAA="
+    "blurDataUrl": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAABwBQCdASoUABsAPt1aqU6opKOiMBgIARAbiWMAwoAPQx3yFgkyzLjp9gchpllYkzGIGJOgAPuRcJUxV3YxH3olDoONYuMlnWM7LXeLcCxeOBtPFDIGTCiMJs/9GLhEJI1mrvc5c/DWxBYx+3+Fm6i3HA6u9qOfl7lTuLZbSjv9RbC24qbA6/KMMdZsiXfN4yifNtUDAt53UDQ5CG4GHlFW3ndwQzNgr07UJLytyJJubOOAAAA="
   },
   "railing-welding": {
     "id": "railing-welding",
@@ -159,7 +159,7 @@ export const PHOTO_MANIFEST: Record<string, PhotoManifestEntry> = {
     "widths": [
       352
     ],
-    "blurDataUrl": "data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAAAQBQCdASoUABoAPt1kqk8opaOiKAqpEBuJZgC/OAymB/3PrqOQRm2qphr97IkK5dlYAP4mWjpwSSkezkXizKuEiemztXY4eyZHM+ioMX34/rYXqYFsVfAzZ+CzBfuyYXUOHoa5m5ks/yNQ8CS57j+OdgXsqSOY2YhyG7X2GO1r3f5kTQXnH7fyFvfY0tL9j5D5zIxuTr07P8xfajNVFkMHFXj+rxSBdbEudFvdmHAfVJcPwnEXY1KXL/QwTMuc2wCKzmsrD3+cjatYGnSyRKk36oATN+SIAAA="
+    "blurDataUrl": "data:image/webp;base64,UklGRvwAAABXRUJQVlA4IPAAAABwBQCdASoUABsAPt1iq08opaQiKAqpEBuJZADA4AgAe+i1onPicmaZNvjdi6k++pe3dktAAP5997CrqIztD7Q/48ci8QULV3iJbTIO99igpon4oJqI+35iWr4ESAukafvuGJnQiwMh22Yoh/5G0S0TPSkIedXdPRviPLvXnIf5svTkKHoQRinE5YBT+NtkZCh1Wawi3hrx6BPtSWxzw7WR9X3Pjf8U9LJtR9VyqkDsDV5Au6bWkEoxKxcmDYNQ8AQGBhWLXrCyE8ZM2mmQ4Sg1ye0HZjtrgGQvimGOPt9iAXXZAd2L5G4k7I8tTteTYAA="
   },
   "mesh-frames": {
     "id": "mesh-frames",
@@ -170,7 +170,7 @@ export const PHOTO_MANIFEST: Record<string, PhotoManifestEntry> = {
     "widths": [
       480
     ],
-    "blurDataUrl": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAAAQBgCdASoUABsAPt1kp02opaOiMBgIARAbiWoAnTKDPKtJZLBjGi7E+Vbcbf6xLYmziVPBBCREc8AA/td+CUiXI1Z+XWDLqhS6eTj9IP7SDL09IagF/CSKjkltrUfQXgmLPRr/aGWE4qEf5y+4FbNvvXIOndYEKIA7hMwxZKoPJ6IBvZOtteGZ1tlsuToDcN8kE07O0X5ze404iyrWv0GYHIeUZCXIYv2YNvuoLmjBmg7MShq89k41RhuPfhxEt0X23Q6qczw+LLWTpvvHEUvZOASB1CErQxImekEn3AA="
+    "blurDataUrl": "data:image/webp;base64,UklGRvQAAABXRUJQVlA4IOgAAAAQBgCdASoUABsAPt1kpk2opaOiMBgIARAbiWwAnTLiNtNIxMjmhvIYyT0rA7UPPwQFlyL6F2uqBzwA/tgXoZgfL75kSV4iQZ6jJBhdCy79YaJ5wdwvO21rktYUwxKFL2FWRlc3ydQ8yiYZw8e8wr2AcWH97iBwPwiKyZLcxgdO3I38KLw4ed2cNStskeFLb8atIQ9RwKWgMaegip1tPcf+7+KrmDo8sS4lyTcspimaYdGtQZ1OKt4jAIcTEF4agY29ZAtVm6GQriNr6J3g6hfgYusyeveXM1UJyx4EqSZhmBXgiHD7AAAA"
   },
   "sections-brown": {
     "id": "sections-brown",
@@ -181,7 +181,7 @@ export const PHOTO_MANIFEST: Record<string, PhotoManifestEntry> = {
     "widths": [
       480
     ],
-    "blurDataUrl": "data:image/webp;base64,UklGRiABAABXRUJQVlA4IBQBAAAwBgCdASoUABsAPt1irU8opaSiKAqpEBuJZgCdMoHhGG+rjiY/iuwSdFRDMDiahfPvis5VgAd6LuvAAP0f85+4km1us+5O/QTLGWhaEY0eW/PC4WfOzAN7VcOdXI1zlHFbdg2ehBtAMaz95tjuo0cUu7u2tw2vq8LcGf03B60GxNY5pSY+y7EGBjqCrb2cED3EjhLBMCosgaI+eQ2PbMN2JZw5LrlLhso3icK4OpHV1v3mTATubcO3YPVQFtSuICB9HEwJCNSdIvJQXC+8oizFu10DACBrAARcKQDjXEUgD4BgjkTlLq9Vi5PJDePQKN6dBuZJRknxiqHIuMDuSd6q/CGDhMABLzvffk0k/4/+85HXZgA="
+    "blurDataUrl": "data:image/webp;base64,UklGRiQBAABXRUJQVlA4IBgBAAAQBgCdASoUABsAPt1cqU6opKOiMBgIARAbiWoAnTKDMPGS0FcFOrXjPtDMw0vBWeVtaBgdOFd7w4AA/hXIN9ZtcTcIgOYn64CDAMJi9oAyq8k/ilfBhdwOKpSCsm6ZMb7yiHvhZSmc9jrRs+z5TlvqXLvgae7lda2j5Vs9Fhz33uwHUS+TMk9wCkCp6ppqlkiNWrwVcHUzU6Nz9R0Trg2yYtUl/L38gKtUy0RGRUxH7UCQjZ889TY88UnJTX7kBvwPbgSvp00i/qKTFVfh5SUP/C1yq6QmCT9+kAQ+CrqbttdxEK7eCF8KGBDYsfp5/6KLk8Lz4MUZAiRoNMIEBHMNkhlOmrrJ90wv1An/c5vjjG/7nJlQIgAA"
   },
   "sections-bench": {
     "id": "sections-bench",
@@ -195,7 +195,7 @@ export const PHOTO_MANIFEST: Record<string, PhotoManifestEntry> = {
       1200,
       1800
     ],
-    "blurDataUrl": "data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAAAQBgCdASoUABsAPt1kp1AopSMiqAqpEBuJZAC/PazR/4WWVsoDXKgY8H7ZWSMYenxO/KVDlndvVwAA/tmlapBDpHJmY5oGlnsSRGkmah/HxxfO7ODME+/fIcLxW8fcxA6oQ9bk++jgB1WSf5SCHI8E55PDwTESKhSb10enL87I4McETXjmKzOWldxn65Nh+fvRn9kyA3t8G0uJpQRSY03ZuPSrzsjhjvGz5Freg5fT2+RncVIDCx6vbW5dqpJMb41b9h1pN4QLvENQjEN7KKPFY2v9ghM6H8cNeptLgAAAAA=="
+    "blurDataUrl": "data:image/webp;base64,UklGRv4AAABXRUJQVlA4IPIAAADwBQCdASoUABsAPt1kqE+opSOiKAqpEBuJZAC1GyG6gKoONII9x9uDzONhtSNRVVJEWJ/X4pUpAAD+6QY70RQF6VNm5Uvn91EMxh5S2SFpr+xntPYGC5R1BhNIE4eqUXw5IasMySYCEI8aa4wJOisuOU0gggflaZfKgsnqcsemeuFun4eB0tNtxawqRTSTPN65KEaGw//ihqWYUa3GZWcuekxkzp7ohqtjKeARU+L+vxtjo2rWL+tw/UjJK73fCAHbFEPNxWbd+sZafX/xq+ewhOE4UtmRLLfzGLis+zSRPXCk2aB0mHK9ZoYJ469Z2+AAAA=="
   },
   "window-workshop": {
     "id": "window-workshop",
@@ -206,7 +206,7 @@ export const PHOTO_MANIFEST: Record<string, PhotoManifestEntry> = {
     "widths": [
       480
     ],
-    "blurDataUrl": "data:image/webp;base64,UklGRhYBAABXRUJQVlA4IAoBAACQBwCdASoUABsAPt1ip04opaOiMBgIARAbiWwAnTKEeZj99bvo6vHqAwv/TKzspTP6TOCUYbgArnkd/ce3k/4X7mmjeAAAyWimk0kvUlZqrQRKp7hVhcAC6aO3Sc05cGBPcALeBN7nxDoiM5e1p+o1wNgkdCeNRFmd6pYX83rudCLp1Yhz0DRp4+O9DCCmRKAjtQ4gWWSp172BkTgV4iM/aYG13X/aj4Jq2QuRVP+bCRy7zXWSPvNfjzMxa5mg10tsOx8AjRI8YijKSEhAMVHNrAvftVhvuMBApqFXS7NsirTZHAMMcpB2JQZTFAPz7kSeaWLSjx2Uoz+e5LkdKtZptoEv8h0hCb4iAA=="
+    "blurDataUrl": "data:image/webp;base64,UklGRigBAABXRUJQVlA4IBwBAAAQBwCdASoUABsAPt1epkyopSOiMAgBEBuJbACdMoR10tHr8W/BppJHgCvvGJekmiud07Po1gxqpnFTG/D0TubAAADwMbAgm3ZbcgKCWmNTklNN7SKxASX8v12ESuttzJp4U0RMMpvyNTMX07t2sTSchxA6MdCeNYvblqeF9p1eP5KOnG21BH3lWiYT6euoRDAMtDYGyYwhrpAAfSx6yhuYPnoD7xnEMb8AchLT+TH6xEHr7huVENPU/sgWt4fr/6joRdidAICJ/AHO649NfAoLf71q8KpFFaKuHNphIdc/VnzrJNwiEKPcC9ZR3cSlJ52GL4G5J8BuKK4lo+0N6FG6sQCbFYlXsVbziUpVVb8uEdb9GlXLnT+tBQAAAA=="
   },
   "cutting-saw": {
     "id": "cutting-saw",
@@ -217,7 +217,7 @@ export const PHOTO_MANIFEST: Record<string, PhotoManifestEntry> = {
     "widths": [
       480
     ],
-    "blurDataUrl": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAADQBACdASoUAA4APt1apkyopSOiMAgBEBuJZgCdLoB+AEsAeTcBO0FZfCuhpkJ9QAD+2B8tnHBRbnqaeg8KnJq6FhXLbJhn88f9+9BZosGOu5Zt/s5+CiCIeGRmGHBdXBrvLMrfZ0QfmiZrjfMiz/wsqWNdztSlpb+qjffReV/Xp5QwzUC86zViaHV06myL3ZoYa5pjiQaRbNPNDWlLynqHXu2naiKDm2/x6moesGw6ngAA"
+    "blurDataUrl": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAACwBACdASoUAA4APt1apkyopSOiMAgBEBuJaACdLoB+AEsA/qoCGs62zK0JjGQAAP7YUcMMrzBxT9/RSO828cyLg1j0IdnNYVDCyK2qYZ0QqZSZgFeK41QzsqkvCQid9YIjDXlgyneowhUx2q6KthSeaBHclCK0N7NBhOFG0/WkFFpznrlQ2Y+gND8dOIgzY9TvT4BZYCvMtabHZuxyxFs3z31L5JNT/eNTidUzXurHlWNvIds9gAAA"
   },
   "delivery": {
     "id": "delivery",
@@ -228,7 +228,7 @@ export const PHOTO_MANIFEST: Record<string, PhotoManifestEntry> = {
     "widths": [
       480
     ],
-    "blurDataUrl": "data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAABwBQCdASoUABsAPt1kqU+opaOiKAqpEBuJYwDFC2QA4bTUBWWauMnokPSUmDiNDSV7uBUAAP7uFL7eropnrh8W11W61ZFm+4mTjtmssgWpxFyXd3w3Zdsy8qeNwDdol0Ml1tRRqbiueqWjTVlvgVUeKbx+XIyjVvnCdH7bKWPIwH6VAf+nYNITvyjM6DtckV9I17RdUwih6efEdHgBTjjd0B9SHE4DwHlWVWbiWPGNZjWpkYSeFvFfBATX4EF7GwFssvhKQ8fWvx/7h4Mycr/haYbyt+FAnK9tAAAA"
+    "blurDataUrl": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAACwBQCdASoUABsAPt1kqU+opaOiKAqpEBuJYwC32UwqdrfUMtsKN6c7hTPupCw2JzO7lq4G8s4A/u4Ut+Ri2cMg4bEUE9kubu7jdpAhO3EVdt87ICmY+elKxmYCAOMrSah2RPUxao95i/SizOb4YwD2R0t6PHaxS/479K905oq6D9JJEix6i5AaKiu6bGt42Z4U8WhNYeRlnEZ4M2rcV/2GurbcxtISHlBORFoJXeOntv3CBm0gojUKdAGAtIYQYnZQX5nkAwlxC+fwHuZH40VWM5Hg2Kprdi4LvXAAAAA="
   },
   "shopfront": {
     "id": "shopfront",
@@ -240,6 +240,6 @@ export const PHOTO_MANIFEST: Record<string, PhotoManifestEntry> = {
       480,
       800
     ],
-    "blurDataUrl": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAQBACdASoUAA0APt1apkyopSOiMAgBEBuJZACdACMCm15YtxtwrCQRqAD+owepOa5A6YKGnO6ToCG2+dMg9vonq4noIyV85Eiuh63IuWBJ7q3/4I3bC+gQ0QzeSMZJuwAHIu/E64h6WBN1EWI1qX9J2TVl9qXZZnC6uIBZfcEF0DYyEJoqcNp60sNoCz7dEAA="
+    "blurDataUrl": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAADwAwCdASoUAA0APt1apkyopSOiMAgBEBuJZgCdEf/gHni+EMylL0oAAP54dQU/Y7ovuK/VNNfgRGZKjjkQXhc0IWc04D51f2EOxNT1uRc5Ps68mvimG+3Bu1w5mIuP2/vCECDZaeN10uE2IXx36FX9pt/aDsJ/X7UwbmzC6uP5715Bp0tqc8qIbOsyYgp12FPhiXMAAAA="
   }
 };

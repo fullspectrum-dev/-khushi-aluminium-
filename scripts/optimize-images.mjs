@@ -56,7 +56,14 @@ for (const item of EXPECTED) {
   }
 
   // Auto-orient from EXIF, strip all metadata (default without .withMetadata())
-  const rotatedBuffer = await sharp(inputPath).rotate().toBuffer();
+  // Also a light touch-up (levels, colour, sharpness); originals in raw-photos/ stay untouched.
+  const rotatedBuffer = await sharp(inputPath)
+    .rotate()
+    .normalise({ lower: 1, upper: 99 })
+    .modulate({ brightness: 1.03, saturation: 1.1 })
+    .sharpen({ sigma: 0.8 })
+    .png()
+    .toBuffer();
   const meta = await sharp(rotatedBuffer).metadata();
   const srcWidth = meta.width ?? item.fallback[0];
   const srcHeight = meta.height ?? item.fallback[1];

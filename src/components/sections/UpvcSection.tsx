@@ -27,7 +27,7 @@ export function UpvcSection({ locale }: { locale: Locale }) {
         <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
           {PICTURES.map((picture) => (
             <figure key={picture.file} className="m-0">
-              <div className="rounded-[2px] bg-frame p-2">
+              <div className="rounded-md bg-frame p-2">
                 <img
                   src={`/upvc/${picture.file}.webp`}
                   alt={picture[locale]}
@@ -46,7 +46,7 @@ export function UpvcSection({ locale }: { locale: Locale }) {
           href={buildQuickWhatsappUrl(getPrimaryContact().id, locale)}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-[2px] bg-wa px-5 text-sm font-bold text-white no-underline hover:bg-wa-hover"
+          className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-md bg-wa px-5 text-sm font-bold text-white no-underline hover:bg-wa-hover"
         >
           <WhatsAppIcon size={18} />
           <span>{copy.cta}</span>

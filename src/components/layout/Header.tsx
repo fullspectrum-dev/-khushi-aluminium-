@@ -14,6 +14,15 @@ import { BrandLogo } from '../ui/BrandLogo.tsx';
 import { CloseIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from '../ui/Icons.tsx';
 import { AppLink } from '../ui/Link.tsx';
 
+function toggleTheme() {
+  const dark = document.documentElement.classList.toggle('dark');
+  try {
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  } catch {
+    // Storage blocked: the choice lasts for this page only.
+  }
+}
+
 export function Header({ locale }: { locale: Locale }) {
   const copy = getCopy(locale).nav;
   const { pathname, route } = useRouter();
@@ -101,7 +110,7 @@ export function Header({ locale }: { locale: Locale }) {
           <AppLink
             href={homePath(locale)}
             aria-label={copy.homeAria}
-            className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-ink no-underline"
+            className="flex min-h-11 shrink-0 items-center gap-2.5 whitespace-nowrap text-ink no-underline"
           >
             <BrandLogo className="h-7 w-auto shrink-0 md:h-9" />
             <span className="font-display text-base font-bold text-ink whitespace-nowrap sm:text-lg">
@@ -145,10 +154,19 @@ export function Header({ locale }: { locale: Locale }) {
 
           {/* Zone 3: Language switch + primary call button (desktop) / menu trigger (mobile) */}
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={locale === 'hi' ? 'डार्क मोड बदलें' : 'Toggle dark mode'}
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-frame/30 text-lg text-ink transition-colors hover:bg-wall-deep"
+            >
+              <span aria-hidden="true" className="dark:hidden">☾</span>
+              <span aria-hidden="true" className="hidden dark:inline">☀</span>
+            </button>
             <AppLink
               href={langSwitchHref}
               hrefLang={otherLocale === 'hi' ? 'hi-IN' : 'en-IN'}
-              className="relative inline-flex h-10 min-w-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-[2px] border border-frame/30 bg-transparent px-2.5 text-sm font-semibold text-ink no-underline transition-colors hover:bg-wall-deep"
+              className="relative inline-flex h-10 min-w-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-md border border-frame/30 bg-transparent px-2.5 text-sm font-semibold text-ink no-underline transition-colors hover:bg-wall-deep"
             >
               <span>{copy.switchLangLabel}</span>
               <span className="sr-only"> ({copy.switchLangAria})</span>
@@ -156,7 +174,7 @@ export function Header({ locale }: { locale: Locale }) {
 
             <a
               href={buildTelHref(primaryContact.id)}
-              className="hidden h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-[2px] bg-sign-red px-4 text-sm font-semibold text-white no-underline transition-colors hover:bg-sign-red-hover md:inline-flex"
+              className="hidden h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-md bg-sign-red px-4 text-sm font-semibold text-white no-underline transition-colors hover:bg-sign-red-hover md:inline-flex"
             >
               <PhoneIcon size={16} />
               <span>{copy.call}</span>
@@ -169,7 +187,7 @@ export function Header({ locale }: { locale: Locale }) {
               aria-expanded={menuOpen}
               aria-controls="mobile-shutter-menu"
               aria-label={copy.menuOpen}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-frame/30 text-ink transition-colors hover:bg-wall-deep md:hidden"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-frame/30 text-ink transition-colors hover:bg-wall-deep md:hidden"
             >
               <MenuIcon size={20} />
             </button>
@@ -213,7 +231,7 @@ export function Header({ locale }: { locale: Locale }) {
               type="button"
               onClick={() => setMenuOpen(false)}
               aria-label={copy.menuClose}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-frame/30 text-ink hover:bg-wall-deep"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-frame/30 text-ink hover:bg-wall-deep"
             >
               <CloseIcon size={20} />
             </button>
@@ -273,7 +291,7 @@ export function Header({ locale }: { locale: Locale }) {
                     <a
                       href={buildTelHref(person.id)}
                       aria-label={`${copy.call} - ${person.name[locale]}`}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] bg-sign-red text-white"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-md bg-sign-red text-white"
                     >
                       <PhoneIcon size={17} />
                     </a>
@@ -282,7 +300,7 @@ export function Header({ locale }: { locale: Locale }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`WhatsApp - ${person.name[locale]}`}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] bg-wa text-white"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-md bg-wa text-white"
                     >
                       <WhatsAppIcon size={18} />
                     </a>

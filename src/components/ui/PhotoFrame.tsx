@@ -12,6 +12,8 @@ interface PhotoFrameProps {
   aspectOverride?: string;
   className?: string;
   showCaption?: boolean;
+  /** Show the unedited file from public/original (a copy of raw-photos/). */
+  original?: boolean;
 }
 
 /**
@@ -27,6 +29,7 @@ export function PhotoFrame({
   aspectOverride,
   className = '',
   showCaption = true,
+  original = false,
 }: PhotoFrameProps) {
   const copy = getCopy(locale).gallery;
   const entry = PHOTO_MANIFEST[photo.id];
@@ -52,7 +55,7 @@ export function PhotoFrame({
 
   return (
     <figure className={`m-0 flex flex-col ${className}`}>
-      <div className={`relative rounded-[2px] ${outerFrameClass}`}>
+      <div className={`relative rounded-md ${outerFrameClass}`}>
         {/* Mitred 45-degree corner lines echoing cut aluminium extrusion */}
         <svg
           aria-hidden="true"
@@ -67,7 +70,15 @@ export function PhotoFrame({
         </svg>
 
         <div className={`${innerClass} ${aspectClass}`}>
-          {entry && entry.available && webpSrcSet ? (
+          {original ? (
+            <img
+              src={`/original/${photo.id}.jpg`}
+              alt={photo.alt[locale]}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
+          ) : entry && entry.available && webpSrcSet ? (
             <picture>
               {avifSrcSet ? <source type="image/avif" srcSet={avifSrcSet} sizes={sizes} /> : null}
               <source type="image/webp" srcSet={webpSrcSet} sizes={sizes} />

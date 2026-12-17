@@ -104,7 +104,7 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
                 />
               ) : (
                 <figure className="m-0">
-                  <div className="rounded-[2px] border-2 border-frame bg-frame p-3">
+                  <div className="rounded-md border-2 border-frame bg-frame p-3">
                     <div className="aspect-square w-full overflow-hidden border border-alu/30 bg-[#F4F5F2]">
                       <ServiceDrawing slug={slug} label={serviceCopy.drawingLabel} />
                     </div>
@@ -188,7 +188,7 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
       {/* Next service link */}
       <section className="bg-wall py-10 sm:py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-4 border border-frame/25 bg-[#F6F7F4] p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 border border-frame/25 bg-surface shadow-card p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-xs font-semibold text-ink-soft">{pageCopy.nextServiceLabel}</p>
               <p className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
@@ -197,7 +197,7 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
             </div>
             <AppLink
               href={servicePath(locale, nextDef.slug)}
-              className="inline-flex h-12 items-center gap-2 self-start whitespace-nowrap rounded-[2px] bg-frame px-5 text-sm font-bold text-white no-underline hover:bg-bronze sm:self-auto"
+              className="inline-flex h-12 items-center gap-2 self-start whitespace-nowrap rounded-md bg-frame px-5 text-sm font-bold text-white no-underline hover:bg-bronze sm:self-auto"
             >
               <span>{nextCopy.name}</span>
               <ArrowRightIcon size={17} />

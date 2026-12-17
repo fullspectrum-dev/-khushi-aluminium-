@@ -25,7 +25,7 @@ export function NotFoundPage({ locale }: { locale: Locale }) {
             <div className="mt-6 flex flex-wrap gap-3">
               <AppLink
                 href={homePath(locale)}
-                className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-[2px] bg-frame px-5 text-sm font-bold text-white no-underline hover:bg-bronze"
+                className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-md bg-frame px-5 text-sm font-bold text-white no-underline hover:bg-bronze"
               >
                 <ArrowLeftIcon size={17} />
                 <span>{copy.goHome}</span>
@@ -34,7 +34,7 @@ export function NotFoundPage({ locale }: { locale: Locale }) {
                 href={buildQuickWhatsappUrl(primary.id, locale)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-[2px] bg-wa px-5 text-sm font-bold text-white no-underline hover:bg-wa-hover"
+                className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-md bg-wa px-5 text-sm font-bold text-white no-underline hover:bg-wa-hover"
               >
                 <WhatsAppIcon size={18} />
                 <span>{copy.messageWhatsapp}</span>

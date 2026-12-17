@@ -183,10 +183,10 @@ export function SizeEnquiryTool({
                         type="button"
                         aria-pressed={selected}
                         onClick={() => updateField('service', svc.slug)}
-                        className={`min-h-12 rounded-[2px] border px-3 py-2.5 text-left text-sm font-semibold transition-colors sm:text-base ${
+                        className={`min-h-12 rounded-md border px-3 py-2.5 text-left text-sm font-semibold transition-colors sm:text-base ${
                           selected
                             ? 'border-frame bg-frame text-white'
-                            : 'border-frame/30 bg-[#F6F7F4] text-ink hover:border-frame hover:bg-wall-deep'
+                            : 'border-frame/30 bg-surface shadow-card text-ink hover:border-frame hover:bg-wall-deep'
                         }`}
                       >
                         {siteCopy.services.items[svc.slug].name}
@@ -208,7 +208,7 @@ export function SizeEnquiryTool({
                     <div
                       role="group"
                       aria-label={copy.unitLabel}
-                      className="inline-flex border border-frame/35 bg-[#F6F7F4]"
+                      className="inline-flex border border-frame/35 bg-surface shadow-card"
                     >
                       <button
                         type="button"
@@ -239,7 +239,7 @@ export function SizeEnquiryTool({
                 </div>
 
                 {/* "Don't know the size? No problem" toggle */}
-                <label className="mt-4 flex min-h-12 cursor-pointer items-start gap-3 border border-frame/25 bg-[#F6F7F4] p-3">
+                <label className="mt-4 flex min-h-12 cursor-pointer items-start gap-3 border border-frame/25 bg-surface shadow-card p-3">
                   <input
                     type="checkbox"
                     checked={values.unknownSize}
@@ -273,7 +273,7 @@ export function SizeEnquiryTool({
                                 onChange={(e) => updateField('lengthFeet', e.target.value)}
                                 aria-invalid={Boolean(errors.length)}
                                 placeholder="0"
-                                className="mt-1 block h-12 w-full rounded-[2px] border border-frame/40 bg-white px-3 text-base font-medium tabular-nums text-ink"
+                                className="mt-1 block h-12 w-full rounded-md border border-frame/40 bg-white px-3 text-base font-medium tabular-nums text-ink"
                               />
                             </label>
                           ) : null}
@@ -286,7 +286,7 @@ export function SizeEnquiryTool({
                               onChange={(e) => updateField('lengthInches', e.target.value)}
                               aria-invalid={Boolean(errors.length)}
                               placeholder="0"
-                              className="mt-1 block h-12 w-full rounded-[2px] border border-frame/40 bg-white px-3 text-base font-medium tabular-nums text-ink"
+                              className="mt-1 block h-12 w-full rounded-md border border-frame/40 bg-white px-3 text-base font-medium tabular-nums text-ink"
                             />
                           </label>
                         </div>
@@ -312,7 +312,7 @@ export function SizeEnquiryTool({
                                   onChange={(e) => updateField('widthFeet', e.target.value)}
                                   aria-invalid={Boolean(errors.width)}
                                   placeholder="5"
-                                  className="mt-1 block h-12 w-full rounded-[2px] border border-frame/40 bg-white px-3 text-base font-medium tabular-nums text-ink"
+                                  className="mt-1 block h-12 w-full rounded-md border border-frame/40 bg-white px-3 text-base font-medium tabular-nums text-ink"
                                 />
                               </label>
                             ) : null}
@@ -325,7 +325,7 @@ export function SizeEnquiryTool({
                                 onChange={(e) => updateField('widthInches', e.target.value)}
                                 aria-invalid={Boolean(errors.width)}
                                 placeholder={effectiveUnit === 'in' ? '12' : '0'}
-                                className="mt-1 block h-12 w-full rounded-[2px] border border-frame/40 bg-white px-3 text-base font-medium tabular-nums text-ink"
+                                className="mt-1 block h-12 w-full rounded-md border border-frame/40 bg-white px-3 text-base font-medium tabular-nums text-ink"
                               />
                             </label>
                           </div>
@@ -349,7 +349,7 @@ export function SizeEnquiryTool({
                                   onChange={(e) => updateField('heightFeet', e.target.value)}
                                   aria-invalid={Boolean(errors.height)}
                                   placeholder="4"
-                                  className="mt-1 block h-12 w-full rounded-[2px] border border-frame/40 bg-white px-3 text-base font-medium tabular-nums text-ink"
+                                  className="mt-1 block h-12 w-full rounded-md border border-frame/40 bg-white px-3 text-base font-medium tabular-nums text-ink"
                                 />
                               </label>
                             ) : null}
@@ -362,7 +362,7 @@ export function SizeEnquiryTool({
                                 onChange={(e) => updateField('heightInches', e.target.value)}
                                 aria-invalid={Boolean(errors.height)}
                                 placeholder={effectiveUnit === 'in' ? '18' : '0'}
-                                className="mt-1 block h-12 w-full rounded-[2px] border border-frame/40 bg-white px-3 text-base font-medium tabular-nums text-ink"
+                                className="mt-1 block h-12 w-full rounded-md border border-frame/40 bg-white px-3 text-base font-medium tabular-nums text-ink"
                               />
                             </label>
                           </div>
@@ -389,7 +389,7 @@ export function SizeEnquiryTool({
                               value={values.quantity}
                               onChange={(e) => updateField('quantity', e.target.value)}
                               aria-invalid={Boolean(errors.quantity)}
-                              className="mt-1 block h-12 w-full rounded-[2px] border border-frame/40 bg-white px-3 text-base font-medium tabular-nums text-ink"
+                              className="mt-1 block h-12 w-full rounded-md border border-frame/40 bg-white px-3 text-base font-medium tabular-nums text-ink"
                             />
                           </label>
                         </div>
@@ -400,7 +400,7 @@ export function SizeEnquiryTool({
                           <p className="mb-1 text-sm font-semibold text-ink">
                             {copy.shuttersLabel}
                           </p>
-                          <div className="inline-flex border border-frame/35 bg-[#F6F7F4]">
+                          <div className="inline-flex border border-frame/35 bg-surface shadow-card">
                             {([2, 3] as const).map((count) => (
                               <button
                                 key={count}
@@ -429,7 +429,7 @@ export function SizeEnquiryTool({
                     {/* Approximate area / running length readout - NEVER a price */}
                     {serviceDef.measurementMode === 'running-length' &&
                     metrics.lengthTotalInches !== null ? (
-                      <div className="border border-frame/25 bg-[#F6F7F4] p-3.5">
+                      <div className="border border-frame/25 bg-surface shadow-card p-3.5">
                         <p className="text-sm font-semibold text-ink tabular-nums">
                           {copy.runningLengthPrefix}:{' '}
                           <span className="font-display text-lg font-bold">
@@ -441,7 +441,7 @@ export function SizeEnquiryTool({
                     ) : null}
 
                     {serviceDef.measurementMode !== 'running-length' && totalAreaSqFt > 0 ? (
-                      <div className="border border-frame/25 bg-[#F6F7F4] p-3.5">
+                      <div className="border border-frame/25 bg-surface shadow-card p-3.5">
                         <p className="text-sm font-semibold text-ink tabular-nums">
                           {copy.areaPrefix}:{' '}
                           <span className="font-display text-lg font-bold">
@@ -476,7 +476,7 @@ export function SizeEnquiryTool({
                       onChange={(e) => updateField('name', e.target.value)}
                       placeholder={copy.namePlaceholder}
                       autoComplete="name"
-                      className="mt-1 block h-12 w-full rounded-[2px] border border-frame/40 bg-white px-3 text-base text-ink"
+                      className="mt-1 block h-12 w-full rounded-md border border-frame/40 bg-white px-3 text-base text-ink"
                     />
                   </label>
                   <label className="block">
@@ -486,7 +486,7 @@ export function SizeEnquiryTool({
                       value={values.place}
                       onChange={(e) => updateField('place', e.target.value)}
                       placeholder={copy.placePlaceholder}
-                      className="mt-1 block h-12 w-full rounded-[2px] border border-frame/40 bg-white px-3 text-base text-ink"
+                      className="mt-1 block h-12 w-full rounded-md border border-frame/40 bg-white px-3 text-base text-ink"
                     />
                   </label>
                 </div>
@@ -497,7 +497,7 @@ export function SizeEnquiryTool({
                     value={values.note}
                     onChange={(e) => updateField('note', e.target.value)}
                     placeholder={copy.notePlaceholder}
-                    className="mt-1 block w-full rounded-[2px] border border-frame/40 bg-white px-3 py-2.5 text-base text-ink"
+                    className="mt-1 block w-full rounded-md border border-frame/40 bg-white px-3 py-2.5 text-base text-ink"
                   />
                 </label>
               </fieldset>
@@ -518,10 +518,10 @@ export function SizeEnquiryTool({
                         type="button"
                         aria-pressed={selected}
                         onClick={() => updateField('contactId', person.id)}
-                        className={`flex min-h-14 items-center justify-between rounded-[2px] border px-4 py-2.5 text-left transition-colors ${
+                        className={`flex min-h-14 items-center justify-between rounded-md border px-4 py-2.5 text-left transition-colors ${
                           selected
                             ? 'border-frame bg-frame text-white'
-                            : 'border-frame/35 bg-[#F6F7F4] text-ink hover:border-frame'
+                            : 'border-frame/35 bg-surface shadow-card text-ink hover:border-frame'
                         }`}
                       >
                         <span>
@@ -567,7 +567,7 @@ export function SizeEnquiryTool({
               ) : null}
 
               {/* Message preview */}
-              <div className="border border-frame/25 bg-[#F6F7F4] p-4">
+              <div className="border border-frame/25 bg-surface shadow-card p-4">
                 <p className="font-display text-sm font-bold text-ink">{copy.previewHeading}</p>
                 <pre className="m-0 mt-2 max-h-60 overflow-auto whitespace-pre-wrap break-words border-t border-frame/15 pt-2.5 font-body text-sm leading-relaxed text-ink">
                   {message}
@@ -581,7 +581,7 @@ export function SizeEnquiryTool({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={handleOpenWhatsapp}
-                  className="inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-[2px] bg-wa px-5 text-base font-bold text-white no-underline transition-colors hover:bg-wa-hover"
+                  className="inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-md bg-wa px-5 text-base font-bold text-white no-underline transition-colors hover:bg-wa-hover"
                 >
                   <WhatsAppIcon size={20} />
                   <span>{copy.submitWhatsapp}</span>
@@ -591,14 +591,14 @@ export function SizeEnquiryTool({
                   <button
                     type="button"
                     onClick={() => void handleCopyMessage()}
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[2px] border border-frame/40 bg-white px-3 text-sm font-semibold text-ink hover:bg-wall-deep"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-frame/40 bg-white px-3 text-sm font-semibold text-ink hover:bg-wall-deep"
                   >
                     {copyState === 'copied' ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
                     <span>{copyState === 'copied' ? copy.copiedMessage : copy.copyMessage}</span>
                   </button>
                   <a
                     href={buildTelHref(selectedContact.id)}
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[2px] bg-sign-red px-3 text-sm font-bold text-white no-underline hover:bg-sign-red-hover"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-sign-red px-3 text-sm font-bold text-white no-underline hover:bg-sign-red-hover"
                   >
                     <PhoneIcon size={16} />
                     <span>{copy.callInstead}</span>

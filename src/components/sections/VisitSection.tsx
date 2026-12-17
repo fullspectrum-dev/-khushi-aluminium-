@@ -71,7 +71,7 @@ export function VisitSection({ locale, headingAs = 'h2' }: { locale: Locale; hea
                 {BUSINESS.contacts.map((person) => (
                   <div
                     key={person.id}
-                    className="flex flex-col justify-between border border-frame/25 bg-[#F6F7F4] p-4"
+                    className="flex flex-col justify-between border border-frame/25 bg-surface shadow-card p-4"
                   >
                     <div>
                       <p className="text-xs text-ink-soft">{person.role[locale]}</p>
@@ -80,7 +80,7 @@ export function VisitSection({ locale, headingAs = 'h2' }: { locale: Locale; hea
                       </p>
                       <a
                         href={buildTelHref(person.id)}
-                        className="mt-1 inline-block font-mono text-sm font-semibold tabular-nums text-ink underline-offset-4 hover:underline"
+                        className="inline-flex min-h-11 items-center mt-1 inline-block font-mono text-sm font-semibold tabular-nums text-ink underline-offset-4 hover:underline"
                       >
                         {person.phoneDisplay}
                       </a>
@@ -88,7 +88,7 @@ export function VisitSection({ locale, headingAs = 'h2' }: { locale: Locale; hea
                     <div className="mt-4 grid grid-cols-2 gap-2">
                       <a
                         href={buildTelHref(person.id)}
-                        className="inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-[2px] bg-sign-red px-3 text-sm font-bold text-white no-underline hover:bg-sign-red-hover"
+                        className="inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-sign-red px-3 text-sm font-bold text-white no-underline hover:bg-sign-red-hover"
                       >
                         <PhoneIcon size={15} />
                         <span>{copy.callButton}</span>
@@ -97,7 +97,7 @@ export function VisitSection({ locale, headingAs = 'h2' }: { locale: Locale; hea
                         href={buildQuickWhatsappUrl(person.id, locale)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-[2px] bg-wa px-3 text-sm font-bold text-white no-underline hover:bg-wa-hover"
+                        className="inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-wa px-3 text-sm font-bold text-white no-underline hover:bg-wa-hover"
                       >
                         <WhatsAppIcon size={16} />
                         <span>{copy.whatsappButton}</span>
@@ -113,7 +113,7 @@ export function VisitSection({ locale, headingAs = 'h2' }: { locale: Locale; hea
                 href={buildMapsDirectionsHref()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-[2px] bg-frame px-5 text-sm font-bold text-white no-underline hover:bg-bronze"
+                className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-md bg-frame px-5 text-sm font-bold text-white no-underline hover:bg-bronze"
               >
                 <MapPinIcon size={17} />
                 <span>{copy.directionsButton}</span>
@@ -123,7 +123,7 @@ export function VisitSection({ locale, headingAs = 'h2' }: { locale: Locale; hea
                 href={BUSINESS.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-[2px] border border-frame/35 px-5 text-sm font-semibold text-ink no-underline hover:bg-wall-deep"
+                className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-md border border-frame/35 px-5 text-sm font-semibold text-ink no-underline hover:bg-wall-deep"
               >
                 <span>{copy.facebookLabel}</span>
                 <ArrowUpRightIcon size={15} />
@@ -133,7 +133,7 @@ export function VisitSection({ locale, headingAs = 'h2' }: { locale: Locale; hea
 
           {/* Custom light locator drawing -> tap-to-load Google Maps iframe */}
           <div className="lg:col-span-6">
-            <div className="border-2 border-frame bg-[#F6F7F4] p-2">
+            <div className="border-2 border-frame bg-surface shadow-card p-2">
               {mapLoaded ? (
                 <div className="aspect-[4/3] w-full bg-wall-deep">
                   <iframe
@@ -224,7 +224,7 @@ export function VisitSection({ locale, headingAs = 'h2' }: { locale: Locale; hea
                     <button
                       type="button"
                       onClick={() => setMapLoaded(true)}
-                      className="inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-[2px] bg-sign-red px-4 text-sm font-bold text-white hover:bg-sign-red-hover"
+                      className="inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-md bg-sign-red px-4 text-sm font-bold text-white hover:bg-sign-red-hover"
                     >
                       <MapPinIcon size={16} />
                       <span>{copy.loadMapButton}</span>

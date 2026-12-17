@@ -59,7 +59,7 @@ export function WindowProcessStage({
       viewBox="0 0 600 400"
       role="img"
       aria-label={ariaLabel}
-      className="block h-auto w-full rounded-[2px] border border-frame/20 bg-[#F3F5F1]"
+      className="block h-auto w-full rounded-md border border-frame/20 bg-[#F3F5F1]"
     >
       {/* Subtle architectural drafting grid */}
       <g stroke="#17191A" strokeOpacity="0.06" strokeWidth="1">

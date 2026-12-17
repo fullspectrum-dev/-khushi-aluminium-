@@ -292,7 +292,7 @@ export function SlidingWindowHero({
 
   return (
     <div className={`relative w-full select-none ${className}`}>
-      <div className="relative overflow-hidden rounded-[2px] border border-frame/15 bg-wall-deep">
+      <div className="relative overflow-hidden rounded-md border border-frame/15 bg-wall-deep">
         <svg
           ref={svgRef}
           viewBox="0 0 640 430"
@@ -326,13 +326,13 @@ export function SlidingWindowHero({
             <linearGradient id={spillRightGradId} x1="1" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#FFFCE8" stopOpacity="0.9" />
               <stop offset="55%" stopColor="#F7F5DF" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="#EEF0EC" stopOpacity="0" />
+              <stop offset="100%" stopColor="#F7F5F1" stopOpacity="0" />
             </linearGradient>
 
             <linearGradient id={spillLeftGradId} x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#FFFCE8" stopOpacity="0.9" />
               <stop offset="55%" stopColor="#F7F5DF" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="#EEF0EC" stopOpacity="0" />
+              <stop offset="100%" stopColor="#F7F5F1" stopOpacity="0" />
             </linearGradient>
 
             <linearGradient id={frameGradId} x1="0" y1="0" x2="0" y2="1">
@@ -353,7 +353,7 @@ export function SlidingWindowHero({
           {/* Plastered interior wall surround */}
           <rect x="0" y="0" width="640" height="430" fill="#E6E9E3" />
           {/* Subtle vertical wall shading */}
-          <rect x="0" y="0" width="640" height="388" fill="#EEF0EC" />
+          <rect x="0" y="0" width="640" height="388" fill="#F7F5F1" />
           <rect x="0" y="388" width="640" height="42" fill="#DCE0D8" />
           {/* Subtle plastered wall texture lines */}
           <line x1="0" y1="388" x2="640" y2="388" stroke="#17191A" strokeOpacity="0.12" strokeWidth="1" />
@@ -471,7 +471,7 @@ export function SlidingWindowHero({
               y="48"
               width="512"
               height="316"
-              fill="#EEF0EC"
+              fill="#F7F5F1"
               fillOpacity={hazeOpacity}
             />
 

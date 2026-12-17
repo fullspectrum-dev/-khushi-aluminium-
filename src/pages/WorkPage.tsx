@@ -49,7 +49,7 @@ export function WorkPage({ locale }: { locale: Locale }) {
             href={buildQuickWhatsappUrl(primary.id, locale)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 shrink-0 items-center gap-2 self-start whitespace-nowrap rounded-[2px] bg-wa px-5 text-sm font-bold text-white no-underline hover:bg-wa-hover lg:self-end"
+            className="inline-flex h-12 shrink-0 items-center gap-2 self-start whitespace-nowrap rounded-md bg-wa px-5 text-sm font-bold text-white no-underline hover:bg-wa-hover lg:self-end"
           >
             <WhatsAppIcon size={18} />
             <span>{pageCopy.askOnWhatsapp}</span>
@@ -73,7 +73,7 @@ export function WorkPage({ locale }: { locale: Locale }) {
                   setFilter(item.key);
                   setLightboxIndex(null);
                 }}
-                className={`min-h-11 rounded-[2px] border px-4 text-sm font-semibold transition-colors ${
+                className={`min-h-11 rounded-md border px-4 text-sm font-semibold transition-colors ${
                   active
                     ? 'border-sign-yel bg-sign-yel text-frame'
                     : 'border-alu/35 bg-transparent text-white hover:bg-white/10'

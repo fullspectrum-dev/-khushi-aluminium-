@@ -16,7 +16,7 @@ export function VideoGrid({ videos, locale }: { videos: readonly WorkVideo[]; lo
             width={video.width}
             height={video.height}
             aria-label={video.caption[locale]}
-            className="block aspect-square w-full rounded-[2px] border border-alu/35 bg-black object-contain"
+            className="block aspect-square w-full rounded-md border border-alu/35 bg-black object-contain"
           >
             <source src={`/videos/${video.id}.mp4`} type="video/mp4" />
           </video>
