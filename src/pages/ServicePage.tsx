@@ -50,7 +50,7 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
                 </AppLink>
               </li>
               <li aria-hidden="true">/</li>
-              <li aria-current="page" className="font-semibold text-ink">
+              <li aria-current="page" className="font-medium text-ink">
                 {serviceCopy.name}
               </li>
             </ol>
@@ -58,10 +58,10 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
 
           <div className="mt-6 grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <p className="font-mono text-sm font-semibold tabular-nums text-sign-red-text">
+              <p className="text-sm font-normal tabular-nums text-sign-red-text">
                 {def.index} / 06
               </p>
-              <h1 className="mt-1 font-display text-4xl font-extrabold text-ink sm:text-5xl lg:text-6xl">
+              <h1 className="mt-1 text-4xl font-semibold text-ink sm:text-5xl lg:text-6xl">
                 {serviceCopy.name}
               </h1>
               <div className="mt-5 space-y-3 text-base leading-relaxed text-ink-soft sm:text-lg">
@@ -74,7 +74,7 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
 
               {/* What to measure before contacting */}
               <div className="mt-8 border-t border-frame/25 pt-6">
-                <h2 className="font-display text-2xl font-bold text-ink">
+                <h2 className="text-2xl font-normal text-ink">
                   {serviceCopy.measureHeading}
                 </h2>
                 <ol className="m-0 mt-4 list-none space-y-3 p-0">
@@ -83,7 +83,7 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
                       key={idx}
                       className="flex items-baseline gap-3 border-b border-frame/15 pb-3 text-base text-ink last:border-b-0"
                     >
-                      <span className="font-mono text-xs font-bold tabular-nums text-sign-red-text">
+                      <span className="text-xs font-medium tabular-nums text-sign-red-text">
                         0{idx + 1}
                       </span>
                       <span>{point}</span>
@@ -124,7 +124,7 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
       {/* Matching real photos (or honest note if none exist yet) */}
       <section className="bg-frame py-12 text-white sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
+          <h2 className="text-2xl font-normal text-white sm:text-3xl">
             {pageCopy.photosHeading}
           </h2>
 
@@ -158,7 +158,7 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
 
           {videos.length > 0 ? (
             <>
-              <h2 className="mt-10 mb-5 font-display text-2xl font-bold text-white sm:text-3xl">
+              <h2 className="mt-10 mb-5 text-2xl font-normal text-white sm:text-3xl">
                 {siteCopy.gallery.videosHeading}
               </h2>
               <VideoGrid videos={videos} locale={locale} />
@@ -190,14 +190,14 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 border border-frame/25 bg-surface shadow-card p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-semibold text-ink-soft">{pageCopy.nextServiceLabel}</p>
-              <p className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
+              <p className="text-xs font-normal text-ink-soft">{pageCopy.nextServiceLabel}</p>
+              <p className="mt-1 text-2xl font-medium text-ink sm:text-3xl">
                 {nextDef.index}. {nextCopy.name}
               </p>
             </div>
             <AppLink
               href={servicePath(locale, nextDef.slug)}
-              className="inline-flex h-12 items-center gap-2 self-start whitespace-nowrap rounded-md bg-frame px-5 text-sm font-bold text-white no-underline hover:bg-bronze sm:self-auto"
+              className="inline-flex h-12 items-center gap-2 self-start whitespace-nowrap rounded-md bg-frame px-5 text-sm font-medium text-white no-underline hover:bg-bronze sm:self-auto"
             >
               <span>{nextCopy.name}</span>
               <ArrowRightIcon size={17} />

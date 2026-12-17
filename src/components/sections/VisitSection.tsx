@@ -31,14 +31,14 @@ export function VisitSection({ locale, headingAs = 'h2' }: { locale: Locale; hea
             {headingAs === 'h1' ? (
               <h1
                 id="visit-heading"
-                className="font-display text-4xl font-extrabold text-ink sm:text-5xl"
+                className="text-4xl font-semibold text-ink sm:text-5xl"
               >
                 {copy.heading}
               </h1>
             ) : (
               <h2
                 id="visit-heading"
-                className="font-display text-3xl font-bold text-ink sm:text-4xl lg:text-5xl"
+                className="text-3xl font-normal text-ink sm:text-4xl lg:text-5xl"
               >
                 {copy.heading}
               </h2>
@@ -46,18 +46,18 @@ export function VisitSection({ locale, headingAs = 'h2' }: { locale: Locale; hea
 
             <dl className="m-0 mt-7 space-y-6 border-t border-frame/20 pt-6">
               <div>
-                <dt className="text-xs font-semibold text-ink-soft">{copy.addressLabel}</dt>
-                <dd className="m-0 mt-1 font-display text-xl font-semibold leading-snug text-ink sm:text-2xl">
+                <dt className="text-xs font-medium text-ink-soft">{copy.addressLabel}</dt>
+                <dd className="m-0 mt-1 text-xl font-medium leading-snug text-ink sm:text-2xl">
                   {BUSINESS.address.line[locale]}
                 </dd>
-                <dd className="m-0 mt-1 font-mono text-xs tabular-nums text-ink-soft">
+                <dd className="m-0 mt-1 text-xs tabular-nums text-ink-soft">
                   {BUSINESS.geo.latitude}, {BUSINESS.geo.longitude}
                 </dd>
               </div>
 
               <div>
-                <dt className="text-xs font-semibold text-ink-soft">{copy.hoursLabel}</dt>
-                <dd className="m-0 mt-1 text-lg font-semibold text-ink">
+                <dt className="text-xs font-medium text-ink-soft">{copy.hoursLabel}</dt>
+                <dd className="m-0 mt-1 text-lg font-medium text-ink">
                   {BUSINESS.hours.display[locale]}
                 </dd>
                 <dd className="m-0 mt-0.5 text-sm text-ink-soft">{copy.hoursNote}</dd>
@@ -66,7 +66,7 @@ export function VisitSection({ locale, headingAs = 'h2' }: { locale: Locale; hea
 
             {/* Both contacts */}
             <div className="mt-8 border-t border-frame/20 pt-6">
-              <p className="text-xs font-semibold text-ink-soft">{copy.contactsLabel}</p>
+              <p className="text-xs font-normal text-ink-soft">{copy.contactsLabel}</p>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 {BUSINESS.contacts.map((person) => (
                   <div
@@ -75,12 +75,12 @@ export function VisitSection({ locale, headingAs = 'h2' }: { locale: Locale; hea
                   >
                     <div>
                       <p className="text-xs text-ink-soft">{person.role[locale]}</p>
-                      <p className="mt-0.5 font-display text-xl font-bold text-ink">
+                      <p className="mt-0.5 text-xl font-medium text-ink">
                         {person.name[locale]}
                       </p>
                       <a
                         href={buildTelHref(person.id)}
-                        className="inline-flex min-h-11 items-center mt-1 inline-block font-mono text-sm font-semibold tabular-nums text-ink underline-offset-4 hover:underline"
+                        className="inline-flex min-h-11 items-center mt-1 inline-block text-sm font-medium tabular-nums text-ink underline-offset-4 hover:underline"
                       >
                         {person.phoneDisplay}
                       </a>
@@ -88,7 +88,7 @@ export function VisitSection({ locale, headingAs = 'h2' }: { locale: Locale; hea
                     <div className="mt-4 grid grid-cols-2 gap-2">
                       <a
                         href={buildTelHref(person.id)}
-                        className="inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-sign-red px-3 text-sm font-bold text-white no-underline hover:bg-sign-red-hover"
+                        className="inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-sign-red px-3 text-sm font-medium text-white no-underline hover:bg-sign-red-hover"
                       >
                         <PhoneIcon size={15} />
                         <span>{copy.callButton}</span>
@@ -97,7 +97,7 @@ export function VisitSection({ locale, headingAs = 'h2' }: { locale: Locale; hea
                         href={buildQuickWhatsappUrl(person.id, locale)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-wa px-3 text-sm font-bold text-white no-underline hover:bg-wa-hover"
+                        className="inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-wa px-3 text-sm font-medium text-white no-underline hover:bg-wa-hover"
                       >
                         <WhatsAppIcon size={16} />
                         <span>{copy.whatsappButton}</span>
@@ -113,7 +113,7 @@ export function VisitSection({ locale, headingAs = 'h2' }: { locale: Locale; hea
                 href={buildMapsDirectionsHref()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-md bg-frame px-5 text-sm font-bold text-white no-underline hover:bg-bronze"
+                className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-md bg-frame px-5 text-sm font-medium text-white no-underline hover:bg-bronze"
               >
                 <MapPinIcon size={17} />
                 <span>{copy.directionsButton}</span>
@@ -123,7 +123,7 @@ export function VisitSection({ locale, headingAs = 'h2' }: { locale: Locale; hea
                 href={BUSINESS.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-md border border-frame/35 px-5 text-sm font-semibold text-ink no-underline hover:bg-wall-deep"
+                className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-md border border-frame/35 px-5 text-sm font-medium text-ink no-underline hover:bg-wall-deep"
               >
                 <span>{copy.facebookLabel}</span>
                 <ArrowUpRightIcon size={15} />
@@ -176,7 +176,7 @@ export function VisitSection({ locale, headingAs = 'h2' }: { locale: Locale; hea
 
                     {/* Highway shield/label */}
                     <rect x="44" y="80" width="200" height="28" fill="#FFFFFF" stroke="#17191A" strokeWidth="1.5" />
-                    <text x="144" y="99" textAnchor="middle" fontSize="13" fontWeight="700" fill="#17191A">
+                    <text x="144" y="99" textAnchor="middle" fontSize="13" fontWeight="600" fill="#17191A">
                       {copy.locatorHighway}
                     </text>
 
@@ -204,7 +204,7 @@ export function VisitSection({ locale, headingAs = 'h2' }: { locale: Locale; hea
                       <circle cx="0" cy="0" r="10" fill="#D3221C" stroke="#FFFFFF" strokeWidth="2.5" />
                     </g>
                     <rect x="164" y="206" width="200" height="30" fill="#17191A" />
-                    <text x="264" y="226" textAnchor="middle" fontSize="13" fontWeight="700" fill="#FFFFFF">
+                    <text x="264" y="226" textAnchor="middle" fontSize="13" fontWeight="600" fill="#FFFFFF">
                       {BUSINESS.shortName[locale]}
                     </text>
 
@@ -212,7 +212,7 @@ export function VisitSection({ locale, headingAs = 'h2' }: { locale: Locale; hea
                     <g transform="translate(468, 44)">
                       <circle cx="0" cy="0" r="18" fill="#FFFFFF" stroke="#17191A" strokeWidth="1.5" />
                       <polygon points="0,-11 5,4 0,0 -5,4" fill="#17191A" />
-                      <text x="0" y="14" textAnchor="middle" fontSize="9" fontWeight="700" fill="#17191A">
+                      <text x="0" y="14" textAnchor="middle" fontSize="9" fontWeight="600" fill="#17191A">
                         {copy.locatorNorth}
                       </text>
                     </g>
@@ -224,7 +224,7 @@ export function VisitSection({ locale, headingAs = 'h2' }: { locale: Locale; hea
                     <button
                       type="button"
                       onClick={() => setMapLoaded(true)}
-                      className="inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-md bg-sign-red px-4 text-sm font-bold text-white hover:bg-sign-red-hover"
+                      className="inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-md bg-sign-red px-4 text-sm font-medium text-white hover:bg-sign-red-hover"
                     >
                       <MapPinIcon size={16} />
                       <span>{copy.loadMapButton}</span>

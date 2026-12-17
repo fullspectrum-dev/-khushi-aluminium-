@@ -15,17 +15,17 @@ export function NotFoundPage({ locale }: { locale: Locale }) {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <p className="font-mono text-sm font-bold tabular-nums text-sign-red-text">
+            <p className="text-sm font-normal tabular-nums text-sign-red-text">
               {copy.code}
             </p>
-            <h1 className="mt-2 font-display text-3xl font-extrabold text-ink sm:text-5xl">
+            <h1 className="mt-2 text-3xl font-semibold text-ink sm:text-5xl">
               {copy.heading}
             </h1>
             <p className="mt-3 text-base text-ink-soft sm:text-lg">{copy.body}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <AppLink
                 href={homePath(locale)}
-                className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-md bg-frame px-5 text-sm font-bold text-white no-underline hover:bg-bronze"
+                className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-md bg-frame px-5 text-sm font-medium text-white no-underline hover:bg-bronze"
               >
                 <ArrowLeftIcon size={17} />
                 <span>{copy.goHome}</span>
@@ -34,7 +34,7 @@ export function NotFoundPage({ locale }: { locale: Locale }) {
                 href={buildQuickWhatsappUrl(primary.id, locale)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-md bg-wa px-5 text-sm font-bold text-white no-underline hover:bg-wa-hover"
+                className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-md bg-wa px-5 text-sm font-medium text-white no-underline hover:bg-wa-hover"
               >
                 <WhatsAppIcon size={18} />
                 <span>{copy.messageWhatsapp}</span>

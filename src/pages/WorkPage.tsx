@@ -39,7 +39,7 @@ export function WorkPage({ locale }: { locale: Locale }) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <h1 className="font-display text-4xl font-extrabold text-white sm:text-5xl lg:text-6xl">
+            <h1 className="text-4xl font-semibold text-white sm:text-5xl lg:text-6xl">
               {pageCopy.heading}
             </h1>
             <p className="mt-3 text-base text-alu sm:text-lg">{pageCopy.lead}</p>
@@ -49,7 +49,7 @@ export function WorkPage({ locale }: { locale: Locale }) {
             href={buildQuickWhatsappUrl(primary.id, locale)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 shrink-0 items-center gap-2 self-start whitespace-nowrap rounded-md bg-wa px-5 text-sm font-bold text-white no-underline hover:bg-wa-hover lg:self-end"
+            className="inline-flex h-12 shrink-0 items-center gap-2 self-start whitespace-nowrap rounded-md bg-wa px-5 text-sm font-medium text-white no-underline hover:bg-wa-hover lg:self-end"
           >
             <WhatsAppIcon size={18} />
             <span>{pageCopy.askOnWhatsapp}</span>
@@ -73,7 +73,7 @@ export function WorkPage({ locale }: { locale: Locale }) {
                   setFilter(item.key);
                   setLightboxIndex(null);
                 }}
-                className={`min-h-11 rounded-md border px-4 text-sm font-semibold transition-colors ${
+                className={`min-h-11 rounded-md border px-4 text-sm font-medium transition-colors ${
                   active
                     ? 'border-sign-yel bg-sign-yel text-frame'
                     : 'border-alu/35 bg-transparent text-white hover:bg-white/10'
@@ -115,7 +115,7 @@ export function WorkPage({ locale }: { locale: Locale }) {
           <p className="mt-8 text-alu">{pageCopy.emptyCategory}</p>
         )}
 
-        <h2 className="mt-12 mb-5 font-display text-2xl font-bold text-white sm:text-3xl">{copy.videosHeading}</h2>
+        <h2 className="mt-12 mb-5 text-2xl font-normal text-white sm:text-3xl">{copy.videosHeading}</h2>
         <VideoGrid videos={WORK_VIDEOS} locale={locale} />
       </div>
 

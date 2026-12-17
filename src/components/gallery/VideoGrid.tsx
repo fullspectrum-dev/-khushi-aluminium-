@@ -20,7 +20,7 @@ export function VideoGrid({ videos, locale }: { videos: readonly WorkVideo[]; lo
           >
             <source src={`/videos/${video.id}.mp4`} type="video/mp4" />
           </video>
-          <figcaption className="mt-2 text-sm text-alu">{video.caption[locale]}</figcaption>
+          <figcaption className="mt-2 font-hand text-sm text-alu">{video.caption[locale]}</figcaption>
         </figure>
       ))}
     </div>

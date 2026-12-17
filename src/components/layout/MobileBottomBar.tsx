@@ -93,7 +93,7 @@ export function MobileBottomBar({ locale }: { locale: Locale }) {
         <a
           href={buildTelHref(primary.id)}
           tabIndex={hidden ? -1 : 0}
-          className="inline-flex min-h-11 items-center flex h-full items-center justify-center gap-2 whitespace-nowrap bg-sign-red text-sm font-bold text-white no-underline active:bg-sign-red-hover"
+          className="inline-flex min-h-11 items-center flex h-full items-center justify-center gap-2 whitespace-nowrap bg-sign-red text-sm font-medium text-white no-underline active:bg-sign-red-hover"
         >
           <PhoneIcon size={17} />
           <span>{copy.call}</span>
@@ -103,7 +103,7 @@ export function MobileBottomBar({ locale }: { locale: Locale }) {
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={hidden ? -1 : 0}
-          className="flex h-full items-center justify-center gap-2 whitespace-nowrap bg-wa text-sm font-bold text-white no-underline active:bg-wa-hover"
+          className="flex h-full items-center justify-center gap-2 whitespace-nowrap bg-wa text-sm font-medium text-white no-underline active:bg-wa-hover"
         >
           <WhatsAppIcon size={18} />
           <span>{copy.whatsapp}</span>

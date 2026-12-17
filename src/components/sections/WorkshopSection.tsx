@@ -22,7 +22,7 @@ export function WorkshopSection({ locale }: { locale: Locale }) {
           <div className="lg:col-span-6">
             <h2
               id="workshop-heading"
-              className="font-display text-3xl font-bold text-ink sm:text-4xl lg:text-5xl"
+              className="text-3xl font-normal text-ink sm:text-4xl lg:text-5xl"
             >
               {copy.heading}
             </h2>
@@ -32,7 +32,7 @@ export function WorkshopSection({ locale }: { locale: Locale }) {
           {/* Exact verbatim signboard trust statement */}
           <div className="lg:col-span-6">
             <blockquote className="m-0 border border-frame/25 bg-surface shadow-card p-5 sm:p-6">
-              <p lang="hi" className="m-0 font-display text-lg font-semibold leading-[1.6] text-ink sm:text-xl">
+              <p lang="hi" className="m-0 text-lg font-normal leading-[1.6] text-ink sm:text-xl">
                 “{BUSINESS.signboardStatement}”
               </p>
               <footer className="mt-3 text-xs font-medium text-ink-soft">

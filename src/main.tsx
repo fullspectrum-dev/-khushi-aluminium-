@@ -1,8 +1,8 @@
-import '@fontsource-variable/anek-devanagari/wght.css';
-import '@fontsource/mukta/devanagari-400.css';
-import '@fontsource/mukta/latin-400.css';
-import '@fontsource/mukta/devanagari-600.css';
-import '@fontsource/mukta/latin-600.css';
+import '@fontsource/poppins/devanagari-400.css';
+import '@fontsource/poppins/devanagari-500.css';
+import '@fontsource/poppins/devanagari-600.css';
+import '@fontsource/oregano/latin-400.css';
+import '@fontsource/kalam/devanagari-400.css';
 import './index.css';
 
 import { createRoot, hydrateRoot } from 'react-dom/client';

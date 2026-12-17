@@ -92,14 +92,14 @@ export function Lightbox({
     >
       {/* Top bar */}
       <div className="flex items-center justify-between gap-4 border-b border-alu/20 px-4 py-3 sm:px-6">
-        <span className="font-mono text-sm tabular-nums text-alu">
+        <span className="text-sm tabular-nums text-alu">
           {activeIndex + 1} / {photos.length}
         </span>
         <button
           ref={closeBtnRef}
           type="button"
           onClick={onClose}
-          className="inline-flex h-11 items-center gap-2 rounded-md border border-alu/40 px-3.5 text-sm font-semibold text-white hover:bg-white/10"
+          className="inline-flex h-11 items-center gap-2 rounded-md border border-alu/40 px-3.5 text-sm font-medium text-white hover:bg-white/10"
         >
           <span>{copy.closeLightbox}</span>
           <CloseIcon size={18} />
@@ -131,7 +131,7 @@ export function Lightbox({
           <button
             type="button"
             onClick={() => onChangeIndex((activeIndex - 1 + photos.length) % photos.length)}
-            className="inline-flex h-12 items-center gap-2 rounded-md border border-alu/40 px-4 text-sm font-semibold text-white hover:bg-white/10"
+            className="inline-flex h-12 items-center gap-2 rounded-md border border-alu/40 px-4 text-sm font-medium text-white hover:bg-white/10"
           >
             <ArrowLeftIcon size={18} />
             <span>{copy.prevLabel}</span>
@@ -139,7 +139,7 @@ export function Lightbox({
           <button
             type="button"
             onClick={() => onChangeIndex((activeIndex + 1) % photos.length)}
-            className="inline-flex h-12 items-center gap-2 rounded-md border border-alu/40 px-4 text-sm font-semibold text-white hover:bg-white/10"
+            className="inline-flex h-12 items-center gap-2 rounded-md border border-alu/40 px-4 text-sm font-medium text-white hover:bg-white/10"
           >
             <span>{copy.nextLabel}</span>
             <ArrowRightIcon size={18} />

@@ -141,7 +141,7 @@ export function PhotoFrame({
               </svg>
 
               <div className="relative z-10 flex items-center justify-between gap-2 text-xs tabular-nums">
-                <span className={isDark ? 'font-medium text-sign-yel' : 'font-semibold text-sign-red-text'}>
+                <span className={isDark ? 'font-medium text-sign-yel' : 'font-medium text-sign-red-text'}>
                   {copy.placeholderTitle}
                 </span>
                 <span className={isDark ? 'text-alu/75' : 'text-ink-soft'}>{photo.aspectRatio}</span>
@@ -149,7 +149,7 @@ export function PhotoFrame({
 
               <div className="relative z-10 my-auto py-3">
                 <p
-                  className={`font-display text-base font-semibold leading-snug sm:text-lg ${
+                  className={`text-base font-medium leading-snug sm:text-lg ${
                     isDark ? 'text-white' : 'text-ink'
                   }`}
                 >
@@ -163,7 +163,7 @@ export function PhotoFrame({
               </div>
 
               <div
-                className={`relative z-10 truncate border-t pt-2 font-mono text-xs ${
+                className={`relative z-10 truncate border-t pt-2 text-xs ${
                   isDark ? 'border-alu/20 text-alu/80' : 'border-frame/15 text-ink-soft'
                 }`}
               >
@@ -176,7 +176,7 @@ export function PhotoFrame({
 
       {showCaption ? (
         <figcaption
-          className={`mt-2.5 text-sm leading-snug ${isDark ? 'text-alu' : 'text-ink-soft'}`}
+          className={`mt-2.5 font-hand text-sm leading-snug ${isDark ? 'text-alu' : 'text-ink-soft'}`}
         >
           {photo.caption[locale]}
         </figcaption>

@@ -22,7 +22,7 @@ export function Footer({ locale }: { locale: Locale }) {
               className="inline-flex items-center gap-3 text-white no-underline"
             >
               <BrandLogo className="h-10 w-auto shrink-0" />
-              <span className="font-display text-lg font-bold leading-snug text-white">
+              <span className="text-lg font-medium leading-snug text-white">
                 {BUSINESS.fullName[locale]}
               </span>
             </AppLink>
@@ -37,7 +37,7 @@ export function Footer({ locale }: { locale: Locale }) {
                   <span className="font-medium text-white">{person.name[locale]}:</span>
                   <a
                     href={buildTelHref(person.id)}
-                    className="inline-flex min-h-11 items-center font-mono tabular-nums text-alu underline-offset-4 hover:text-white hover:underline"
+                    className="inline-flex min-h-11 items-center tabular-nums text-alu underline-offset-4 hover:text-white hover:underline"
                   >
                     {person.phoneDisplay}
                   </a>
@@ -48,7 +48,7 @@ export function Footer({ locale }: { locale: Locale }) {
 
           {/* Services */}
           <div className="md:col-span-4">
-            <h2 className="font-display text-base font-bold text-white">
+            <h2 className="text-base font-normal text-white">
               {copy.footer.servicesHeading}
             </h2>
             <ul className="m-0 mt-3 list-none space-y-2 p-0 text-sm">
@@ -81,7 +81,7 @@ export function Footer({ locale }: { locale: Locale }) {
 
           {/* Pages & Facebook */}
           <div className="md:col-span-3">
-            <h2 className="font-display text-base font-bold text-white">
+            <h2 className="text-base font-normal text-white">
               {copy.footer.linksHeading}
             </h2>
             <ul className="m-0 mt-3 list-none space-y-2 p-0 text-sm">
@@ -132,16 +132,15 @@ export function Footer({ locale }: { locale: Locale }) {
         </div>
       </div>
       {/* Oversized faded wordmark */}
-      <svg aria-hidden="true" viewBox="0 0 1000 270" className="mx-auto block w-full max-w-6xl select-none px-4 pb-4 font-display font-extrabold">
+      <svg aria-hidden="true" viewBox="0 0 1000 120" className="block w-full select-none font-semibold">
         <defs>
-          <linearGradient id="wordmark-fade" x1="0" y1="0" x2="0" y2="270" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#C9CED0" stopOpacity="0.32" />
-            <stop offset="1" stopColor="#C9CED0" stopOpacity="0.07" />
+          <linearGradient id="wordmark-fade" x1="0" y1="0" x2="0" y2="120" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#1B2025" />
+            <stop offset="1" stopColor="#2A3138" />
           </linearGradient>
         </defs>
-        <g fill="url(#wordmark-fade)" textAnchor="middle">
-          <text x="500" y="112" fontSize="128" textLength="990" lengthAdjust="spacingAndGlyphs">Khushi Aluminium</text>
-          <text x="500" y="244" fontSize="136" textLength="990" lengthAdjust="spacingAndGlyphs">Koini Bazar</text>
+        <g fill="url(#wordmark-fade)" stroke="url(#wordmark-fade)" strokeWidth="1.8" textAnchor="middle">
+          <text x="500" y="119" fontSize="150" textLength="996" lengthAdjust="spacingAndGlyphs">Khushi Aluminium Koini Bazar</text>
         </g>
       </svg>
       {/* Spacer so the fixed 48px mobile bottom bar never covers footer text */}

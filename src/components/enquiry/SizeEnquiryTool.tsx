@@ -154,7 +154,7 @@ export function SizeEnquiryTool({
         <div className="max-w-2xl">
           <h2
             id={`${uid}-heading`}
-            className="font-display text-3xl font-bold text-ink sm:text-4xl lg:text-5xl"
+            className="text-3xl font-normal text-ink sm:text-4xl lg:text-5xl"
           >
             {heading ?? copy.heading}
           </h2>
@@ -171,7 +171,7 @@ export function SizeEnquiryTool({
             <div className="space-y-8 lg:col-span-7">
               {/* Step 1: Choose service */}
               <fieldset className="m-0 border-0 p-0">
-                <legend className="font-display text-xl font-bold text-ink">
+                <legend className="text-xl font-medium text-ink">
                   {copy.stepWork}
                 </legend>
                 <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -183,7 +183,7 @@ export function SizeEnquiryTool({
                         type="button"
                         aria-pressed={selected}
                         onClick={() => updateField('service', svc.slug)}
-                        className={`min-h-12 rounded-md border px-3 py-2.5 text-left text-sm font-semibold transition-colors sm:text-base ${
+                        className={`min-h-12 rounded-md border px-3 py-2.5 text-left text-sm font-medium transition-colors sm:text-base ${
                           selected
                             ? 'border-frame bg-frame text-white'
                             : 'border-frame/30 bg-surface shadow-card text-ink hover:border-frame hover:bg-wall-deep'
@@ -200,7 +200,7 @@ export function SizeEnquiryTool({
               <div className="border-t border-frame/20 pt-6">
               <fieldset className="m-0 border-0 p-0">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <legend className="font-display text-xl font-bold text-ink">
+                  <legend className="text-xl font-medium text-ink">
                     {copy.stepSize}
                   </legend>
 
@@ -214,7 +214,7 @@ export function SizeEnquiryTool({
                         type="button"
                         aria-pressed={effectiveUnit === 'ft-in'}
                         onClick={() => updateField('unit', 'ft-in')}
-                        className={`min-h-10 px-3 text-xs font-semibold sm:text-sm ${
+                        className={`min-h-10 px-3 text-xs font-medium sm:text-sm ${
                           effectiveUnit === 'ft-in'
                             ? 'bg-frame text-white'
                             : 'text-ink hover:bg-wall-deep'
@@ -226,7 +226,7 @@ export function SizeEnquiryTool({
                         type="button"
                         aria-pressed={effectiveUnit === 'in'}
                         onClick={() => updateField('unit', 'in')}
-                        className={`min-h-10 px-3 text-xs font-semibold sm:text-sm ${
+                        className={`min-h-10 px-3 text-xs font-medium sm:text-sm ${
                           effectiveUnit === 'in'
                             ? 'bg-frame text-white'
                             : 'text-ink hover:bg-wall-deep'
@@ -247,7 +247,7 @@ export function SizeEnquiryTool({
                     className="mt-1 h-5 w-5 shrink-0 accent-frame"
                   />
                   <span>
-                    <span className="block text-sm font-bold text-ink sm:text-base">
+                    <span className="block text-sm font-medium text-ink sm:text-base">
                       {copy.unknownSizeToggle}
                     </span>
                     <span className="block text-xs text-ink-soft sm:text-sm">
@@ -261,7 +261,7 @@ export function SizeEnquiryTool({
                     {serviceDef.measurementMode === 'running-length' ? (
                       /* Running length for steel railing */
                       <div>
-                        <p className="mb-1.5 text-sm font-semibold text-ink">{copy.lengthLabel}</p>
+                        <p className="mb-1.5 text-sm font-normal text-ink">{copy.lengthLabel}</p>
                         <div className="grid grid-cols-2 gap-3 sm:max-w-sm">
                           {effectiveUnit === 'ft-in' ? (
                             <label className="block">
@@ -291,7 +291,7 @@ export function SizeEnquiryTool({
                           </label>
                         </div>
                         {errors.length ? (
-                          <p role="alert" className="mt-1.5 text-sm font-medium text-sign-red-text">
+                          <p role="alert" className="mt-1.5 text-sm font-normal text-sign-red-text">
                             {errors.length}
                           </p>
                         ) : null}
@@ -300,7 +300,7 @@ export function SizeEnquiryTool({
                       /* Width & Height inputs */
                       <div className="grid gap-4 sm:grid-cols-2">
                         <div>
-                          <p className="mb-1.5 text-sm font-semibold text-ink">{copy.widthLabel}</p>
+                          <p className="mb-1.5 text-sm font-normal text-ink">{copy.widthLabel}</p>
                           <div className={`grid gap-2 ${effectiveUnit === 'ft-in' ? 'grid-cols-2' : 'grid-cols-1'}`}>
                             {effectiveUnit === 'ft-in' ? (
                               <label className="block">
@@ -330,14 +330,14 @@ export function SizeEnquiryTool({
                             </label>
                           </div>
                           {errors.width ? (
-                            <p role="alert" className="mt-1.5 text-sm font-medium text-sign-red-text">
+                            <p role="alert" className="mt-1.5 text-sm font-normal text-sign-red-text">
                               {errors.width}
                             </p>
                           ) : null}
                         </div>
 
                         <div>
-                          <p className="mb-1.5 text-sm font-semibold text-ink">{copy.heightLabel}</p>
+                          <p className="mb-1.5 text-sm font-normal text-ink">{copy.heightLabel}</p>
                           <div className={`grid gap-2 ${effectiveUnit === 'ft-in' ? 'grid-cols-2' : 'grid-cols-1'}`}>
                             {effectiveUnit === 'ft-in' ? (
                               <label className="block">
@@ -367,7 +367,7 @@ export function SizeEnquiryTool({
                             </label>
                           </div>
                           {errors.height ? (
-                            <p role="alert" className="mt-1.5 text-sm font-medium text-sign-red-text">
+                            <p role="alert" className="mt-1.5 text-sm font-normal text-sign-red-text">
                               {errors.height}
                             </p>
                           ) : null}
@@ -380,7 +380,7 @@ export function SizeEnquiryTool({
                       {serviceDef.measurementMode !== 'running-length' ? (
                         <div className="w-28">
                           <label className="block">
-                            <span className="text-sm font-semibold text-ink">
+                            <span className="text-sm font-medium text-ink">
                               {copy.quantityLabel}
                             </span>
                             <input
@@ -397,7 +397,7 @@ export function SizeEnquiryTool({
 
                       {serviceDef.supportsShutters ? (
                         <div>
-                          <p className="mb-1 text-sm font-semibold text-ink">
+                          <p className="mb-1 text-sm font-normal text-ink">
                             {copy.shuttersLabel}
                           </p>
                           <div className="inline-flex border border-frame/35 bg-surface shadow-card">
@@ -407,7 +407,7 @@ export function SizeEnquiryTool({
                                 type="button"
                                 aria-pressed={values.shutters === count}
                                 onClick={() => updateField('shutters', count)}
-                                className={`min-h-12 px-4 text-sm font-semibold ${
+                                className={`min-h-12 px-4 text-sm font-medium ${
                                   values.shutters === count
                                     ? 'bg-frame text-white'
                                     : 'text-ink hover:bg-wall-deep'
@@ -421,7 +421,7 @@ export function SizeEnquiryTool({
                       ) : null}
                     </div>
                     {errors.quantity ? (
-                      <p role="alert" className="mt-1 text-sm font-medium text-sign-red-text">
+                      <p role="alert" className="mt-1 text-sm font-normal text-sign-red-text">
                         {errors.quantity}
                       </p>
                     ) : null}
@@ -430,9 +430,9 @@ export function SizeEnquiryTool({
                     {serviceDef.measurementMode === 'running-length' &&
                     metrics.lengthTotalInches !== null ? (
                       <div className="border border-frame/25 bg-surface shadow-card p-3.5">
-                        <p className="text-sm font-semibold text-ink tabular-nums">
+                        <p className="text-sm font-normal text-ink tabular-nums">
                           {copy.runningLengthPrefix}:{' '}
-                          <span className="font-display text-lg font-bold">
+                          <span className="text-lg font-medium">
                             {formatFeetFromInches(metrics.lengthTotalInches)} {copy.runningLengthUnit}
                           </span>
                         </p>
@@ -442,9 +442,9 @@ export function SizeEnquiryTool({
 
                     {serviceDef.measurementMode !== 'running-length' && totalAreaSqFt > 0 ? (
                       <div className="border border-frame/25 bg-surface shadow-card p-3.5">
-                        <p className="text-sm font-semibold text-ink tabular-nums">
+                        <p className="text-sm font-normal text-ink tabular-nums">
                           {copy.areaPrefix}:{' '}
-                          <span className="font-display text-lg font-bold">
+                          <span className="text-lg font-medium">
                             {formatAreaSqFt(totalAreaSqFt)} {copy.areaUnit}
                           </span>
                           {metrics.quantity > 1 ? (
@@ -464,12 +464,12 @@ export function SizeEnquiryTool({
               {/* Step 3: Name, village/area, optional note */}
               <div className="border-t border-frame/20 pt-6">
               <fieldset className="m-0 border-0 p-0">
-                <legend className="font-display text-xl font-bold text-ink">
+                <legend className="text-xl font-medium text-ink">
                   {copy.stepDetails}
                 </legend>
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
                   <label className="block">
-                    <span className="text-sm font-semibold text-ink">{copy.nameLabel}</span>
+                    <span className="text-sm font-medium text-ink">{copy.nameLabel}</span>
                     <input
                       type="text"
                       value={values.name}
@@ -480,7 +480,7 @@ export function SizeEnquiryTool({
                     />
                   </label>
                   <label className="block">
-                    <span className="text-sm font-semibold text-ink">{copy.placeLabel}</span>
+                    <span className="text-sm font-medium text-ink">{copy.placeLabel}</span>
                     <input
                       type="text"
                       value={values.place}
@@ -491,7 +491,7 @@ export function SizeEnquiryTool({
                   </label>
                 </div>
                 <label className="mt-4 block">
-                  <span className="text-sm font-semibold text-ink">{copy.noteLabel}</span>
+                  <span className="text-sm font-medium text-ink">{copy.noteLabel}</span>
                   <textarea
                     rows={2}
                     value={values.note}
@@ -506,7 +506,7 @@ export function SizeEnquiryTool({
               {/* Step 4: Choose recipient */}
               <div className="border-t border-frame/20 pt-6">
               <fieldset className="m-0 border-0 p-0">
-                <legend className="font-display text-xl font-bold text-ink">
+                <legend className="text-xl font-medium text-ink">
                   {copy.stepContact}
                 </legend>
                 <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
@@ -525,11 +525,11 @@ export function SizeEnquiryTool({
                         }`}
                       >
                         <span>
-                          <span className="block font-display text-lg font-bold">
+                          <span className="block text-lg font-medium">
                             {person.name[locale]}
                           </span>
                           <span
-                            className={`block font-mono text-xs tabular-nums ${
+                            className={`block text-xs tabular-nums ${
                               selected ? 'text-alu' : 'text-ink-soft'
                             }`}
                           >
@@ -537,7 +537,7 @@ export function SizeEnquiryTool({
                           </span>
                         </span>
                         <span
-                          className={`text-xs font-semibold ${
+                          className={`text-xs font-medium ${
                             selected ? 'text-sign-yel' : 'text-ink-soft'
                           }`}
                         >
@@ -568,8 +568,8 @@ export function SizeEnquiryTool({
 
               {/* Message preview */}
               <div className="border border-frame/25 bg-surface shadow-card p-4">
-                <p className="font-display text-sm font-bold text-ink">{copy.previewHeading}</p>
-                <pre className="m-0 mt-2 max-h-60 overflow-auto whitespace-pre-wrap break-words border-t border-frame/15 pt-2.5 font-body text-sm leading-relaxed text-ink">
+                <p className="text-sm font-medium text-ink">{copy.previewHeading}</p>
+                <pre className="m-0 mt-2 max-h-60 overflow-auto whitespace-pre-wrap break-words border-t border-frame/15 pt-2.5 text-sm leading-relaxed text-ink">
                   {message}
                 </pre>
               </div>
@@ -581,7 +581,7 @@ export function SizeEnquiryTool({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={handleOpenWhatsapp}
-                  className="inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-md bg-wa px-5 text-base font-bold text-white no-underline transition-colors hover:bg-wa-hover"
+                  className="inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-md bg-wa px-5 text-base font-medium text-white no-underline transition-colors hover:bg-wa-hover"
                 >
                   <WhatsAppIcon size={20} />
                   <span>{copy.submitWhatsapp}</span>
@@ -591,14 +591,14 @@ export function SizeEnquiryTool({
                   <button
                     type="button"
                     onClick={() => void handleCopyMessage()}
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-frame/40 bg-white px-3 text-sm font-semibold text-ink hover:bg-wall-deep"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-frame/40 bg-white px-3 text-sm font-medium text-ink hover:bg-wall-deep"
                   >
                     {copyState === 'copied' ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
                     <span>{copyState === 'copied' ? copy.copiedMessage : copy.copyMessage}</span>
                   </button>
                   <a
                     href={buildTelHref(selectedContact.id)}
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-sign-red px-3 text-sm font-bold text-white no-underline hover:bg-sign-red-hover"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-sign-red px-3 text-sm font-medium text-white no-underline hover:bg-sign-red-hover"
                   >
                     <PhoneIcon size={16} />
                     <span>{copy.callInstead}</span>
@@ -609,7 +609,7 @@ export function SizeEnquiryTool({
                 <div aria-live="polite" className="min-h-6">
                   {statusMessage ? (
                     <p
-                      className={`m-0 border p-3 text-sm font-semibold ${
+                      className={`m-0 border p-3 text-sm font-normal ${
                         validation.valid && statusMessage === copy.openedNotice
                           ? 'border-wa/40 bg-wa/10 text-wa'
                           : 'border-sign-red/40 bg-sign-red/10 text-sign-red-text'
@@ -619,7 +619,7 @@ export function SizeEnquiryTool({
                     </p>
                   ) : null}
                   {copyState === 'failed' ? (
-                    <p className="m-0 mt-1 text-xs font-medium text-sign-red-text">
+                    <p className="m-0 mt-1 text-xs font-normal text-sign-red-text">
                       {copy.copyFailed}
                     </p>
                   ) : null}

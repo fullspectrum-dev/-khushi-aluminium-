@@ -51,9 +51,9 @@ export function LiveProportionDrawing({
   return (
     <figure className="m-0 flex flex-col border border-frame/20 bg-[#F4F5F2] p-4">
       <div className="mb-2 flex items-center justify-between gap-2 border-b border-frame/15 pb-2">
-        <span className="font-display text-sm font-bold text-ink">{caption}</span>
+        <span className="text-sm font-medium text-ink">{caption}</span>
         {kind === 'window' ? (
-          <span className="font-mono text-xs tabular-nums text-ink-soft">{shutters}T</span>
+          <span className="text-xs tabular-nums text-ink-soft">{shutters}T</span>
         ) : null}
       </div>
 
@@ -262,7 +262,8 @@ export function LiveProportionDrawing({
               stroke="none"
               fill="#17191A"
               fontSize="12"
-              fontWeight="700"
+              fontWeight="400"
+              className="font-hand"
             >
               {widthText}
             </text>
@@ -284,7 +285,8 @@ export function LiveProportionDrawing({
               stroke="none"
               fill="#17191A"
               fontSize="11.5"
-              fontWeight="700"
+              fontWeight="400"
+              className="font-hand"
             >
               {heightText}
             </text>

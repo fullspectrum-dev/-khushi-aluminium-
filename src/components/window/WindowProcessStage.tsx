@@ -112,7 +112,8 @@ export function WindowProcessStage({
           textAnchor="middle"
           stroke="none"
           fontSize="14"
-          fontWeight="600"
+          fontWeight="400"
+          className="font-hand"
           fill="#17191A"
         >
           {widthLabel}
@@ -131,7 +132,8 @@ export function WindowProcessStage({
           textAnchor="middle"
           stroke="none"
           fontSize="14"
-          fontWeight="600"
+          fontWeight="400"
+          className="font-hand"
           fill="#17191A"
         >
           {heightLabel}

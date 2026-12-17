@@ -113,7 +113,7 @@ export function Header({ locale }: { locale: Locale }) {
             className="flex min-h-11 shrink-0 items-center gap-2.5 whitespace-nowrap text-ink no-underline"
           >
             <BrandLogo className="h-7 w-auto shrink-0 md:h-9" />
-            <span className="font-display text-base font-bold text-ink whitespace-nowrap sm:text-lg">
+            <span className="text-base font-medium text-ink whitespace-nowrap sm:text-lg">
               {BUSINESS.shortName[locale]}
             </span>
           </AppLink>
@@ -166,7 +166,7 @@ export function Header({ locale }: { locale: Locale }) {
             <AppLink
               href={langSwitchHref}
               hrefLang={otherLocale === 'hi' ? 'hi-IN' : 'en-IN'}
-              className="relative inline-flex h-10 min-w-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-md border border-frame/30 bg-transparent px-2.5 text-sm font-semibold text-ink no-underline transition-colors hover:bg-wall-deep"
+              className="relative inline-flex h-10 min-w-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-md border border-frame/30 bg-transparent px-2.5 text-sm font-medium text-ink no-underline transition-colors hover:bg-wall-deep"
             >
               <span>{copy.switchLangLabel}</span>
               <span className="sr-only"> ({copy.switchLangAria})</span>
@@ -174,7 +174,7 @@ export function Header({ locale }: { locale: Locale }) {
 
             <a
               href={buildTelHref(primaryContact.id)}
-              className="hidden h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-md bg-sign-red px-4 text-sm font-semibold text-white no-underline transition-colors hover:bg-sign-red-hover md:inline-flex"
+              className="hidden h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-md bg-sign-red px-4 text-sm font-medium text-white no-underline transition-colors hover:bg-sign-red-hover md:inline-flex"
             >
               <PhoneIcon size={16} />
               <span>{copy.call}</span>
@@ -223,7 +223,7 @@ export function Header({ locale }: { locale: Locale }) {
         >
           {/* Shutter interlock trim */}
           <div className="flex h-14 items-center justify-between border-b border-frame/20 px-4">
-            <span className="font-display text-base font-bold text-ink">
+            <span className="text-base font-medium text-ink">
               {BUSINESS.shortName[locale]}
             </span>
             <button
@@ -241,35 +241,35 @@ export function Header({ locale }: { locale: Locale }) {
             <AppLink
               href={homePath(locale)}
               onClick={() => setMenuOpen(false)}
-              className="flex min-h-14 items-center font-display text-2xl font-bold text-ink no-underline"
+              className="flex min-h-14 items-center text-2xl font-medium text-ink no-underline"
             >
               {getCopy(locale).footer.homeLink}
             </AppLink>
             <AppLink
               href={workPath(locale)}
               onClick={() => setMenuOpen(false)}
-              className="flex min-h-14 items-center font-display text-2xl font-bold text-ink no-underline"
+              className="flex min-h-14 items-center text-2xl font-medium text-ink no-underline"
             >
               {copy.work}
             </AppLink>
             <AppLink
               href={servicesHref}
               onClick={() => setMenuOpen(false)}
-              className="flex min-h-14 items-center font-display text-2xl font-bold text-ink no-underline"
+              className="flex min-h-14 items-center text-2xl font-medium text-ink no-underline"
             >
               {copy.services}
             </AppLink>
             <AppLink
               href={contactPath(locale)}
               onClick={() => setMenuOpen(false)}
-              className="flex min-h-14 items-center font-display text-2xl font-bold text-ink no-underline"
+              className="flex min-h-14 items-center text-2xl font-medium text-ink no-underline"
             >
               {copy.contact}
             </AppLink>
             <AppLink
               href={langSwitchHref}
               onClick={() => setMenuOpen(false)}
-              className="flex min-h-14 items-center justify-between text-base font-semibold text-sign-red-text no-underline"
+              className="flex min-h-14 items-center justify-between text-base font-medium text-sign-red-text no-underline"
             >
               <span>{copy.switchLangAria}</span>
               <span className="border border-frame/30 px-2.5 py-1 text-sm text-ink">
@@ -284,8 +284,8 @@ export function Header({ locale }: { locale: Locale }) {
               {BUSINESS.contacts.map((person) => (
                 <div key={person.id} className="flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="font-display text-sm font-bold text-ink">{person.name[locale]}</p>
-                    <p className="font-mono text-xs tabular-nums text-ink-soft">{person.phoneDisplay}</p>
+                    <p className="text-sm font-medium text-ink">{person.name[locale]}</p>
+                    <p className="text-xs tabular-nums text-ink-soft">{person.phoneDisplay}</p>
                   </div>
                   <div className="flex shrink-0 items-center gap-1.5">
                     <a

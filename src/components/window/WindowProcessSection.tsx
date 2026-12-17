@@ -120,7 +120,7 @@ export function WindowProcessSection({ locale }: WindowProcessSectionProps) {
         <div className="max-w-2xl">
           <h2
             id="process-heading"
-            className="font-display text-3xl font-bold text-ink sm:text-4xl lg:text-5xl"
+            className="text-3xl font-normal text-ink sm:text-4xl lg:text-5xl"
           >
             {copy.heading}
           </h2>
@@ -175,13 +175,13 @@ export function WindowProcessSection({ locale }: WindowProcessSectionProps) {
                       >
                         <span className="flex items-baseline gap-2.5">
                           <span
-                            className={`font-mono text-xs tabular-nums ${
+                            className={`text-xs tabular-nums ${
                               isCurrent ? 'text-sign-yel' : 'text-ink-soft'
                             }`}
                           >
                             {stage.index}
                           </span>
-                          <span className="font-display text-base font-bold sm:text-lg lg:text-2xl">
+                          <span className="font-hand text-base font-normal sm:text-lg lg:text-2xl">
                             {stage.title}
                           </span>
                         </span>
@@ -193,10 +193,10 @@ export function WindowProcessSection({ locale }: WindowProcessSectionProps) {
 
               {/* Active stage explanation */}
               <div className="mt-4 min-h-[112px] border border-frame/15 bg-surface shadow-card p-4 sm:p-5">
-                <p className="font-mono text-xs font-semibold tabular-nums text-sign-red-text">
+                <p className="text-xs font-normal tabular-nums text-sign-red-text">
                   {copy.stageLabel} {activeStage.index} / 04 - {activeStage.title}
                 </p>
-                <p className="mt-1.5 font-display text-lg font-bold text-ink sm:text-xl">
+                <p className="mt-1.5 text-lg font-medium text-ink sm:text-xl">
                   {activeStage.summary}
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink-soft sm:text-base">
@@ -228,12 +228,12 @@ export function WindowProcessSection({ locale }: WindowProcessSectionProps) {
                 ariaLabel={`${copy.stageLabel} ${stage.index}: ${stage.title}`}
               />
               <div className="mt-4 flex items-baseline gap-2.5">
-                <span className="font-mono text-xs font-semibold tabular-nums text-sign-red-text">
+                <span className="text-xs font-medium tabular-nums text-sign-red-text">
                   {stage.index}
                 </span>
-                <h3 className="font-display text-2xl font-bold text-ink">{stage.title}</h3>
+                <h3 className="font-hand text-2xl font-normal text-ink">{stage.title}</h3>
               </div>
-              <p className="mt-1.5 font-medium text-ink">{stage.summary}</p>
+              <p className="mt-1.5 font-normal text-ink">{stage.summary}</p>
               <p className="mt-1 text-sm text-ink-soft">{stage.detail}</p>
             </li>
           ))}

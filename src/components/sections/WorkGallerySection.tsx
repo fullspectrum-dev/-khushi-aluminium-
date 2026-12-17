@@ -62,7 +62,7 @@ export function WorkGallerySection({ locale }: { locale: Locale }) {
           <div className="max-w-2xl">
             <h2
               id="work-heading"
-              className="font-display text-3xl font-bold text-white sm:text-4xl lg:text-5xl"
+              className="text-3xl font-normal text-white sm:text-4xl lg:text-5xl"
             >
               {copy.heading}
             </h2>
@@ -88,7 +88,7 @@ export function WorkGallerySection({ locale }: { locale: Locale }) {
             </button>
             <AppLink
               href={workPath(locale)}
-              className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-md border border-sign-yel/80 px-4 text-sm font-semibold text-sign-yel no-underline transition-colors hover:bg-sign-yel hover:text-frame"
+              className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-md border border-sign-yel/80 px-4 text-sm font-medium text-sign-yel no-underline transition-colors hover:bg-sign-yel hover:text-frame"
             >
               <span>{copy.viewAll}</span>
               <ArrowRightIcon size={16} />
@@ -135,7 +135,7 @@ export function WorkGallerySection({ locale }: { locale: Locale }) {
       </div>
 
       <div className="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-8">
-        <h3 className="mb-5 font-display text-2xl font-bold text-white sm:text-3xl">{copy.videosHeading}</h3>
+        <h3 className="mb-5 text-2xl font-medium text-white sm:text-3xl">{copy.videosHeading}</h3>
         <VideoGrid videos={WORK_VIDEOS} locale={locale} />
       </div>
 
