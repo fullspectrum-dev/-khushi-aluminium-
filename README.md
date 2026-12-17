@@ -1,50 +1,107 @@
-# खुशी एल्युमिनियम - Khushi Aluminium Website
+# खुशी एल्युमिनियम · Khushi Aluminium
 
-Static, bilingual (Hindi default + English at `/en`) frontend-only website for **Khushi Aluminium Fabrication & Glass House**, Koini Bazar, Gopalganj, Bihar 841427.
+A fast, bilingual (Hindi and English) website for **Khushi Aluminium Fabrication & Glass House**, Koini Bazar, Gopalganj, Bihar 841427.
 
-## Quick Commands
+It shows the shop's work and lets customers send their window or door measurements straight to WhatsApp. It is a static site: no backend, database, login or API key is needed to run it.
+
+![Khushi Aluminium](public/og-image.png)
+
+## Features
+
+- **Two languages:** Hindi by default, English under `/en`
+- **Services:** aluminium windows and doors, partitions, steel railing, glass work and photo framing, each with its own page
+- **Enquiry tool:** enter the size and a ready-made WhatsApp message is prepared
+- **Gallery:** real shop photos and videos with a lightbox
+- **Animations:** a sliding window you can drag, and a four-step "how your window is made" scroll sequence
+- **Dark mode:** follows the device setting and remembers the visitor's choice
+- **Accessible:** keyboard friendly, with reduced-motion and low-data fallbacks
+- **SEO:** prerendered pages, `hreflang`, sitemap, robots file and business structured data
+
+## Tech stack
+
+| Area | Tools |
+|------|-------|
+| UI | React 19, TypeScript |
+| Styling | Tailwind CSS 4 |
+| Animation | GSAP and ScrollTrigger |
+| Build | Vite, with a custom prerender script |
+| Images | Sharp (AVIF and WebP) |
+| Testing | Vitest, Playwright, axe |
+| Fonts | DM Sans, Poppins, Oregano, Kalam (self-hosted) |
+
+## Getting started
+
+**Requirements:** Node.js 22.12 or newer.
 
 ```bash
-npm install               # install dependencies
-npm run dev               # local preview on http://localhost:3008
-npm run brand:assets      # regenerate favicon, app icons, and 1200x630 og-image.png
-npm run images:optimize   # process originals in raw-photos/ into AVIF/WebP in public/photos/
-npm run build             # build static site into out/ (and dist/)
-NEXT_PUBLIC_SITE_URL=https://your-domain.com npm run build:release
-npm run preview           # serve the static out/ folder on http://127.0.0.1:4173
-npm run check:content     # fails if any photo placeholder remains
-npm run typecheck         # strict TypeScript check
-npm run test              # unit + static build integrity tests
-npm run test:e2e          # Playwright end-to-end + axe accessibility tests against out/
+git clone https://github.com/fullspectrum-dev/-khushi-aluminium-.git
+cd -- -khushi-aluminium-
+npm install
+npm run dev
 ```
 
-## 1. How to change a phone number, address, or hours
+Open <http://localhost:3008>.
 
-Open **`src/content/business.ts`**.  
-Every phone number, WhatsApp number, address, map coordinate, and opening-hours string on the entire website comes from that single file.
+## Scripts
 
-- Update `phoneDisplay` (e.g. `+91 96253 69398`), `phoneE164` (`+919625369398`), and `whatsappDigits` (`919625369398`) together for the contact you want to change.
-- Run `npm run build && npm run test` to verify all `tel:` links and WhatsApp links update cleanly.
+| Command | What it does |
+|---------|--------------|
+| `npm run dev` | Start the development server on port 3008 |
+| `npm run build` | Build and prerender the site into `out/` |
+| `npm run build:release` | Production build; requires `NEXT_PUBLIC_SITE_URL` |
+| `npm run preview` | Serve `out/` on <http://127.0.0.1:4173> |
+| `npm run typecheck` | Strict TypeScript check |
+| `npm test` | Unit and static build tests |
+| `npm run test:e2e` | End-to-end and accessibility tests against `out/` |
+| `npm run check:content` | Check that all shop photos are present |
+| `npm run images:optimize` | Turn `raw-photos/` into web images |
+| `npm run brand:assets` | Regenerate icons and the social preview image |
 
-## 2. Photos and videos
+## Project structure
 
-See **`CONTENT_TODO.md`**.
+```text
+├── public/          Static files: photos, videos, icons, headers
+├── raw-photos/      Original photos used to make the web images
+├── scripts/         Image, brand and prerender scripts
+├── src/
+│   ├── components/  Layout, sections, gallery, enquiry and window drawings
+│   ├── content/     Business details, text in both languages, services, media lists
+│   ├── lib/         Routing, SEO, phone, WhatsApp and measurement helpers
+│   └── pages/       Home, service, work, contact and 404 pages
+└── tests/           Unit and end-to-end tests
+```
 
-## 3. How to build for production
+## Editing content
 
-Set your final domain in `NEXT_PUBLIC_SITE_URL` (no trailing slash) and run:
+| To change | Edit |
+|-----------|------|
+| Phone, WhatsApp, address, hours, map | `src/content/business.ts` |
+| Hindi text | `src/content/copy.hi.ts` |
+| English text | `src/content/copy.en.ts` |
+| Services | `src/content/services.ts` |
+| Photos | `src/content/gallery.ts` and `scripts/optimize-images.mjs` |
+| Videos | `public/videos/` and `src/content/videos.ts` |
+
+**Adding a photo:** put the original in `raw-photos/`, list it in both files above, then run `npm run images:optimize`.
+
+See [CONTENT_TODO.md](CONTENT_TODO.md) for pending photos and details to confirm.
+
+## Deployment
+
+Set the final domain (without a trailing slash) and build:
 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://your-domain.com npm run build:release
 ```
 
-The release build intentionally fails if `NEXT_PUBLIC_SITE_URL` is missing, so canonical links, `hreflang`, `sitemap.xml`, and `robots.txt` never ship with a wrong domain.
+Then publish the `out/` folder to any static host, such as Vercel, Netlify, Cloudflare Pages or Nginx. On a Git-connected host, use:
 
-## 4. How to upload `out/` to a static host
+- **Build command:** `npm run build:release`
+- **Output directory:** `out`
+- **Environment variable:** `NEXT_PUBLIC_SITE_URL`
 
-After building, upload the entire contents of the **`out/`** folder to any static host (Cloudflare Pages, Netlify, GitHub Pages, or standard cPanel/Nginx hosting):
+The release build stops if the domain is missing, so search engines never receive wrong links. `public/_headers` is applied automatically by Netlify and Cloudflare Pages; other hosts need the same headers set in their own configuration.
 
-- **Cloudflare Pages / Netlify:** Drag and drop the `out/` folder (or connect your repository with build command `npm run build:release`, publish directory `out`, and env var `NEXT_PUBLIC_SITE_URL`). Both hosts automatically apply `out/_headers` (security headers + CSP allowing only the Google Maps iframe) and `out/404.html`.
-- **Shared hosting (cPanel / Nginx):** Upload everything inside `out/` into `public_html/` (or your site root) and configure the server to serve `404.html` on missing paths.
+## Usage rights
 
-No server, database, login, or API key is required.
+The shop name, logo, photos and videos belong to Khushi Aluminium Fabrication & Glass House. Please do not reuse them without permission.
