@@ -8,7 +8,7 @@ import { Reveal, SplitHeading } from './Reveal.tsx';
 export function CtaPanel({ locale }: { locale: Locale }) {
   const copy = getCopy(locale);
   return (
-    <section className="px-4 pb-16" data-hide-float>
+    <section className="later px-4 pb-16" data-hide-float>
       <Reveal className="cta centre">
         <SplitHeading lines={[copy.cta.heading]} className="h2-cta" />
         <p className="lead">{copy.cta.text}</p>

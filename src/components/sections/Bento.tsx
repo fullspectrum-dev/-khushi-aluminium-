@@ -99,7 +99,7 @@ export function Bento({ locale }: { locale: Locale }) {
   const copy = getCopy(locale);
   const b = copy.bento;
   return (
-    <section aria-labelledby="bento-heading" className="pb-16">
+    <section aria-labelledby="bento-heading" className="later pb-16">
       <div className="wrap centre mb-10">
         <SplitHeading id="bento-heading" lines={[b.heading]} />
         <p className="lead mt-3">{copy.workshop.lead}</p>

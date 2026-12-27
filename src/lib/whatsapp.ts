@@ -4,6 +4,9 @@ import { getCopy } from '../content/copy.ts';
 import { getServiceDefinition } from '../content/services.ts';
 import { formatCleanNumber, parseNumericInput, toTotalInches } from './measure.ts';
 
+// Zod's faster mode builds functions from text, which the site's security policy blocks.
+z.config({ jitless: true });
+
 export type MeasurementUnit = 'ft-in' | 'in';
 
 export interface EnquiryFormValues {

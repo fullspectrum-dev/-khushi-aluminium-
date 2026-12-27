@@ -37,7 +37,7 @@ export function WorkWall({ locale }: { locale: Locale }) {
   const move = (dir: 1 | -1) => wallRef.current?.scrollBy({ left: dir * wallRef.current.clientWidth * 0.7, behavior: 'smooth' });
 
   return (
-    <section aria-label={copy.wall.aria} className="pb-24">
+    <section aria-label={copy.wall.aria} className="later pb-8">
       <div className="wall-box">
         <div ref={wallRef} className="wall">
           {GALLERY_PHOTOS.map((photo, i) => (

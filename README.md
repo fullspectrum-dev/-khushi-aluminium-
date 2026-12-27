@@ -11,9 +11,9 @@ It shows the shop's work and lets customers send their window or door measuremen
 - **Two languages:** Hindi by default, English under `/en`
 - **Services:** aluminium windows and doors, partitions, steel railing, glass work and photo framing, each with its own page
 - **Enquiry tool:** enter the size and a ready-made WhatsApp message is prepared
-- **Gallery:** real shop photos and videos with a lightbox
-- **Animations:** a sliding window you can drag, and a four-step "how your window is made" scroll sequence
-- **Dark mode:** follows the device setting and remembers the visitor's choice
+- **Gallery:** real shop photos and videos with a full-page photo view
+- **Animations:** typed headlines, drifting photo rows, particle shapes, a sliding window you can drag, and a four-step "how your window is made" scroll sequence
+- **Dark design:** one dark theme with copper accents
 - **Accessible:** keyboard friendly, with reduced-motion and low-data fallbacks
 - **SEO:** prerendered pages, `hreflang`, sitemap, robots file and business structured data
 
@@ -23,11 +23,11 @@ It shows the shop's work and lets customers send their window or door measuremen
 |------|-------|
 | UI | React 19, TypeScript |
 | Styling | Tailwind CSS 4 |
-| Animation | GSAP and ScrollTrigger |
+| Animation | CSS, a small 2D canvas, GSAP and ScrollTrigger (loaded only on the windows page) |
 | Build | Vite, with a custom prerender script |
 | Images | Sharp (AVIF and WebP) |
 | Testing | Vitest, Playwright, axe |
-| Fonts | DM Sans, Poppins, Oregano, Kalam (self-hosted) |
+| Fonts | Inter, IBM Plex Sans, Poppins for Hindi (self-hosted) |
 
 ## Getting started
 
@@ -56,6 +56,7 @@ Open <http://localhost:3008>.
 | `npm run check:content` | Check that all shop photos are present |
 | `npm run images:optimize` | Turn `raw-photos/` into web images |
 | `npm run brand:assets` | Regenerate icons and the social preview image |
+| `npm run brand:wordmark` | Regenerate the large footer wordmark |
 
 ## Project structure
 
@@ -64,7 +65,7 @@ Open <http://localhost:3008>.
 ├── raw-photos/      Original photos used to make the web images
 ├── scripts/         Image, brand and prerender scripts
 ├── src/
-│   ├── components/  Layout, sections, gallery, enquiry and window drawings
+│   ├── components/  Layout, sections, service pages, gallery, enquiry and window drawings
 │   ├── content/     Business details, text in both languages, services, media lists
 │   ├── lib/         Routing, SEO, phone, WhatsApp and measurement helpers
 │   └── pages/       Home, service, work, contact and 404 pages
@@ -79,6 +80,7 @@ Open <http://localhost:3008>.
 | Hindi text | `src/content/copy.hi.ts` |
 | English text | `src/content/copy.en.ts` |
 | Services | `src/content/services.ts` |
+| Customer reviews | `src/content/reviews.ts` (shown on the home page once there are three real ones) |
 | Photos | `src/content/gallery.ts` and `scripts/optimize-images.mjs` |
 | Videos | `public/videos/` and `src/content/videos.ts` |
 
@@ -100,7 +102,9 @@ Then publish the `out/` folder to any static host, such as Vercel, Netlify, Clou
 - **Output directory:** `out`
 - **Environment variable:** `NEXT_PUBLIC_SITE_URL`
 
-The release build stops if the domain is missing, so search engines never receive wrong links. `public/_headers` is applied automatically by Netlify and Cloudflare Pages; other hosts need the same headers set in their own configuration.
+The release build stops if the domain is missing, is not `https://` or points to your own computer, so search engines never receive wrong links.
+
+**Vercel** reads the build command, output folder and security headers from `vercel.json`. Before deploying, add `NEXT_PUBLIC_SITE_URL=https://khushi-aluminium.vercel.app` under Project Settings, Environment Variables. Netlify and Cloudflare Pages read the headers from `public/_headers`; keep the two files the same.
 
 ## Usage rights
 

@@ -1,7 +1,6 @@
 import type { SiteCopy } from './types.ts';
 
 export const COPY_EN: SiteCopy = {
-  langLabel: 'EN',
   skipToContent: 'Skip to main content',
   nav: {
     work: 'Our work',
@@ -36,10 +35,8 @@ export const COPY_EN: SiteCopy = {
     primaryCta: 'Send size on WhatsApp',
     secondaryCta: 'View our work',
     windowAria: 'Interactive sliding window - drag or use arrow keys to slide the shutter',
-    windowHint: 'Drag the shutter open or closed',
     windowOpenState: 'Shutter open',
     windowClosedState: 'Shutter closed',
-    illustrationNote: 'Illustrated view',
     phrases: [
       'Aluminium windows for homes and kitchens',
       'Aluminium doors for rooms and shops',
@@ -227,7 +224,6 @@ export const COPY_EN: SiteCopy = {
     heading: 'What we make',
     lead: 'Six kinds of work. Open any item to see what to measure before getting in touch.',
     viewDetails: 'View',
-    drawingCaption: 'Line drawing (not a work photo)',
     items: {
       'aluminium-windows': {
         name: 'Aluminium windows',
@@ -239,7 +235,6 @@ export const COPY_EN: SiteCopy = {
           'Aluminium windows are built to match the size of your room, hall, or kitchen opening.',
           'You can choose between two or three sliding shutters. Send rough width and height on WhatsApp to start the conversation.',
         ],
-        measureHeading: 'What to measure before contacting',
         measurePoints: [
           'Total opening width - checked at top, middle, and bottom',
           'Total opening height - left side and right side',
@@ -260,7 +255,6 @@ export const COPY_EN: SiteCopy = {
           'Aluminium doors are made to suit room, interior, and shop openings.',
           'Share the inside width and height of the doorway on WhatsApp, or call the shop directly.',
         ],
-        measureHeading: 'What to measure before contacting',
         measurePoints: [
           'Inside-to-inside doorway width',
           'Full height from the finished floor to the top of the opening',
@@ -281,7 +275,6 @@ export const COPY_EN: SiteCopy = {
           'Partitions divide a larger shop floor, hall, or office into separate usable spaces.',
           'Send the overall width and height - and mention if you need a swing or sliding door inside it - to begin.',
         ],
-        measureHeading: 'What to measure before contacting',
         measurePoints: [
           'Total width from one wall to the other',
           'Height from the floor to the ceiling, or your planned top edge',
@@ -302,7 +295,6 @@ export const COPY_EN: SiteCopy = {
           'Steel railing work is carried out for balconies, verandahs, staircases, and terrace edges.',
           'Measure the total running length in feet. For stairs, mention turns or landings in the note.',
         ],
-        measureHeading: 'What to measure before contacting',
         measurePoints: [
           'Total running length along the balcony or edge (in feet)',
           'For stairs, measure along the slope from bottom step to top',
@@ -322,7 +314,6 @@ export const COPY_EN: SiteCopy = {
           'We handle glass work for windows, doors, counters, and general fitting or replacement jobs.',
           'Not sure about the exact size? Tick “Don’t know the size? No problem” below and send a quick message instead.',
         ],
-        measureHeading: 'What to measure before contacting',
         measurePoints: [
           'Width and height of the glass pane, if you can reach it safely',
           'How many pieces you need',
@@ -343,7 +334,6 @@ export const COPY_EN: SiteCopy = {
           'Bring in family photographs, devotional prints, certificates, or posters for framing at the shop.',
           'Measure the picture in inches and message us ahead, or walk in directly during shop hours.',
         ],
-        measureHeading: 'What to measure before contacting',
         measurePoints: [
           'Width of the picture (in inches)',
           'Height of the picture (in inches)',
@@ -359,8 +349,6 @@ export const COPY_EN: SiteCopy = {
     heading: 'Our work',
     lead: 'Real photographs from the shop and completed openings - no stock images.',
     viewAll: 'View our work',
-    prevLabel: 'Previous photo',
-    nextLabel: 'Next photo',
     openPhotoAria: 'Open larger photo view',
     videosHeading: 'Watch the work',
     closeLightbox: 'Close',
@@ -369,9 +357,6 @@ export const COPY_EN: SiteCopy = {
     filterDoors: 'Doors',
     filterWorkshop: 'Workshop',
     filterShopfront: 'Shopfront',
-    placeholderTitle: 'Real shop photo pending',
-    placeholderSub: 'Will appear here once this file is saved',
-    shopfrontMaskNote: 'Crop or blur the misprinted signboard digits before saving',
     realPhotosNote: 'Only real photographs from our shop and work sites are shown here.',
   },
   upvc: {
@@ -419,7 +404,6 @@ export const COPY_EN: SiteCopy = {
     placePlaceholder: 'e.g. Koini Bazar',
     noteLabel: 'Extra note (optional)',
     notePlaceholder: 'e.g. Grille already fitted, or kitchen window',
-    choosePerson: 'Choose who to message',
     submitWhatsapp: 'Open in WhatsApp',
     copyMessage: 'Copy message',
     copiedMessage: 'Message copied',
@@ -444,7 +428,6 @@ export const COPY_EN: SiteCopy = {
     addressLabel: 'Address',
     hoursLabel: 'Hours',
     hoursNote: 'Call ahead if you want to double-check opening hours before travelling.',
-    contactsLabel: 'Direct contacts',
     callButton: 'Call',
     whatsappButton: 'WhatsApp',
     directionsButton: 'Get directions',
@@ -458,12 +441,6 @@ export const COPY_EN: SiteCopy = {
     locatorBazar: 'Koini Bazar',
   },
   footer: {
-    servicesHeading: 'Services',
-    linksHeading: 'Pages',
-    visitHeading: 'Shop',
-    facebookLink: 'View on Facebook',
-    homeLink: 'Home',
-    rights: 'All details listed here come directly from the shop.',
     windowsHeading: 'Windows & doors',
     glassHeading: 'Glass & steel',
     shopHeading: 'Shop',
@@ -519,7 +496,6 @@ export const COPY_EN: SiteCopy = {
   workPage: {
     heading: 'Our work',
     lead: 'Windows, doors, and workbench photos from the shop in Koini Bazar.',
-    emptyCategory: 'No photos listed under this category yet.',
     heroHeading: 'Real work from our shop',
     showAll: 'Show all {count} photos',
     categories: { windows: 'Window', doors: 'Door', workshop: 'Workshop', shopfront: 'Shopfront' },

@@ -8,6 +8,37 @@ export function useMotionOk(): boolean {
   return ok;
 }
 
+let settled = false;
+
+/** True once the page has loaded and the browser is idle, so moving decoration never slows the first view. */
+export function useSettled(): boolean {
+  const [ok, setOk] = useState(false);
+  useEffect(() => {
+    let idle = 0;
+    let timer = 0;
+    const done = () => {
+      settled = true;
+      setOk(true);
+    };
+    if (settled) {
+      done();
+      return;
+    }
+    const wait = () => {
+      if (typeof window.requestIdleCallback === 'function') idle = window.requestIdleCallback(done, { timeout: 1500 });
+      else timer = window.setTimeout(done, 300);
+    };
+    if (document.readyState === 'complete') wait();
+    else window.addEventListener('load', wait, { once: true });
+    return () => {
+      window.removeEventListener('load', wait);
+      if (idle) window.cancelIdleCallback(idle);
+      window.clearTimeout(timer);
+    };
+  }, []);
+  return ok;
+}
+
 export function useInView(ref: RefObject<Element | null>, options: { once?: boolean; threshold?: number; margin?: string } = {}): boolean {
   const { once = false, threshold = 0, margin = '0px' } = options;
   const [inView, setInView] = useState(false);

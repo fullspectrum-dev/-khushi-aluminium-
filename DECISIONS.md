@@ -6,59 +6,57 @@
   - Separate static HTML files per route with the exact `<html lang="hi">` or `<html lang="en">`.
   - Complete semantic HTML, copy, SVG drawings, and JSON-LD present with JavaScript disabled.
   - Per-route `<title>`, `<meta name="description">`, `canonical`, `hreflang` (`hi-IN`, `en-IN`, `x-default`), Open Graph, Twitter cards, `sitemap.xml`, `robots.txt`, and `404.html`.
-  - Progressive client hydration (`hydrateRoot` with `createRoot` fallback in dev) plus tiny History-API routing (~60 lines) over standard `<a href>` links so the initial JS bundle stays well under 180 KB gzipped.
-  - Self-hosted fonts via `@fontsource-variable/anek-devanagari` and `@fontsource/mukta` (no third-party font CDN requests, works offline).
+  - Progressive client hydration (`hydrateRoot` with `createRoot` fallback in dev) plus tiny History-API routing (~60 lines) over standard `<a href>` links so the initial JS bundle stays well under 200 KB gzipped.
+  - Self-hosted fonts (see section 4); no third-party font requests.
 
 ## 2. Site URL Environment Variable
-- **Decision:** Resolve the canonical base URL from `NEXT_PUBLIC_SITE_URL`, falling back to `VITE_SITE_URL` or `APP_URL` in preview builds. `npm run build:release` (and any `NODE_ENV=production` build where no site URL is set, or `STRICT_SITE_URL=1`) fails explicitly when `NEXT_PUBLIC_SITE_URL` is missing.
+- **Decision:** Resolve the canonical base URL from `NEXT_PUBLIC_SITE_URL`, falling back to `VITE_SITE_URL` or `APP_URL` in preview builds. `npm run build:release` first runs `scripts/require-site-url.mjs`, which stops the build when `NEXT_PUBLIC_SITE_URL` is missing, is not `https://`, or points to a local computer. Vercel uses this command through `vercel.json`.
 - **Why:** Matches Section 12's fail-fast production check while still allowing the local preview container (which injects `APP_URL`) to compile cleanly.
 
 ## 3. Single Source of Truth & Anti-Trap Hygiene
 - **Decision:** Store every business fact (names, proprietor names, phone numbers, addresses, coordinates, Google Place ID, opening hours, Facebook URL, signboard statement) strictly inside `src/content/business.ts`. All `tel:` links come from `src/lib/phone.ts` and all WhatsApp links from `src/lib/whatsapp.ts`.
 - **Verification:** Automated Vitest suite verifies every phone link in the built `out/` directory uses only the two approved numbers (`+919625369398`, `+919328075327`), and fails if any known data-trap string appears anywhere in `out/`.
 
-## 4. Visual Identity ("खिड़की" - The Window)
-- **Palette:** Grounded directly in the shop's materials and signboard:
-  - `--color-wall: #EEF0EC` (plastered wall canvas)
-  - `--color-frame: #17191A` (black powder-coated aluminium; also used for the single dark gallery band)
-  - `--color-bronze: #4A332B` (brown anodised extrusion tones in technical drawings & process)
-  - `--color-alu: #C9CED0` (mill-finish aluminium highlights)
-  - `--color-field: #5E8C3A` (Gopalganj paddy field outside the window)
-  - `--color-sign-red: #D3221C` (logo swoosh and primary call/highlight fill with white text, 5.23:1 contrast) and `#B21B16` for smaller red text on `#EEF0EC` (5.9:1 contrast)
-  - `--color-sign-yel: #E8DC2A` (sparingly on `#17191A` only)
-  - `--color-wa: #146B3A` (dark WhatsApp green with white text, 6.56:1 contrast)
-  - `--color-ink: #17191A` and `--color-ink-soft: #52595B` (6.17:1 on `#EEF0EC`)
-- **Geometry:** Square and 2px corners like cut aluminium extrusion. Section dividers are double-track parallel hairlines modelled after a two-track sliding window section. Photo frames use mitred 45-degree corner lines. No pill badges, no soft glassmorphism cards, no rounded-2xl template boxes, no emoji icons, no stock photos, no invented stats.
-- **Typography:** `Anek Devanagari` variable (`wght` axis, 252 KB Devanagari + 45 KB Latin WOFF2 - chosen over the 710 KB dual `wdth+wght` axis to stay well below the 1.2 MB first-load mobile budget on patchy 4G) for bold, signboard-like headings (with `line-height >= 1.16` and `letter-spacing: 0` so Devanagari matras and conjuncts never clip or break). `Mukta` (400 & 600 Devanagari + Latin) for body copy at `17px` minimum on mobile (`line-height: 1.68`).
-- **Icons:** All UI icons (phone, WhatsApp, menu, close, chevron, arrows, copy, check, pin, external link) are lightweight inline SVGs in `src/components/ui/Icons.tsx`. No icon library is imported.
+## 4. Visual Identity
+This replaces the earlier light "window" identity, including its ban on pills, glass and rounded boxes. The owner asked for the layout, proportions and motion of ankordmedia.com, rebuilt in our own code. No code, text, logo, photo, video or review comes from that site.
 
-## 5. Missing Photos Policy
-- **Decision:** `raw-photos/` currently contains no files. Rather than generating fake "completed work" photography (forbidden by Section 10), every shop-photo slot renders an honest, architectural, mitred-frame neutral placeholder matching the exact aspect ratio, expected filename, and Hindi/English caption.
-- **Hero View:** The interactive sliding window reveals a richly layered architectural SVG paddy-field illustration (marked transparently as an illustration until `window-field-wide.jpg` is added). Once originals are saved into `raw-photos/` and `npm run images:optimize` runs, every slot switches automatically to responsive AVIF/WebP `<picture>` elements via `src/content/photo-manifest.ts`.
-- **Services without real photos:** Steel railing, photo framing, and partitions (plus elevation previews for all six services) use bespoke fabricator-grade technical SVG line drawings labelled as drawings, never as completed photographs.
-- **Safety Gate:** `npm run check:content` checks `src/content/photo-manifest.ts` and exits non-zero while any placeholder remains.
+- **Theme:** dark only. Page `#0a0a0a`, white text at 100%, 70% and 55%, one accent family: copper `#b0794f` with lighter steps `#d9a978`, `#e8c9a4`, `#f2c8a9`. The red and yellow of the shop sign appear only inside the logo.
+- **Shapes:** pills for buttons and the floating header; 24px large cards, 20px service cards, 16px tiles and questions, 14px photo cards.
+- **Type:** headings are light (300) and large. Inter for Latin text, IBM Plex Sans for service card titles and the line above the moving strip, Poppins for Hindi. Hindi headings use line-height 1.35 and no letter-spacing. Text filled with a gradient has extra vertical padding so matras are not cut.
+- **Fonts loaded:** each script is its own file with a `unicode-range`; `scripts/prerender.mjs` preloads only the page's language.
+- **Styles:** all in `src/index.css`. Class names describe the part (`.bento`, `.faq`, `.dock`); Tailwind utilities are used for small spacing only.
+- **Icons:** small inline SVGs in `Icons.tsx` and `WorkIcons.tsx`. No icon library.
+
+## 5. Real content only
+- **Photos:** every photo comes from `src/content/gallery.ts`. Partitions and photo framing have no real photos, so they show line drawings with a "Line drawing" label.
+- **uPVC:** the six pictures are illustrations. Each carries an "Illustration" tag, and the section says they are not photos of our own work.
+- **No reviews, prices or counts:** where the reference shows client reviews, the home page shows what to measure for each kind of work. Three real entries in `src/content/reviews.ts` switch that section to reviews. The numbers in the home cards come from data (photo count, services, opening hours).
+- **Photo sizes:** nothing is shown larger than its own pixels in the photo view. The six reel photos also get a full-width version.
+- **Safety gate:** `npm run check:content` fails while a listed photo is missing.
 
 ## 6. Page Map (19 static HTML routes)
 | Hindi (default) | English | Purpose |
 |---|---|---|
-| `/` | `/en` | Home: Hero window, 4-stage process, 6-service index, dark gallery strip, workshop & trust line, size enquiry tool, visit & tap-to-load map |
-| `/services/aluminium-doors` | `/en/services/aluminium-doors` | Aluminium doors detail + what to measure + preselected enquiry |
-| `/services/aluminium-windows` | `/en/services/aluminium-windows` | Aluminium windows detail + what to measure + preselected enquiry |
-| `/services/partitions` | `/en/services/partitions` | Partitions detail + drawing + what to measure + preselected enquiry |
-| `/services/steel-railing` | `/en/services/steel-railing` | Steel railing detail + drawing + what to measure + preselected enquiry |
-| `/services/glass-work` | `/en/services/glass-work` | Glass work detail + what to measure + preselected enquiry |
-| `/services/photo-framing` | `/en/services/photo-framing` | Photo framing detail + drawing + what to measure + preselected enquiry |
-| `/work` | `/en/work` | Full gallery with category filter and focus-trapped keyboard lightbox |
-| `/contact` | `/en/contact` | Enquiry tool, both contacts, hours, tap-to-load Google Maps |
-| `/404.html` | `/404.html` | Window opening onto a blank plastered wall, with links home & WhatsApp |
+| `/` | `/en` | Home: typed hero with photo rows, work strip, photo reel, services carousel, bento cards with the draggable window, icon dock, photo wall, what to measure, questions, call to action |
+| `/services/aluminium-doors` | `/en/services/aluminium-doors` | Aluminium doors particle hero, what to measure, statement, sphere, photos, preselected enquiry |
+| `/services/aluminium-windows` | `/en/services/aluminium-windows` | Same, plus the pinned four-stage process (`#process`) and uPVC (`#upvc`) |
+| `/services/partitions` | `/en/services/partitions` | Partitions particle hero, what to measure, statement, sphere, photos or drawing, preselected enquiry |
+| `/services/steel-railing` | `/en/services/steel-railing` | Steel railing particle hero, what to measure, statement, sphere, photos or drawing, preselected enquiry |
+| `/services/glass-work` | `/en/services/glass-work` | Glass work particle hero, what to measure, statement, sphere, photos, preselected enquiry |
+| `/services/photo-framing` | `/en/services/photo-framing` | Photo framing particle hero, what to measure, statement, sphere, photos or drawing, preselected enquiry |
+| `/work` | `/en/work` | Filterable photo grid, full-page photo view with keyboard support, videos |
+| `/contact` | `/en/contact` | Enquiry tool (`#enquiry-section`), visit cards and tap-to-load map (`#visit`), workshop photos (`#workshop`) |
+| `/404.html` | `/404.html` | Large "404" with links home and to WhatsApp |
 
-## 7. Motion Plan
-- Shared shutter easing in `src/lib/motion.ts`: quick lift, heavy damped glide (`power3.out` / `cubic-bezier(0.16, 1, 0.3, 1)`).
-- Only `transform`, `opacity`, and `clip-path` are animated. Hindi text is never split into characters.
-- **Header:** Subtle compact height transition on scroll. Mobile menu slides sideways like a window shutter with focus trap.
-- **Hero Window:** Loads closed with frosted reflection and softened field; once hydrated (and motion allowed), the two shutters animate in an alternating loop - right shutter slides open ~68% over 1.2s, waits 1s, closes over 1.05s, waits 1s, then the left shutter repeats the same sequence - sharpening the field via opacity crossfade (no animated blur) and spilling a soft daylight band from the open side. Any pointer drag (touch + mouse on either shutter) or keyboard press (ArrowLeft/ArrowRight/Home/End/Enter/Space) stops the loop immediately and hands over full manual control. Under reduced motion or low-power/Save-Data settings, the right shutter rests open with no loop.
-- **Signature Pinned Sequence ("कैसे बनती है आपकी खिड़की"):** Lazy-loaded GSAP ScrollTrigger using `useGSAP` and `gsap.matchMedia()`. Desktop (`>= 1024px`) pins the canvas and scrubs through 4 discrete architectural stages (`नाप`, `कटिंग`, `जोड़ाई`, `फिटिंग`) with a stage indicator and synced elevation SVG. Mobile uses a shorter vertical scroll version. Under `prefers-reduced-motion: reduce`, `navigator.deviceMemory <= 2`, `navigator.connection.saveData`, or JS off, all 4 illustrated stages render cleanly as a static sequence.
-- **Quieter After the Signature:** Services index uses a crisp instant/short crossfade inside the adjacent fixed window frame on hover/focus. Gallery uses native horizontal scroll-snap panels with previous/next track buttons on desktop and swipe on mobile. Workshop and Visit remain calm and legible.
+## 7. Motion
+- **Easing:** `cubic-bezier(.22,1,.36,1)`, quicker parts `cubic-bezier(.16,1,.3,1)`.
+- **Nothing depends on motion.** The prerendered HTML is complete and visible. Script adds the "waiting" class only to parts still below the screen, so without JavaScript everything can be read.
+- **One switch:** `prefersReducedMotionOrLowPower()` covers the reduced-motion setting, weak devices and data saver. Those visitors get the first typed phrase, rows they scroll by hand, line drawings in place of particles, no pinning, and all four process steps as a list.
+- **Moving rows, the photo reel and videos** pause on hover, on keyboard focus and off screen. Copies used for endless rows are `aria-hidden` and `inert`.
+- **Hindi is split by words** in headings, and by whole letters with their matras (`Intl.Segmenter`) in typed lines.
+- **Particles:** `src/lib/particles.ts`, a 2D canvas with 1,400 points (700 on phones). Loaded only on service pages and stopped off screen.
+- **Pinned sections** use CSS `position: sticky`. Only the four-stage process uses GSAP ScrollTrigger, loaded when that section is mounted.
+- **Sliding window:** opens and closes in turn while on screen. The first drag or key press stops it for good.
 
 ## 8. WhatsApp Submission without `window.open`
 - **Decision:** The enquiry button uses a validated `<a href="https://wa.me/..." target="_blank" rel="noopener noreferrer">` combined with an `onClick` Zod validation guard (`preventDefault()` only when invalid) and an `aria-live="polite"` status region announcing `"WhatsApp खुल गया है, वहाँ Send दबाएँ"` (never claiming the message was already sent). Fallback "Copy message" and "Call" actions sit directly beside it. No personal data is stored anywhere.

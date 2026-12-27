@@ -39,7 +39,7 @@ export function FaqSection({ locale, service }: { locale: Locale; service?: Serv
     : [text(faq.work), text(faq.measure), text(faq.unknown), text(faq.cost), where, text(faq.photos)];
 
   return (
-    <section className="section" aria-labelledby={`${uid}-h`}>
+    <section className="section later" aria-labelledby={`${uid}-h`}>
       <div className="wrap">
         <div className="centre">
           <SplitHeading id={`${uid}-h`} lines={[faq.heading]} />

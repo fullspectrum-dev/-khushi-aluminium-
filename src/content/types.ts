@@ -27,7 +27,6 @@ export interface ServiceCopy {
   readonly indexHint: string;
   readonly summary: string;
   readonly description: readonly string[];
-  readonly measureHeading: string;
   readonly measurePoints: readonly string[];
   readonly drawingLabel: string;
   readonly seoTitle: string;
@@ -74,7 +73,6 @@ export interface ServicePageCopy {
 }
 
 export interface SiteCopy {
-  readonly langLabel: string;
   readonly skipToContent: string;
   readonly nav: {
     readonly work: string;
@@ -109,10 +107,8 @@ export interface SiteCopy {
     readonly primaryCta: string;
     readonly secondaryCta: string;
     readonly windowAria: string;
-    readonly windowHint: string;
     readonly windowOpenState: string;
     readonly windowClosedState: string;
-    readonly illustrationNote: string;
     readonly phrases: readonly string[];
   };
   readonly motion: {
@@ -187,15 +183,12 @@ export interface SiteCopy {
     readonly heading: string;
     readonly lead: string;
     readonly viewDetails: string;
-    readonly drawingCaption: string;
     readonly items: Record<ServiceSlug, ServiceCopy>;
   };
   readonly gallery: {
     readonly heading: string;
     readonly lead: string;
     readonly viewAll: string;
-    readonly prevLabel: string;
-    readonly nextLabel: string;
     readonly openPhotoAria: string;
     readonly videosHeading: string;
     readonly closeLightbox: string;
@@ -204,9 +197,6 @@ export interface SiteCopy {
     readonly filterDoors: string;
     readonly filterWorkshop: string;
     readonly filterShopfront: string;
-    readonly placeholderTitle: string;
-    readonly placeholderSub: string;
-    readonly shopfrontMaskNote: string;
     readonly realPhotosNote: string;
   };
   readonly upvc: {
@@ -254,7 +244,6 @@ export interface SiteCopy {
     readonly placePlaceholder: string;
     readonly noteLabel: string;
     readonly notePlaceholder: string;
-    readonly choosePerson: string;
     readonly submitWhatsapp: string;
     readonly copyMessage: string;
     readonly copiedMessage: string;
@@ -279,7 +268,6 @@ export interface SiteCopy {
     readonly addressLabel: string;
     readonly hoursLabel: string;
     readonly hoursNote: string;
-    readonly contactsLabel: string;
     readonly callButton: string;
     readonly whatsappButton: string;
     readonly directionsButton: string;
@@ -293,12 +281,6 @@ export interface SiteCopy {
     readonly locatorBazar: string;
   };
   readonly footer: {
-    readonly servicesHeading: string;
-    readonly linksHeading: string;
-    readonly visitHeading: string;
-    readonly facebookLink: string;
-    readonly homeLink: string;
-    readonly rights: string;
     readonly windowsHeading: string;
     readonly glassHeading: string;
     readonly shopHeading: string;
@@ -323,7 +305,6 @@ export interface SiteCopy {
   readonly workPage: {
     readonly heading: string;
     readonly lead: string;
-    readonly emptyCategory: string;
     readonly heroHeading: string;
     readonly showAll: string;
     readonly categories: Record<'windows' | 'doors' | 'workshop' | 'shopfront', string>;

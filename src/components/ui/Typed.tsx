@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Locale } from '../../content/business.ts';
-import { useInView, useMotionOk } from '../../lib/hooks.ts';
+import { useInView, useMotionOk, useSettled } from '../../lib/hooks.ts';
 
 const TYPE_MS = 45;
 const HOLD_MS = 1900;
@@ -20,7 +20,8 @@ function graphemes(text: string, locale: Locale): string[] {
 export function Typed({ phrases, locale, className = '' }: { phrases: readonly string[]; locale: Locale; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const motionOk = useMotionOk();
-  const visible = useInView(ref);
+  const settled = useSettled();
+  const visible = useInView(ref) && settled;
   const [state, setState] = useState({ phrase: 0, count: Infinity, deleting: false });
 
   const text = phrases[state.phrase % phrases.length] ?? '';

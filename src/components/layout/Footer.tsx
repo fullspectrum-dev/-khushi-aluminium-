@@ -66,10 +66,16 @@ export function Footer({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <footer className="footer" data-hide-float>
+    <footer className="footer later" data-hide-float>
       <div className="footer-curve" aria-hidden="true" />
-      <svg className={`wordmark ${locale === 'hi' ? 'wordmark-hi' : ''}`} viewBox={`${mark.x} ${mark.y} ${mark.width} ${-mark.y}`} strokeWidth={mark.width / 700} aria-hidden="true">
-        <path d={mark.d} />
+      <svg className={`wordmark ${locale === 'hi' ? 'wordmark-hi' : ''}`} viewBox={`${mark.x} ${mark.y} ${mark.width} ${-mark.y}`} aria-hidden="true">
+        {/* The outline shows only outside the letters, which hides the seams where strokes overlap. */}
+        <mask id="wordmark-edge" maskUnits="userSpaceOnUse" x={mark.x - 20} y={mark.y - 20} width={mark.width + 40} height={mark.below - mark.y + 40}>
+          <rect x={mark.x - 20} y={mark.y - 20} width={mark.width + 40} height={mark.below - mark.y + 40} fill="#fff" />
+          <path d={mark.d} fill="#000" />
+        </mask>
+        <path d={mark.d} fill="#fff" fillOpacity={0.05} />
+        <path d={mark.d} stroke="#fff" strokeOpacity={0.16} strokeWidth={mark.width / 400} mask="url(#wordmark-edge)" fill="none" />
       </svg>
       <div className="foot-panel">
         <div className="foot-cols">

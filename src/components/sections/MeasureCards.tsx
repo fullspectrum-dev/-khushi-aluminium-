@@ -19,7 +19,7 @@ export function MeasureCards({ locale }: { locale: Locale }) {
   const copy = getCopy(locale);
   const hasReviews = REVIEWS.length >= 3;
   return (
-    <section aria-labelledby="measure-heading" className="py-16">
+    <section aria-labelledby="measure-heading" className="later pt-32 pb-16">
       <div className="wrap centre orb mb-10">
         <SplitHeading id="measure-heading" lines={[hasReviews ? copy.measureCards.reviewsHeading : copy.measureCards.heading]} />
       </div>
