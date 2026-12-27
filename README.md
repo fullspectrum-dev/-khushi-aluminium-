@@ -108,7 +108,7 @@ Without the variable, the build uses the address in `scripts/site-url.mjs`. It s
 
 ### Visitor count
 
-The home page shows how many people have the site on screen right now, for example "3 live visitors", and the number rolls as people come and go. It works without a server, database or key: open pages find each other through the free public [EMQX broker](https://www.emqx.com/en/mqtt/public-mqtt5-broker). That broker is meant for testing and promises no uptime; if it cannot be reached, the number is hidden. For a guarantee, use a broker of your own: change `BROKER` in `src/lib/visitors.ts` and the address in `vercel.json` and `public/_headers`.
+The home page shows about how many people are on the site right now, for example "3 live visitors". It works without a server, database or key: the browser calls the free public counter [Abacus](https://jasoncameron.dev/abacus/). It starts at 1 (the person looking) and rolls to the full number within about a minute. If that service is down, the number is hidden.
 
 ## Usage rights
 
