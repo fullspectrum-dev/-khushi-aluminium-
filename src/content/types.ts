@@ -106,8 +106,6 @@ export interface SiteCopy {
     readonly lead: string;
     readonly primaryCta: string;
     readonly secondaryCta: string;
-    readonly visitorOne: string;
-    readonly visitorMany: string;
     readonly windowAria: string;
     readonly windowOpenState: string;
     readonly windowClosedState: string;

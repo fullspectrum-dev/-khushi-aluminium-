@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { getContact, type ContactId, type Locale, type ServiceSlug } from '../content/business.ts';
+import { getContact, getPrimaryContact, type ContactId, type Locale, type ServiceSlug } from '../content/business.ts';
 import { getCopy } from '../content/copy.ts';
 import { getServiceDefinition } from '../content/services.ts';
 import { formatCleanNumber, parseNumericInput, toTotalInches } from './measure.ts';
@@ -82,7 +82,7 @@ export function defaultEnquiryValues(service: ServiceSlug = 'aluminium-windows')
     name: '',
     place: '',
     note: '',
-    contactId: 'suraj',
+    contactId: getPrimaryContact().id,
   };
 }
 

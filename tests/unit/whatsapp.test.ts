@@ -1,3 +1,4 @@
+import { getPrimaryContact } from '../../src/content/business.ts';
 import { describe, expect, it } from 'vitest';
 import {
   buildWhatsappMessage,
@@ -7,6 +8,11 @@ import {
 } from '../../src/lib/whatsapp.ts';
 
 describe('WhatsApp enquiry builder', () => {
+  it('sends enquiries to Sunny Bhai unless the visitor picks someone else', () => {
+    expect(getPrimaryContact().phoneE164).toBe('+919328075327');
+    expect(defaultEnquiryValues().contactId).toBe('sunny');
+  });
+
   it('formats the exact Hindi message for Suraj Bhai and drops empty lines', () => {
     const values = {
       ...defaultEnquiryValues('aluminium-windows'),

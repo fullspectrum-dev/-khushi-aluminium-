@@ -59,21 +59,8 @@ export const BUSINESS: BusinessInfo = {
     hi: 'खुशी एल्युमिनियम',
     en: 'Khushi Aluminium',
   },
+  // The first person gets every single Call and WhatsApp button.
   contacts: [
-    {
-      id: 'suraj',
-      name: {
-        hi: 'सुरज भाई',
-        en: 'Suraj Bhai',
-      },
-      role: {
-        hi: 'संचालक',
-        en: 'Proprietor',
-      },
-      phoneDisplay: '+91 96253 69398',
-      phoneE164: '+919625369398',
-      whatsappDigits: '919625369398',
-    },
     {
       id: 'sunny',
       name: {
@@ -87,6 +74,20 @@ export const BUSINESS: BusinessInfo = {
       phoneDisplay: '+91 93280 75327',
       phoneE164: '+919328075327',
       whatsappDigits: '919328075327',
+    },
+    {
+      id: 'suraj',
+      name: {
+        hi: 'सुरज भाई',
+        en: 'Suraj Bhai',
+      },
+      role: {
+        hi: 'संचालक',
+        en: 'Proprietor',
+      },
+      phoneDisplay: '+91 96253 69398',
+      phoneE164: '+919625369398',
+      whatsappDigits: '919625369398',
     },
   ],
   address: {

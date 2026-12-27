@@ -39,7 +39,7 @@ test.describe('Khushi Aluminium static out/ verification', () => {
     await page.goto('/', { waitUntil: 'networkidle' });
 
     const primaryCta = page.locator('section a[href="/contact#enquiry-section"]').first();
-    const callCta = page.locator('header a[href="tel:+919625369398"]').first();
+    const callCta = page.locator('header a[href="tel:+919328075327"]').first();
     await expect(primaryCta).toBeVisible();
     await expect(callCta).toBeVisible();
 
@@ -139,7 +139,9 @@ test.describe('Khushi Aluminium static out/ verification', () => {
     await heightFt.fill('४');
     await expect(page.getByText('20 वर्ग फुट')).toBeVisible();
 
-    // Switch to Sunny Bhai
+    // Sunny Bhai is chosen from the start; Suraj Bhai can be picked instead.
+    await page.getByRole('button', { name: /सुरज भाई/ }).click();
+    expect(await waLink.getAttribute('href')).toContain('https://wa.me/919625369398?text=');
     await page.getByRole('button', { name: /सनी भाई/ }).click();
     const href = (await waLink.getAttribute('href')) ?? '';
     expect(href.startsWith('https://wa.me/919328075327?text=')).toBe(true);
