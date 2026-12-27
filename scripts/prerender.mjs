@@ -81,6 +81,8 @@ function applyTemplate(template, html, meta) {
     /<meta\s+property="og:description"[\s\S]*?\/>/,
     `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
   );
+  // The page is readable without the script, so on slow phones the first photo and the fonts download before it.
+  page = page.replace(/<script type="module"/, '<script type="module" fetchpriority="low"');
   page = page.replace('<!--app-head-->', buildHeadTags(meta));
   page = page.replace('<!--app-html-->', html);
   return page;

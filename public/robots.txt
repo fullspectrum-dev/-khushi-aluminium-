@@ -1,0 +1,3 @@
+# The build replaces this with a copy that also names the sitemap.
+User-agent: *
+Allow: /
