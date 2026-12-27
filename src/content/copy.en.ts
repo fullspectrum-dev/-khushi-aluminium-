@@ -34,6 +34,8 @@ export const COPY_EN: SiteCopy = {
     lead: 'Aluminium doors, windows, partitions, steel railing, glass work and photo framing in Koini Bazar, Gopalganj, Bihar.',
     primaryCta: 'Send size on WhatsApp',
     secondaryCta: 'View our work',
+    visitorOne: 'live visitor',
+    visitorMany: 'live visitors',
     windowAria: 'Interactive sliding window - drag or use arrow keys to slide the shutter',
     windowOpenState: 'Shutter open',
     windowClosedState: 'Shutter closed',

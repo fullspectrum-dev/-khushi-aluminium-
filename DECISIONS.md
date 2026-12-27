@@ -33,6 +33,7 @@ This replaces the earlier light "window" identity, including its ban on pills, g
 - **Photos:** every photo comes from `src/content/gallery.ts`. Partitions and photo framing have no real photos, so they show line drawings with a "Line drawing" label.
 - **uPVC:** the six pictures are illustrations. Each carries an "Illustration" tag, and the section says they are not photos of our own work.
 - **No reviews, prices or counts:** where the reference shows client reviews, the home page shows what to measure for each kind of work. Three real entries in `src/content/reviews.ts` switch that section to reviews. The numbers in the home cards come from data (photo count, services, opening hours).
+- **Visitor count:** the number beside the home buttons is real. `api/visitors.mjs` counts the browsers that have the site open now: each open page reports every 30 seconds, and a browser drops out 75 seconds after its last report. Upstash Redis holds only random ids, kept in a session cookie. Hidden tabs do not report and known bots are skipped. If the database is missing or down, the number is hidden; it is never made up.
 - **Photo sizes:** nothing is shown larger than its own pixels in the photo view. The six reel photos also get a full-width version.
 - **Safety gate:** `npm run check:content` fails while a listed photo is missing.
 

@@ -2,6 +2,7 @@ import './index.css';
 
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.tsx';
+import { startPresence } from './lib/visitors.ts';
 
 const container = document.getElementById('root')!;
 const hasPrerendered =
@@ -31,3 +32,6 @@ if (hasPrerendered) {
 } else {
   createRoot(container).render(<App />);
 }
+
+// Every page counts, not only the home page that shows the number.
+startPresence();

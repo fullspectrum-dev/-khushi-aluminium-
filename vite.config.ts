@@ -2,13 +2,39 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, type Connect, type Plugin} from 'vite';
+import {handleVisitors, memoryStore} from './api/_visitors.mjs';
+
+/** Answers /api/visitors on this computer, where Vercel functions do not run. Restarting resets the number. */
+function localVisitors(): Plugin {
+  const store = memoryStore();
+  const answer: Connect.NextHandleFunction = (req, res, next) => {
+    const headers = new Headers();
+    for (const name of ['cookie', 'user-agent', 'sec-fetch-site']) {
+      const value = req.headers[name];
+      if (typeof value === 'string') headers.set(name, value);
+    }
+    handleVisitors(new Request('http://localhost/api/visitors', {method: req.method, headers}), store)
+      .then(async (reply) => {
+        res.statusCode = reply.status;
+        reply.headers.forEach((value, name) => res.setHeader(name, value));
+        res.end(await reply.text());
+      })
+      .catch(next);
+  };
+  return {
+    name: 'local-visitors',
+    configureServer: (server) => void server.middlewares.use('/api/visitors', answer),
+    configurePreviewServer: (server) => void server.middlewares.use('/api/visitors', answer),
+  };
+}
 
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
+      localVisitors(),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
