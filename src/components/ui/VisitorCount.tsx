@@ -2,7 +2,7 @@ import type { Locale } from '../../content/business.ts';
 import { getCopy } from '../../content/copy.ts';
 import { useVisitorCount } from '../../lib/visitors.ts';
 
-/** Keeps its place while loading so the buttons do not jump; disappears if there is no count. */
+/** Shows dots until the first number arrives; disappears if there is no count. */
 export function VisitorCount({ locale }: { locale: Locale }) {
   const { visitorOne, visitorMany } = getCopy(locale).hero;
   const count = useVisitorCount();
@@ -10,7 +10,7 @@ export function VisitorCount({ locale }: { locale: Locale }) {
   return (
     <p className="visitors" data-ready={count !== undefined}>
       <span className="visitors-dot" aria-hidden="true" />
-      <span>{(count ?? 0).toLocaleString('en-IN')} {count === 1 ? visitorOne : visitorMany}</span>
+      <span>{count === undefined ? '…' : count.toLocaleString('en-IN')} {count === 1 ? visitorOne : visitorMany}</span>
     </p>
   );
 }

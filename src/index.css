@@ -262,9 +262,10 @@ p:lang(hi) { line-height: 1.65; }
 .cursor { display: inline-block; width: 3px; height: 1em; margin-right: -3px; vertical-align: -0.12em; background: #b0794f; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 .hero-lead { max-width: 640px; margin: 20px auto 28px; color: var(--quiet); }
-.visitors { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 140px; min-height: 48px; margin: 0; padding: 0 18px; border: 1px solid rgb(217 169 120 / 0.35); border-radius: 100px; font-size: 15px; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; transition: opacity 0.3s; }
-.visitors[data-ready="false"] { visibility: hidden; opacity: 0; }
-.visitors-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #d9a978; }
+.visitors { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 140px; min-height: 48px; margin: 0; padding: 0 18px; border: 1px solid #d9a978; border-radius: 100px; background: rgb(176 121 79 / 0.28); color: #fff; font-size: 16px; font-weight: 500; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Without the script there is never a number. */
+@media (scripting: none) { .visitors { display: none; } }
+.visitors-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #f2c8a9; }
 .hero-rows { display: grid; gap: 16px; margin-top: auto; padding-block: 40px; }
 .hero-rows > :nth-child(2) { display: none; }
 .mock { position: relative; display: block; flex: none; width: 261px; aspect-ratio: 261 / 187; overflow: hidden; border-radius: 14px; border: 1px solid rgb(255 255 255 / 0.07); background: radial-gradient(120% 120% at 30% 0, rgb(255 255 255 / 0.12), transparent 60%), var(--tint, #1a1512); }
