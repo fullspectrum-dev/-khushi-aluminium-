@@ -18,6 +18,7 @@ export function useSettled(): boolean {
     let timer = 0;
     const done = () => {
       settled = true;
+      document.documentElement.classList.add('settled'); // lets the fonts used only further down load
       setOk(true);
     };
     if (settled) {

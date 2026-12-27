@@ -317,6 +317,10 @@ a.mock:hover img, button:hover > .mock img { transform: scale(1.05); }
 .svc:focus-visible .svc-veil { opacity: 1; }
 .svc:focus-visible .svc-more { grid-template-rows: 1fr; opacity: 1; }
 
+/* These fonts appear only below the first screen, so they wait until the page has settled. */
+html:not(.settled) :is(.strip p, .svc-title) { font-family: var(--font-sans); }
+html:not(.settled) .svc-title em { font-style: normal; }
+
 /* ---------- Bento ---------- */
 .bento { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: 20px; }
 .bento::-webkit-scrollbar { display: none; }

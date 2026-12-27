@@ -30,7 +30,7 @@ export function Photo({ id, locale, sizes, priority = false, decorative = false 
         width={entry.width}
         height={entry.height}
         loading={priority ? 'eager' : 'lazy'}
-        decoding="async"
+        decoding={priority ? 'sync' : 'async'}
         fetchPriority={priority ? 'high' : 'auto'}
         draggable={false}
       />

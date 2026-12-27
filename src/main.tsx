@@ -12,7 +12,8 @@ const hasPrerendered =
   );
 
 if (hasPrerendered) {
-  hydrateRoot(container, <App />);
+  // The page is already complete, so let the browser paint it before the script takes over.
+  requestAnimationFrame(() => setTimeout(() => hydrateRoot(container, <App />)));
 } else {
   createRoot(container).render(<App />);
 }
