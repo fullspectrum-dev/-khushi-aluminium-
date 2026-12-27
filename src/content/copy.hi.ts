@@ -533,7 +533,7 @@ export const COPY_HI: SiteCopy = {
     messageWhatsapp: 'WhatsApp पर संपर्क करें',
   },
   seo: {
-    homeTitle: 'Khushi Aluminium Koini Bazar NH-27',
+    homeTitle: 'Aluminium Windows, Doors & Glass, Koini Bazar, Gopalganj',
     homeDescription: 'कोईनी बाजार, गोपालगंज में एल्युमिनियम खिड़की, दरवाजा, पार्टीशन, स्टील रेलिंग, ग्लास और फोटो फ्रेमिंग। WhatsApp पर नाप भेजें या सीधे कॉल करें।',
     workTitle: 'हमारा काम - एल्युमिनियम खिड़की व दरवाजा फोटो | खुशी एल्युमिनियम, गोपालगंज',
     workDescription: 'कोईनी बाजार, गोपालगंज स्थित खुशी एल्युमिनियम की असली खिड़की, दरवाजा और वर्कशॉप की तस्वीरें देखें।',

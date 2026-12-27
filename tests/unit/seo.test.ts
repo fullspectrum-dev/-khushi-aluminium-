@@ -31,13 +31,17 @@ describe('search engine basics in the built pages', () => {
       expect(html.match(/<h1[\s>]/g), route).toHaveLength(1);
       expect(html, route).not.toContain('noindex');
     }
+    for (const { html } of pages) {
+      expect(html).toContain('<meta property="og:site_name" content="Khushi Aluminium Koini Bazar NH-27"');
+      expect(html).toContain('"name":"Khushi Aluminium Koini Bazar NH-27"');
+    }
     const titles = pages.map(({ html }) => pick(html, /<title>([^<]+)/));
     const descriptions = pages.map(({ html }) => pick(html, /name="description" content="([^"]+)"/));
     // Both home pages carry the title the owner chose.
     expect(new Set(titles).size).toBe(pages.length - 1);
     expect(new Set(descriptions).size).toBe(pages.length);
     pages.forEach(({ route }, i) => {
-      if (route === '/' || route === '/en') expect(titles[i]).toBe('Khushi Aluminium Koini Bazar NH-27');
+      if (route === '/' || route === '/en') expect(titles[i]).toBe('Aluminium Windows, Doors &amp; Glass, Koini Bazar, Gopalganj');
       else expect(titles[i]).toMatch(/Gopalganj|गोपालगंज/);
     });
   });

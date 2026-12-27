@@ -533,7 +533,7 @@ export const COPY_EN: SiteCopy = {
     messageWhatsapp: 'Message on WhatsApp',
   },
   seo: {
-    homeTitle: 'Khushi Aluminium Koini Bazar NH-27',
+    homeTitle: 'Aluminium Windows, Doors & Glass, Koini Bazar, Gopalganj',
     homeDescription: 'Aluminium doors, windows, partitions, steel railing, glass work and photo framing in Koini Bazar, Gopalganj. Send your size on WhatsApp or call.',
     workTitle: 'Our work - Aluminium Windows & Doors | Khushi Aluminium, Gopalganj',
     workDescription: 'Browse real window, door, and workshop photographs from Khushi Aluminium in Koini Bazar, Gopalganj.',

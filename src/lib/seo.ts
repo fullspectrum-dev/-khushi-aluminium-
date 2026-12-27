@@ -12,6 +12,9 @@ import {
   switchLocalePath,
 } from './routes.ts';
 
+/** The name Google shows above the page title. scripts/prerender.mjs uses it for og:site_name too. */
+export const SITE_NAME = 'Khushi Aluminium Koini Bazar NH-27';
+
 export interface PageMeta {
   readonly locale: Locale;
   readonly htmlLang: 'hi' | 'en';
@@ -142,8 +145,8 @@ export function getPageMeta(rawPathname: string, baseUrl: string): PageMeta {
       '@type': 'WebSite',
       '@id': websiteId(baseUrl),
       url: joinUrl(baseUrl, '/'),
-      name: BUSINESS.shortName.en,
-      alternateName: [BUSINESS.shortName.hi, BUSINESS.fullName.en, copy.seo.homeTitle],
+      name: SITE_NAME,
+      alternateName: [BUSINESS.shortName.en, BUSINESS.shortName.hi, BUSINESS.fullName.en],
       inLanguage: ['hi-IN', 'en-IN'],
       publisher: { '@id': businessId(baseUrl) },
     },

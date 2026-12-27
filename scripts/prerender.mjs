@@ -31,7 +31,7 @@ function fontPreloads(lang) {
   });
 }
 
-function buildHeadTags(meta) {
+function buildHeadTags(meta, siteName) {
   const lines = [
     ...fontPreloads(meta.htmlLang),
     `<meta property="og:url" content="${escapeHtml(meta.canonicalUrl)}" />`,
@@ -39,7 +39,7 @@ function buildHeadTags(meta) {
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:locale" content="${meta.htmlLang === 'hi' ? 'hi_IN' : 'en_IN'}" />`,
-    `<meta property="og:site_name" content="${escapeHtml(meta.htmlLang === 'hi' ? 'खुशी एल्युमिनियम' : 'Khushi Aluminium')}" />`,
+    `<meta property="og:site_name" content="${escapeHtml(siteName)}" />`,
     `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,
     `<meta name="twitter:image" content="${escapeHtml(meta.ogImageUrl)}" />`,
@@ -65,7 +65,7 @@ function buildHeadTags(meta) {
   return lines.join('\n    ');
 }
 
-function applyTemplate(template, html, meta) {
+function applyTemplate(template, html, meta, siteName) {
   let page = template;
   page = page.replace(/<html lang="[^"]*">/, `<html lang="${meta.htmlLang}">`);
   page = page.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(meta.title)}</title>`);
@@ -83,7 +83,7 @@ function applyTemplate(template, html, meta) {
   );
   // The page is readable without the script, so on slow phones the first photo and the fonts download before it.
   page = page.replace(/<script type="module"/, '<script type="module" fetchpriority="low"');
-  page = page.replace('<!--app-head-->', buildHeadTags(meta));
+  page = page.replace('<!--app-head-->', buildHeadTags(meta, siteName));
   page = page.replace('<!--app-html-->', html);
   return page;
 }
@@ -131,8 +131,8 @@ async function main() {
   fs.cpSync(distDir, outDir, { recursive: true });
 
   const writeRoute = (routePath, fileNameOverride) => {
-    const { html, meta } = render(routePath, siteUrl);
-    const fullHtml = applyTemplate(template, html, meta);
+    const { html, meta, siteName } = render(routePath, siteUrl);
+    const fullHtml = applyTemplate(template, html, meta, siteName);
 
     let relTarget;
     if (fileNameOverride) {
