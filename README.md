@@ -2,7 +2,7 @@
 
 A fast, bilingual (Hindi and English) website for **Khushi Aluminium Fabrication & Glass House**, Koini Bazar, Gopalganj, Bihar 841427.
 
-It shows the shop's work and lets customers send their window or door measurements straight to WhatsApp. It is a static site with one small Vercel function for the visitor count; no database, login or API key is needed to run it locally.
+It shows the shop's work and lets customers send their window or door measurements straight to WhatsApp. It is a static site: no backend, database, login or API key is needed to run it.
 
 ![Khushi Aluminium](public/og-image.png)
 
@@ -105,10 +105,6 @@ Then publish the `out/` folder to any static host, such as Vercel, Netlify, Clou
 Without the variable, the build uses the address in `scripts/site-url.mjs`. It stops if the address is not `https://` or points to your own computer, so search engines never receive wrong links.
 
 **Vercel** reads the build command, output folder and security headers from `vercel.json`. The site address comes from Vercel's own project address. Netlify and Cloudflare Pages read the headers from `public/_headers`; keep the two files the same.
-
-### Visitor count
-
-The home page shows how many people are on the site right now, for example "3 live visitors". To switch it on, open the project in Vercel, go to **Storage**, create an **Upstash for Redis** database, connect it to this project and redeploy. Vercel adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` by itself. Until then the number stays hidden. On hosts other than Vercel it also stays hidden.
 
 ## Usage rights
 

@@ -7,7 +7,6 @@ import { AppLink } from '../ui/Link.tsx';
 import { Marquee } from '../ui/Marquee.tsx';
 import { FramedPhoto } from '../ui/Photo.tsx';
 import { Typed } from '../ui/Typed.tsx';
-import { VisitorCount } from '../ui/VisitorCount.tsx';
 import { WorkIcon } from '../ui/WorkIcons.tsx';
 
 /** [large photo, narrow photo] */
@@ -43,7 +42,6 @@ export function HomeHero({ locale }: { locale: Locale }) {
         <div className="btn-row">
           <ButtonLink href={enquiryPath(locale)}>{copy.hero.primaryCta}</ButtonLink>
           <ButtonLink href={workPath(locale)} kind="secondary">{copy.hero.secondaryCta}</ButtonLink>
-          <VisitorCount locale={locale} />
         </div>
       </div>
       <div className="hero-rows">
