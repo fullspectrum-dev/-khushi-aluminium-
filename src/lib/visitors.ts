@@ -6,12 +6,15 @@ import { useEffect, useState } from 'react';
  */
 const COUNTER = 'https://abacus.jasoncameron.dev';
 const NAMESPACE = '6bb01908881240ed8754';
-const BEAT_MS = 15_000;
+const BEAT_MS = 10_000;
+/** One lost request on a weak network does not hide the number. */
+const MAX_MISSES = 3;
 
-type Count = number | null | undefined;
+type Count = number | null;
 interface Reading { value: number; at: number }
 
-let current: Count;
+/** This visitor is here, so the number starts at 1 and grows when the counter answers. */
+let current: Count = 1;
 let started = false;
 const listeners = new Set<(count: Count) => void>();
 
@@ -55,25 +58,29 @@ export function startPresence(): void {
     window.clearInterval(timer);
     const mine = ++run;
     if (document.hidden) return;
-    // Only a read, so reloading the page does not add a visitor.
-    let before = await ask('get');
-    if (mine !== run) return;
-    if (!before) show(null);
-    timer = window.setInterval(async () => {
-      const after = await ask('hit');
+    let misses = 0;
+    let before: Reading | null = null;
+    const take = (next: Reading | null) => {
       if (mine !== run) return;
-      if (!after) show(null);
-      else if (before) show(liveCount(before, after));
-      before = after;
-    }, BEAT_MS);
+      if (!next) {
+        if (++misses >= MAX_MISSES) show(null);
+        return;
+      }
+      misses = 0;
+      if (before) show(liveCount(before, next));
+      before = next;
+    };
+    timer = window.setInterval(() => void ask('hit').then(take), BEAT_MS);
+    // Only a read, so reloading the page does not add a visitor.
+    take(await ask('get'));
   };
   void begin();
   document.addEventListener('visibilitychange', () => void begin());
 }
 
-/** Visitors on the site now: undefined while loading, null when unavailable. */
+/** Visitors on the site now: null when unavailable. */
 export function useVisitorCount(): Count {
-  const [count, setCount] = useState<Count>();
+  const [count, setCount] = useState<Count>(1);
   useEffect(() => {
     setCount(current);
     listeners.add(setCount);

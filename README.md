@@ -108,7 +108,7 @@ Without the variable, the build uses the address in `scripts/site-url.mjs`. It s
 
 ### Visitor count
 
-The home page shows about how many people are on the site right now, for example "3 live visitors". It works without a server, database or key: the browser calls the free public counter [Abacus](https://jasoncameron.dev/abacus/). The number appears about 15 seconds after the page opens. If that service is down, the number is hidden.
+The home page shows about how many people are on the site right now, for example "3 live visitors". It works without a server, database or key: the browser calls the free public counter [Abacus](https://jasoncameron.dev/abacus/). It starts at 1 (the person looking) and shows the full number about 10 seconds after the page opens. If that service is down, the number is hidden.
 
 ## Usage rights
 
