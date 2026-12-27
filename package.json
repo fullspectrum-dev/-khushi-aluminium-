@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --port=3008 --host=0.0.0.0",
     "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "build:release": "node scripts/require-site-url.mjs && npm run build",
+    "build:release": "npm run build",
     "preview": "vite preview --outDir out --port=4173 --host=127.0.0.1",
     "clean": "rm -rf dist dist-ssr out server.js",
     "typecheck": "tsc --noEmit",

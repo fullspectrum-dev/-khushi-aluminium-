@@ -87,7 +87,9 @@ export function RouterProvider({
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
-    const meta = getPageMeta(pathname, window.location.origin);
+    // Keep the address the page was built with, so a preview link never names itself as the real site.
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const meta = getPageMeta(pathname, canonical ? new URL(canonical.href).origin : window.location.origin);
     document.documentElement.lang = meta.htmlLang;
     document.title = meta.title;
 
@@ -100,7 +102,6 @@ export function RouterProvider({
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', meta.description);
 
-    const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', meta.canonicalUrl);
   }, [pathname]);
 

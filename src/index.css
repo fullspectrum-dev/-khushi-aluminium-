@@ -456,6 +456,7 @@ html:not(.settled) .svc-title em { font-style: normal; }
 .ph-art { position: absolute; left: 50%; top: 88px; width: min(560px, 86vw); height: 44%; translate: -50% 0; }
 .ph-text { position: absolute; inset: auto 0 0; display: grid; gap: 20px; padding: 80px 20px 28px; background: linear-gradient(transparent, rgb(10 10 10 / 0.9) 45%); }
 .ph h1 { font-size: clamp(29px, 1.4rem + 1.6vw, 45px); line-height: 1.12; }
+.ph h1 small { display: block; margin-bottom: 6px; font-size: 15px; line-height: 1.5; letter-spacing: 0; color: #d9a978; }
 .ph .typed { font-size: clamp(29px, 1.4rem + 1.6vw, 45px); min-height: 1.35em; line-height: 1.2; margin-bottom: 18px; }
 .ph .typed:lang(hi) { min-height: 1.5em; line-height: 1.4; }
 .ph-side { max-width: 420px; font-size: 14.5px; color: var(--body); }

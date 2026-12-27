@@ -31,6 +31,8 @@ export interface BusinessInfo {
     readonly postalCode: string;
     readonly country: string;
   };
+  /** Short place name for headings and page titles. */
+  readonly area: Record<Locale, string>;
   readonly geo: {
     readonly latitude: number;
     readonly longitude: number;
@@ -97,6 +99,10 @@ export const BUSINESS: BusinessInfo = {
     region: 'Bihar',
     postalCode: '841427',
     country: 'IN',
+  },
+  area: {
+    hi: 'कोईनी बाजार, गोपालगंज',
+    en: 'Koini Bazar, Gopalganj',
   },
   geo: {
     latitude: 26.4237536,

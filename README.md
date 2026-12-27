@@ -48,7 +48,7 @@ Open <http://localhost:3008>.
 |---------|--------------|
 | `npm run dev` | Start the development server on port 3008 |
 | `npm run build` | Build and prerender the site into `out/` |
-| `npm run build:release` | Production build; requires `NEXT_PUBLIC_SITE_URL` |
+| `npm run build:release` | Production build, used by Vercel |
 | `npm run preview` | Serve `out/` on <http://127.0.0.1:4173> |
 | `npm run typecheck` | Strict TypeScript check |
 | `npm test` | Unit and static build tests |
@@ -102,9 +102,9 @@ Then publish the `out/` folder to any static host, such as Vercel, Netlify, Clou
 - **Output directory:** `out`
 - **Environment variable:** `NEXT_PUBLIC_SITE_URL`
 
-The release build stops if the domain is missing, is not `https://` or points to your own computer, so search engines never receive wrong links.
+Without the variable, the build uses the address in `scripts/site-url.mjs`. It stops if the address is not `https://` or points to your own computer, so search engines never receive wrong links.
 
-**Vercel** reads the build command, output folder and security headers from `vercel.json`. Before deploying, add `NEXT_PUBLIC_SITE_URL=https://khushi-aluminium.vercel.app` under Project Settings, Environment Variables. Netlify and Cloudflare Pages read the headers from `public/_headers`; keep the two files the same.
+**Vercel** reads the build command, output folder and security headers from `vercel.json`. The site address comes from Vercel's own project address. Netlify and Cloudflare Pages read the headers from `public/_headers`; keep the two files the same.
 
 ## Usage rights
 

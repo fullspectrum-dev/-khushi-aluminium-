@@ -1,12 +1,14 @@
 import { BUSINESS, type Locale, type ServiceSlug } from '../content/business.ts';
 import { getCopy } from '../content/copy.ts';
+import { GALLERY_PHOTOS, getPhotosForService, type GalleryPhotoMeta } from '../content/gallery.ts';
+import { PHOTO_MANIFEST } from '../content/photo-manifest.ts';
+import { SERVICES } from '../content/services.ts';
+import { buildMapsPlaceHref } from './phone.ts';
 import {
-  contactPath,
   homePath,
   parseRoute,
   servicePath,
   switchLocalePath,
-  workPath,
 } from './routes.ts';
 
 export interface PageMeta {
@@ -18,6 +20,8 @@ export interface PageMeta {
   readonly hiUrl: string;
   readonly enUrl: string;
   readonly ogImageUrl: string;
+  /** Real photos shown on the page, for the image part of the sitemap. */
+  readonly imageUrls: readonly string[];
   readonly noindex?: boolean;
   readonly jsonLd: readonly Record<string, unknown>[];
 }
@@ -28,16 +32,29 @@ function joinUrl(base: string, pathname: string): string {
   return `${trimmed}${pathname.startsWith('/') ? pathname : `/${pathname}`}`;
 }
 
-export function buildBusinessJsonLd(baseUrl: string): Record<string, unknown> {
+const businessId = (baseUrl: string) => `${joinUrl(baseUrl, '/')}#business`;
+const websiteId = (baseUrl: string) => `${joinUrl(baseUrl, '/')}#website`;
+
+/** The largest copy of each photo. */
+function photoUrls(baseUrl: string, photos: readonly GalleryPhotoMeta[]): string[] {
+  return photos.flatMap(({ id }) => {
+    const entry = PHOTO_MANIFEST[id];
+    return entry?.available ? [joinUrl(baseUrl, `/photos/${id}-${Math.max(...entry.widths)}.webp`)] : [];
+  });
+}
+
+export function buildBusinessJsonLd(baseUrl: string, locale: Locale): Record<string, unknown> {
+  const copy = getCopy(locale);
   return {
-    '@context': 'https://schema.org',
     '@type': 'HomeAndConstructionBusiness',
-    '@id': `${joinUrl(baseUrl, '/')}#business`,
-    name: BUSINESS.fullName.en,
-    alternateName: BUSINESS.fullName.hi,
+    '@id': businessId(baseUrl),
+    name: BUSINESS.fullName[locale],
+    alternateName: [BUSINESS.shortName.en, BUSINESS.shortName.hi, BUSINESS.fullName[locale === 'hi' ? 'en' : 'hi']],
+    description: copy.seo.homeDescription,
     url: joinUrl(baseUrl, '/'),
-    image: joinUrl(baseUrl, '/og-image.png'),
-    telephone: BUSINESS.contacts.map((c) => c.phoneE164),
+    logo: joinUrl(baseUrl, '/icon-512.png'),
+    image: [joinUrl(baseUrl, '/og-image.png'), ...photoUrls(baseUrl, GALLERY_PHOTOS.filter((p) => p.featured)).slice(0, 6)],
+    telephone: BUSINESS.contacts[0]!.phoneE164,
     address: {
       '@type': 'PostalAddress',
       streetAddress: BUSINESS.address.street,
@@ -46,141 +63,129 @@ export function buildBusinessJsonLd(baseUrl: string): Record<string, unknown> {
       postalCode: BUSINESS.address.postalCode,
       addressCountry: BUSINESS.address.country,
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: BUSINESS.geo.latitude,
-      longitude: BUSINESS.geo.longitude,
-    },
-    openingHours: [BUSINESS.hours.schema],
+    geo: { '@type': 'GeoCoordinates', latitude: BUSINESS.geo.latitude, longitude: BUSINESS.geo.longitude },
+    hasMap: buildMapsPlaceHref(),
+    openingHours: BUSINESS.hours.schema,
     sameAs: [BUSINESS.facebookUrl],
     contactPoint: BUSINESS.contacts.map((c) => ({
       '@type': 'ContactPoint',
-      name: c.name.en,
+      name: c.name[locale],
       telephone: c.phoneE164,
       contactType: 'customer service',
       availableLanguage: ['Hindi', 'English'],
     })),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: copy.services.heading,
+      itemListElement: SERVICES.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: copy.services.items[s.slug].name,
+          url: joinUrl(baseUrl, servicePath(locale, s.slug)),
+        },
+      })),
+    },
   };
 }
 
-function buildServiceJsonLd(
-  baseUrl: string,
-  locale: Locale,
-  slug: ServiceSlug,
-): readonly Record<string, unknown>[] {
-  const copy = getCopy(locale);
-  const serviceCopy = copy.services.items[slug];
-  const url = joinUrl(baseUrl, servicePath(locale, slug));
+interface PageContent {
+  readonly type: string;
+  readonly title: string;
+  readonly description: string;
+  /** Name in the breadcrumb trail; the home page has none. */
+  readonly crumb?: string;
+  readonly photos: readonly GalleryPhotoMeta[];
+  readonly service?: ServiceSlug;
+}
 
-  const serviceNode: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: serviceCopy.name,
-    description: serviceCopy.summary,
-    url,
-    provider: {
-      '@type': 'HomeAndConstructionBusiness',
-      '@id': `${joinUrl(baseUrl, '/')}#business`,
-      name: BUSINESS.fullName[locale],
-    },
-    areaServed: {
-      '@type': 'Place',
-      name: BUSINESS.address.line.en,
-    },
-  };
-
-  const breadcrumbNode: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: copy.servicePage.breadcrumbHome,
-        item: joinUrl(baseUrl, homePath(locale)),
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: serviceCopy.name,
-        item: url,
-      },
-    ],
-  };
-
-  return [buildBusinessJsonLd(baseUrl), serviceNode, breadcrumbNode];
+function getPageContent(route: ReturnType<typeof parseRoute>): PageContent {
+  const { seo, nav, services } = getCopy(route.locale);
+  switch (route.kind) {
+    case 'home':
+      return { type: 'WebPage', title: seo.homeTitle, description: seo.homeDescription, photos: GALLERY_PHOTOS.filter((p) => p.featured) };
+    case 'work':
+      return { type: 'CollectionPage', title: seo.workTitle, description: seo.workDescription, crumb: nav.work, photos: GALLERY_PHOTOS };
+    case 'contact':
+      return { type: 'ContactPage', title: seo.contactTitle, description: seo.contactDescription, crumb: nav.contact, photos: [] };
+    case 'service': {
+      const s = services.items[route.slug];
+      return { type: 'WebPage', title: s.seoTitle, description: s.seoDescription, crumb: s.name, photos: getPhotosForService(route.slug), service: route.slug };
+    }
+    case 'not-found':
+      return { type: 'WebPage', title: seo.notFoundTitle, description: seo.homeDescription, photos: [] };
+  }
 }
 
 export function getPageMeta(rawPathname: string, baseUrl: string): PageMeta {
   const route = parseRoute(rawPathname);
-  const copy = getCopy(route.locale);
-  const hiPath = switchLocalePath(rawPathname, 'hi');
-  const enPath = switchLocalePath(rawPathname, 'en');
-  const ogImageUrl = joinUrl(baseUrl, '/og-image.png');
+  const { locale } = route;
+  const copy = getCopy(locale);
+  const page = getPageContent(route);
+  const found = route.kind !== 'not-found';
+  const hiUrl = joinUrl(baseUrl, found ? switchLocalePath(rawPathname, 'hi') : '/');
+  const enUrl = joinUrl(baseUrl, found ? switchLocalePath(rawPathname, 'en') : '/en');
+  const canonicalUrl = found ? (locale === 'hi' ? hiUrl : enUrl) : joinUrl(baseUrl, '/404.html');
+  const imageUrls = photoUrls(baseUrl, page.photos);
 
-  switch (route.kind) {
-    case 'home':
-      return {
-        locale: route.locale,
-        htmlLang: route.locale,
-        title: copy.seo.homeTitle,
-        description: copy.seo.homeDescription,
-        canonicalUrl: joinUrl(baseUrl, homePath(route.locale)),
-        hiUrl: joinUrl(baseUrl, hiPath),
-        enUrl: joinUrl(baseUrl, enPath),
-        ogImageUrl,
-        jsonLd: [buildBusinessJsonLd(baseUrl)],
-      };
-    case 'work':
-      return {
-        locale: route.locale,
-        htmlLang: route.locale,
-        title: copy.seo.workTitle,
-        description: copy.seo.workDescription,
-        canonicalUrl: joinUrl(baseUrl, workPath(route.locale)),
-        hiUrl: joinUrl(baseUrl, hiPath),
-        enUrl: joinUrl(baseUrl, enPath),
-        ogImageUrl,
-        jsonLd: [buildBusinessJsonLd(baseUrl)],
-      };
-    case 'contact':
-      return {
-        locale: route.locale,
-        htmlLang: route.locale,
-        title: copy.seo.contactTitle,
-        description: copy.seo.contactDescription,
-        canonicalUrl: joinUrl(baseUrl, contactPath(route.locale)),
-        hiUrl: joinUrl(baseUrl, hiPath),
-        enUrl: joinUrl(baseUrl, enPath),
-        ogImageUrl,
-        jsonLd: [buildBusinessJsonLd(baseUrl)],
-      };
-    case 'service': {
-      const s = copy.services.items[route.slug];
-      return {
-        locale: route.locale,
-        htmlLang: route.locale,
-        title: s.seoTitle,
-        description: s.seoDescription,
-        canonicalUrl: joinUrl(baseUrl, servicePath(route.locale, route.slug)),
-        hiUrl: joinUrl(baseUrl, hiPath),
-        enUrl: joinUrl(baseUrl, enPath),
-        ogImageUrl,
-        jsonLd: buildServiceJsonLd(baseUrl, route.locale, route.slug),
-      };
-    }
-    case 'not-found':
-      return {
-        locale: route.locale,
-        htmlLang: route.locale,
-        title: copy.seo.notFoundTitle,
-        description: copy.seo.homeDescription,
-        canonicalUrl: joinUrl(baseUrl, '/404.html'),
-        hiUrl: joinUrl(baseUrl, '/'),
-        enUrl: joinUrl(baseUrl, '/en'),
-        ogImageUrl,
-        noindex: true,
-        jsonLd: [buildBusinessJsonLd(baseUrl)],
-      };
+  const graph: Record<string, unknown>[] = [
+    buildBusinessJsonLd(baseUrl, locale),
+    {
+      '@type': 'WebSite',
+      '@id': websiteId(baseUrl),
+      url: joinUrl(baseUrl, '/'),
+      name: BUSINESS.shortName.en,
+      alternateName: [BUSINESS.shortName.hi, BUSINESS.fullName.en],
+      inLanguage: ['hi-IN', 'en-IN'],
+      publisher: { '@id': businessId(baseUrl) },
+    },
+    {
+      '@type': page.type,
+      '@id': `${canonicalUrl}#page`,
+      url: canonicalUrl,
+      name: page.title,
+      description: page.description,
+      inLanguage: `${locale}-IN`,
+      isPartOf: { '@id': websiteId(baseUrl) },
+      about: { '@id': page.service ? `${canonicalUrl}#service` : businessId(baseUrl) },
+      ...(imageUrls[0] ? { primaryImageOfPage: { '@type': 'ImageObject', url: imageUrls[0] } } : {}),
+    },
+  ];
+  if (page.service) {
+    const s = copy.services.items[page.service];
+    graph.push({
+      '@type': 'Service',
+      '@id': `${canonicalUrl}#service`,
+      name: s.name,
+      serviceType: s.name,
+      description: s.summary,
+      url: canonicalUrl,
+      ...(imageUrls.length > 0 ? { image: imageUrls.slice(0, 5) } : {}),
+      provider: { '@id': businessId(baseUrl) },
+      areaServed: { '@type': 'Place', name: BUSINESS.address.line[locale] },
+    });
   }
+  if (page.crumb) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: copy.servicePage.breadcrumbHome, item: joinUrl(baseUrl, homePath(locale)) },
+        { '@type': 'ListItem', position: 2, name: page.crumb, item: canonicalUrl },
+      ],
+    });
+  }
+
+  return {
+    locale,
+    htmlLang: locale,
+    title: page.title,
+    description: page.description,
+    canonicalUrl,
+    hiUrl,
+    enUrl,
+    ogImageUrl: joinUrl(baseUrl, '/og-image.png'),
+    imageUrls,
+    ...(found ? {} : { noindex: true }),
+    jsonLd: found ? [{ '@context': 'https://schema.org', '@graph': graph }] : [],
+  };
 }

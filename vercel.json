@@ -3,6 +3,7 @@
   "framework": null,
   "buildCommand": "npm run build:release",
   "outputDirectory": "out",
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/(.*)",

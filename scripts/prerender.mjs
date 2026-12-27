@@ -1,35 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { resolveSiteUrl } from './site-url.mjs';
 
 const rootDir = process.cwd();
 const distDir = path.join(rootDir, 'dist');
 const ssrDir = path.join(rootDir, 'dist-ssr');
 const outDir = path.join(rootDir, 'out');
-
-function resolveSiteUrl() {
-  const strict = process.env.STRICT_SITE_URL === '1';
-  const nextUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? '').trim();
-  const viteUrl = (process.env.VITE_SITE_URL ?? '').trim();
-  const appUrl = (process.env.APP_URL ?? '').trim();
-
-  if (strict && !nextUrl) {
-    console.error('ERROR: NEXT_PUBLIC_SITE_URL is required for production release builds.');
-    process.exit(1);
-  }
-
-  const chosen = nextUrl || viteUrl || appUrl;
-  if (!chosen) {
-    if (process.env.NODE_ENV === 'production') {
-      console.error('ERROR: NEXT_PUBLIC_SITE_URL (or APP_URL in preview) must be set when NODE_ENV=production.');
-      process.exit(1);
-    }
-    console.warn('WARN: NEXT_PUBLIC_SITE_URL is not set; using http://127.0.0.1:4173 for local static export.');
-    return 'http://127.0.0.1:4173';
-  }
-
-  return chosen.replace(/\/+$/, '');
-}
 
 function escapeHtml(value) {
   return String(value)
@@ -57,10 +34,6 @@ function fontPreloads(lang) {
 function buildHeadTags(meta) {
   const lines = [
     ...fontPreloads(meta.htmlLang),
-    `<link rel="canonical" href="${escapeHtml(meta.canonicalUrl)}" />`,
-    `<link rel="alternate" hreflang="hi-IN" href="${escapeHtml(meta.hiUrl)}" />`,
-    `<link rel="alternate" hreflang="en-IN" href="${escapeHtml(meta.enUrl)}" />`,
-    `<link rel="alternate" hreflang="x-default" href="${escapeHtml(meta.hiUrl)}" />`,
     `<meta property="og:url" content="${escapeHtml(meta.canonicalUrl)}" />`,
     `<meta property="og:image" content="${escapeHtml(meta.ogImageUrl)}" />`,
     `<meta property="og:image:width" content="1200" />`,
@@ -74,6 +47,14 @@ function buildHeadTags(meta) {
 
   if (meta.noindex) {
     lines.push('<meta name="robots" content="noindex, follow" />');
+  } else {
+    lines.push(
+      '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />',
+      `<link rel="canonical" href="${escapeHtml(meta.canonicalUrl)}" />`,
+      `<link rel="alternate" hreflang="hi-IN" href="${escapeHtml(meta.hiUrl)}" />`,
+      `<link rel="alternate" hreflang="en-IN" href="${escapeHtml(meta.enUrl)}" />`,
+      `<link rel="alternate" hreflang="x-default" href="${escapeHtml(meta.hiUrl)}" />`,
+    );
   }
 
   for (const node of meta.jsonLd) {
@@ -179,12 +160,14 @@ async function main() {
     <xhtml:link rel="alternate" hreflang="hi-IN" href="${escapeHtml(meta.hiUrl)}" />
     <xhtml:link rel="alternate" hreflang="en-IN" href="${escapeHtml(meta.enUrl)}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${escapeHtml(meta.hiUrl)}" />
-  </url>`;
+${meta.imageUrls.map((url) => `    <image:image><image:loc>${escapeHtml(url)}</image:loc></image:image>`).join('\n')}
+  </url>`.replace(/\n\n/g, '\n');
   });
 
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${sitemapEntries.join('\n')}
 </urlset>
 `;

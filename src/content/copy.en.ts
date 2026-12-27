@@ -30,8 +30,8 @@ export const COPY_EN: SiteCopy = {
     facebookHint: 'Our page',
   },
   hero: {
-    headline: 'Windows worth looking out of.',
-    lead: 'Aluminium doors, windows, partitions, steel railing, glass work and photo framing in Koini Bazar.',
+    headline: 'Aluminium windows, doors and glass work in Koini Bazar, Gopalganj',
+    lead: 'Aluminium doors, windows, partitions, steel railing, glass work and photo framing in Koini Bazar, Gopalganj, Bihar.',
     primaryCta: 'Send size on WhatsApp',
     secondaryCta: 'View our work',
     windowAria: 'Interactive sliding window - drag or use arrow keys to slide the shutter',
@@ -242,7 +242,7 @@ export const COPY_EN: SiteCopy = {
           'Mention in the note if a grille is already fitted in the opening',
         ],
         drawingLabel: 'Line drawing of a sliding window',
-        seoTitle: 'Aluminium windows - Khushi Aluminium, Koini Bazar, Gopalganj',
+        seoTitle: 'Aluminium Windows in Gopalganj, Bihar | Khushi Aluminium',
         seoDescription: 'Sliding aluminium windows in Koini Bazar, Gopalganj. Check what to measure and send your opening size on WhatsApp.',
       },
       'aluminium-doors': {
@@ -262,7 +262,7 @@ export const COPY_EN: SiteCopy = {
           'Add a quick note about where the door sits and which side it should open',
         ],
         drawingLabel: 'Line drawing of an aluminium door',
-        seoTitle: 'Aluminium doors - Khushi Aluminium, Koini Bazar, Gopalganj',
+        seoTitle: 'Aluminium Doors in Gopalganj, Bihar | Khushi Aluminium',
         seoDescription: 'Aluminium doors fabricated in Koini Bazar, Gopalganj. Send your doorway measurements on WhatsApp or call us.',
       },
       partitions: {
@@ -282,7 +282,7 @@ export const COPY_EN: SiteCopy = {
           'Attach a clear photo of the room on WhatsApp if handy',
         ],
         drawingLabel: 'Line drawing of a partition',
-        seoTitle: 'Partitions - Khushi Aluminium, Koini Bazar, Gopalganj',
+        seoTitle: 'Aluminium & Glass Partitions, Gopalganj | Khushi Aluminium',
         seoDescription: 'Aluminium and glass partitions in Koini Bazar, Gopalganj. Share rough width and height on WhatsApp to start.',
       },
       'steel-railing': {
@@ -301,7 +301,7 @@ export const COPY_EN: SiteCopy = {
           'Note whether the run is straight or has corners and turns',
         ],
         drawingLabel: 'Line drawing of a steel railing',
-        seoTitle: 'Steel railing - Khushi Aluminium, Koini Bazar, Gopalganj',
+        seoTitle: 'Steel Railing in Gopalganj, Bihar | Khushi Aluminium',
         seoDescription: 'Steel railing for stairs and balconies in Koini Bazar, Gopalganj. Send running length on WhatsApp or call.',
       },
       'glass-work': {
@@ -321,7 +321,7 @@ export const COPY_EN: SiteCopy = {
           'If you are unsure of the size, send the message without numbers or call',
         ],
         drawingLabel: 'Line drawing of glass work',
-        seoTitle: 'Glass work - Khushi Aluminium, Koini Bazar, Gopalganj',
+        seoTitle: 'Glass Work & Fitting in Gopalganj | Khushi Aluminium',
         seoDescription: 'Glass cutting and fitting in Koini Bazar, Gopalganj at Khushi Aluminium Fabrication & Glass House.',
       },
       'photo-framing': {
@@ -340,7 +340,7 @@ export const COPY_EN: SiteCopy = {
           'How many pictures you want framed',
         ],
         drawingLabel: 'Line drawing of a photo frame',
-        seoTitle: 'Photo framing - Khushi Aluminium, Koini Bazar, Gopalganj',
+        seoTitle: 'Photo Framing in Gopalganj, Bihar | Khushi Aluminium',
         seoDescription: 'Photo framing in Koini Bazar, Gopalganj at Khushi Aluminium. Send picture dimensions in inches or visit the shop.',
       },
     },
@@ -495,7 +495,7 @@ export const COPY_EN: SiteCopy = {
   },
   workPage: {
     heading: 'Our work',
-    lead: 'Windows, doors, and workbench photos from the shop in Koini Bazar.',
+    lead: 'Windows, doors, and workbench photos from the shop in Koini Bazar, Gopalganj.',
     heroHeading: 'Real work from our shop',
     showAll: 'Show all {count} photos',
     categories: { windows: 'Window', doors: 'Door', workshop: 'Workshop', shopfront: 'Shopfront' },
@@ -513,11 +513,11 @@ export const COPY_EN: SiteCopy = {
     messageWhatsapp: 'Message on WhatsApp',
   },
   seo: {
-    homeTitle: 'Khushi Aluminium - Aluminium Windows, Doors & Glass, Koini Bazar, Gopalganj',
+    homeTitle: 'Aluminium Windows, Doors & Glass, Gopalganj | Khushi Aluminium',
     homeDescription: 'Aluminium doors, windows, partitions, steel railing, glass work and photo framing in Koini Bazar, Gopalganj. Send your size on WhatsApp or call.',
     workTitle: 'Our work - Aluminium Windows & Doors | Khushi Aluminium, Gopalganj',
     workDescription: 'Browse real window, door, and workshop photographs from Khushi Aluminium in Koini Bazar, Gopalganj.',
-    contactTitle: 'Contact - Khushi Aluminium, Koini Bazar, Gopalganj',
+    contactTitle: 'Address, Phone & Hours - Khushi Aluminium, Gopalganj',
     contactDescription: 'Address, opening hours, directions, phone numbers, and WhatsApp size enquiry for Khushi Aluminium in Koini Bazar, Gopalganj.',
     notFoundTitle: 'Page not found - Khushi Aluminium',
   },

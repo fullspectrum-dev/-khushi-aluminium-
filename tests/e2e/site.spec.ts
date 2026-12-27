@@ -114,6 +114,8 @@ test.describe('Khushi Aluminium static out/ verification', () => {
     await expect(page).toHaveURL(/\/en\/services\/aluminium-windows/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Aluminium windows');
+    // The built-in address must survive the script taking over the page.
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /^https:\/\/(?!127|localhost)/);
 
     await page.getByRole('link', { name: /हिं .*हिंदी में देखें/ }).click();
     await expect(page).toHaveURL(/\/services\/aluminium-windows/);
@@ -178,7 +180,7 @@ test.describe('Khushi Aluminium static out/ verification', () => {
     const page = await context.newPage();
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
-      'खिड़की ऐसी, कि बाहर देखने का मन करे।',
+      'कोईनी बाजार, गोपालगंज में एल्युमिनियम खिड़की',
     );
     await expect(page.getByText('अक्सर पूछे जाने वाले सवाल')).toBeVisible();
     // FAQ answers are open, and nothing waits for a scroll effect
@@ -192,7 +194,7 @@ test.describe('Khushi Aluminium static out/ verification', () => {
 
     await page.goto('/en/', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
-      'Windows worth looking out of.',
+      'Aluminium windows, doors and glass work in Koini Bazar, Gopalganj',
     );
     await context.close();
   });

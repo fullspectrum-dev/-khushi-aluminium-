@@ -1,5 +1,5 @@
 import { useCallback, useRef } from 'react';
-import type { Locale, ServiceSlug } from '../../content/business.ts';
+import { BUSINESS, type Locale, type ServiceSlug } from '../../content/business.ts';
 import { getCopy } from '../../content/copy.ts';
 import { SERVICES } from '../../content/services.ts';
 import { useMotionOk, useScrollProgress } from '../../lib/hooks.ts';
@@ -33,7 +33,7 @@ export function ServiceHero({ locale, slug }: { locale: Locale; slug: ServiceSlu
         )}
         <div className="ph-text">
           <div ref={textRef}>
-            <h1>{service.name}</h1>
+            <h1>{service.name} <small>{BUSINESS.area[locale]}</small></h1>
             <Typed phrases={page.items[slug].typed} locale={locale} />
             <ButtonLink href="#enquiry-section">{page.sendSize}</ButtonLink>
           </div>

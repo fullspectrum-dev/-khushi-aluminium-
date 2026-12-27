@@ -9,9 +9,10 @@
   - Progressive client hydration (`hydrateRoot` with `createRoot` fallback in dev) plus tiny History-API routing (~60 lines) over standard `<a href>` links so the initial JS bundle stays well under 200 KB gzipped.
   - Self-hosted fonts (see section 4); no third-party font requests.
 
-## 2. Site URL Environment Variable
-- **Decision:** Resolve the canonical base URL from `NEXT_PUBLIC_SITE_URL`, falling back to `VITE_SITE_URL` or `APP_URL` in preview builds. `npm run build:release` first runs `scripts/require-site-url.mjs`, which stops the build when `NEXT_PUBLIC_SITE_URL` is missing, is not `https://`, or points to a local computer. Vercel uses this command through `vercel.json`.
-- **Why:** Matches Section 12's fail-fast production check while still allowing the local preview container (which injects `APP_URL`) to compile cleanly.
+## 2. Site URL and search
+- **Site address:** `scripts/site-url.mjs` picks `NEXT_PUBLIC_SITE_URL`, then Vercel's `VERCEL_PROJECT_PRODUCTION_URL`, then the live address written in that file. Anything that is not a public `https://` address stops the build. An earlier deploy fell back to `http://127.0.0.1:4173`, which told search engines that every page lived on a local computer.
+- **Structured data:** one linked graph per page (shop, website, page, service, breadcrumb), built in `src/lib/seo.ts` from `business.ts`. No ratings, reviews or prices, because the shop has given none.
+- **Place name:** headings and titles say Koini Bazar, Gopalganj, where the shop is. No other towns are listed, because the shop has not confirmed where else it works.
 
 ## 3. Single Source of Truth & Anti-Trap Hygiene
 - **Decision:** Store every business fact (names, proprietor names, phone numbers, addresses, coordinates, Google Place ID, opening hours, Facebook URL, signboard statement) strictly inside `src/content/business.ts`. All `tel:` links come from `src/lib/phone.ts` and all WhatsApp links from `src/lib/whatsapp.ts`.

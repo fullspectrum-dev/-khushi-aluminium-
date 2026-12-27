@@ -14,6 +14,11 @@ export function buildMapsDirectionsHref(): string {
   return `https://www.google.com/maps/dir/?${params.toString()}`;
 }
 
+export function buildMapsPlaceHref(): string {
+  const params = new URLSearchParams({ api: '1', query: BUSINESS.fullName.en, query_place_id: BUSINESS.googlePlaceId });
+  return `https://www.google.com/maps/search/?${params.toString()}`;
+}
+
 export function buildMapsEmbedSrc(): string {
   const { latitude, longitude } = BUSINESS.geo;
   return `https://maps.google.com/maps?q=${latitude},${longitude}&z=16&output=embed`;
