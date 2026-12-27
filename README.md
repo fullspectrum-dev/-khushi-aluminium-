@@ -106,6 +106,10 @@ Without the variable, the build uses the address in `scripts/site-url.mjs`. It s
 
 **Vercel** reads the build command, output folder and security headers from `vercel.json`. The site address comes from Vercel's own project address. Netlify and Cloudflare Pages read the headers from `public/_headers`; keep the two files the same.
 
+### Visitor count
+
+The home page shows about how many people are on the site right now, for example "3 live visitors". It works without a server, database or key: the browser calls the free public counter [Abacus](https://jasoncameron.dev/abacus/). The number appears about 15 seconds after the page opens. If that service is down, the number is hidden.
+
 ## Usage rights
 
 The shop name, logo, photos and videos belong to Khushi Aluminium Fabrication & Glass House. Please do not reuse them without permission.

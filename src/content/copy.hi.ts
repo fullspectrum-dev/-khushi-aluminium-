@@ -34,6 +34,8 @@ export const COPY_HI: SiteCopy = {
     lead: 'कोईनी बाजार, गोपालगंज (बिहार) में एल्युमिनियम दरवाजे, खिड़की, पार्टीशन, स्टील रेलिंग, ग्लास और फोटो फ्रेमिंग का काम।',
     primaryCta: 'WhatsApp पर नाप भेजें',
     secondaryCta: 'हमारा काम देखें',
+    visitorOne: 'लाइव विज़िटर',
+    visitorMany: 'लाइव विज़िटर',
     windowAria: 'स्लाइडिंग खिड़की का नमूना - शटर को खिसकाकर खोलें या बंद करें',
     windowOpenState: 'शटर खुला है',
     windowClosedState: 'शटर बंद है',
