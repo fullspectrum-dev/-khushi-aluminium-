@@ -354,3 +354,13 @@ export function buildQuickWhatsappUrl(contactId: ContactId, locale: Locale): str
       : `Hello ${contact.name.en}, I would like to ask about aluminium or glass work.\n\n(Sent from website)`;
   return buildWhatsappUrl(contactId, message);
 }
+
+/** Question about one gallery photo, with its caption filled in. */
+export function buildPhotoWhatsappUrl(contactId: ContactId, locale: Locale, caption: string): string {
+  const contact = getContact(contactId);
+  const message =
+    locale === 'hi'
+      ? `नमस्ते ${contact.name.hi}, मुझे इस काम के बारे में पूछना है: ${caption}\n\n(वेबसाइट से भेजा गया)`
+      : `Hello ${contact.name.en}, I would like to ask about this work: ${caption}\n\n(Sent from website)`;
+  return buildWhatsappUrl(contactId, message);
+}

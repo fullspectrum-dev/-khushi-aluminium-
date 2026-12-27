@@ -17,6 +17,23 @@ interface RouterContextValue {
   readonly navigate: (to: string) => void;
 }
 
+/** Scrolls to the hash target, and again shortly after in case the page above it grew, unless the visitor scrolled. */
+function settleOnHash(id: string): void {
+  let moved = false;
+  const stop = () => { moved = true; };
+  const events = ['wheel', 'touchmove', 'keydown', 'pointerdown'] as const;
+  events.forEach((name) => window.addEventListener(name, stop, { once: true, passive: true }));
+  const go = () => {
+    if (!moved) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+  };
+  window.requestAnimationFrame(go);
+  window.setTimeout(go, 350);
+  window.setTimeout(() => {
+    go();
+    events.forEach((name) => window.removeEventListener(name, stop));
+  }, 900);
+}
+
 const RouterContext = createContext<RouterContextValue>({
   pathname: '/',
   route: { kind: 'home', locale: 'hi' },
@@ -47,15 +64,15 @@ export function RouterProvider({
     setPathname(targetPath);
 
     if (hashPart) {
-      window.requestAnimationFrame(() => {
-        const el = document.getElementById(hashPart);
-        if (el) {
-          el.scrollIntoView({ behavior: 'auto' });
-        }
-      });
+      settleOnHash(hashPart);
     } else {
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
+  }, []);
+
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) settleOnHash(id);
   }, []);
 
   useEffect(() => {

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import * as fontkit from 'fontkit';
 import sharp from 'sharp';
 
 const rootDir = process.cwd();
@@ -29,52 +30,61 @@ for (const { file, size } of iconSizes) {
     .toFile(path.join(publicDir, file));
 }
 
-// 1200x630 Open Graph share card grounded in the window + signboard palette
+// 1200x630 share card: the drawn window in copper lines on the site's dark page.
+// Text becomes paths, so the picture is the same on every computer.
+const inter = fontkit
+  .create(fs.readFileSync(path.join(rootDir, 'node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')))
+  .getVariation({ wght: 300 });
+
+function text(value, x, y, size, fill) {
+  const scale = size / inter.unitsPerEm;
+  const run = inter.layout(value);
+  let pen = 0;
+  const d = run.glyphs
+    .map((glyph, i) => {
+      const at = x + pen * scale;
+      pen += run.positions[i].xAdvance;
+      return glyph.path.scale(scale, -scale).translate(at, y).toSVG();
+    })
+    .join('');
+  return `<path d="${d}" fill="${fill}"/>`;
+}
+
 const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
-  <rect width="1200" height="630" fill="#F7F5F1"/>
-  <!-- Outer double-track border -->
-  <rect x="28" y="28" width="1144" height="574" fill="none" stroke="#17191A" stroke-width="4"/>
-  <rect x="38" y="38" width="1124" height="554" fill="none" stroke="#17191A" stroke-width="1.5" stroke-opacity="0.45"/>
-
-  <!-- Right side: framed black sliding window revealing green paddy field -->
-  <g transform="translate(650, 96)">
-    <rect x="0" y="0" width="466" height="438" fill="#17191A"/>
-    <rect x="18" y="18" width="430" height="402" fill="#DCE8E4"/>
-    <!-- Sky & green field -->
-    <path d="M18 220 C90 194 150 206 218 190 C286 174 358 196 448 186 L448 250 L18 250 Z" fill="#6F915A"/>
-    <rect x="18" y="246" width="430" height="174" fill="#5E8C3A"/>
-    <polygon points="18,300 448,286 448,348 18,360" fill="#71A048"/>
-    <polygon points="18,360 448,348 448,420 18,420" fill="#4B752C"/>
-    <!-- Bottom double track -->
-    <rect x="18" y="402" width="430" height="18" fill="#1E2123"/>
-    <line x1="18" y1="408" x2="448" y2="408" stroke="#C9CED0" stroke-width="2"/>
-    <line x1="18" y1="414" x2="448" y2="414" stroke="#8E9699" stroke-width="2"/>
-    <!-- Left shutter -->
-    <rect x="20" y="22" width="218" height="380" fill="none" stroke="#17191A" stroke-width="18"/>
-    <polygon points="36,386 122,42 154,42 68,386" fill="#FFFFFF" fill-opacity="0.28"/>
-    <!-- Right shutter slid open -->
-    <rect x="108" y="22" width="218" height="380" fill="none" stroke="#1F2325" stroke-width="18"/>
-    <rect x="319" y="182" width="8" height="60" fill="#C9CED0"/>
-    <!-- Mitred corner highlights -->
-    <line x1="0" y1="0" x2="18" y2="18" stroke="#C9CED0" stroke-width="1.5" stroke-opacity="0.6"/>
-    <line x1="466" y1="0" x2="448" y2="18" stroke="#C9CED0" stroke-width="1.5" stroke-opacity="0.6"/>
-    <line x1="0" y1="438" x2="18" y2="420" stroke="#C9CED0" stroke-width="1.5" stroke-opacity="0.6"/>
-    <line x1="466" y1="438" x2="448" y2="420" stroke="#C9CED0" stroke-width="1.5" stroke-opacity="0.6"/>
+  <defs>
+    <radialGradient id="glow" cx="0.74" cy="0.46" r="0.6">
+      <stop offset="0" stop-color="#B0794F" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#B0794F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="head" x1="80" y1="230" x2="560" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.38" stop-color="#F3DCBF"/>
+      <stop offset="0.7" stop-color="#D9A978"/><stop offset="1" stop-color="#B0794F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0A0A0A"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g transform="translate(650 104)" stroke-linejoin="round">
+    <rect x="0" y="0" width="470" height="420" stroke="#E8C9A4" stroke-width="3"/>
+    <rect x="18" y="18" width="434" height="384" stroke="#D9A978" stroke-width="2"/>
+    <path d="M0 0l18 18M470 0l-18 18M0 420l18-18M470 420l-18-18M18 392h434" stroke="#D9A978" stroke-width="2"/>
+    <circle cx="380" cy="96" r="24" stroke="#F2C8A9" stroke-width="2"/>
+    <path d="M330 236c50-22 80-4 122-12M330 280h122M330 330l122-14" stroke="#E8C9A4" stroke-opacity="0.6" stroke-width="2"/>
+    <rect x="26" y="26" width="216" height="360" fill="#15100C" fill-opacity="0.55" stroke="#E8C9A4" stroke-width="3"/>
+    <rect x="44" y="44" width="180" height="324" fill="#D9A978" fill-opacity="0.08" stroke="#B0794F" stroke-width="2"/>
+    <rect x="112" y="26" width="216" height="360" fill="#15100C" fill-opacity="0.4" stroke="#E8C9A4" stroke-width="3"/>
+    <rect x="130" y="44" width="180" height="324" fill="#D9A978" fill-opacity="0.08" stroke="#B0794F" stroke-width="2"/>
+    <path d="M150 340L262 72M178 340L290 72M60 340L108 226" stroke="#D9A978" stroke-opacity="0.5" stroke-width="2"/>
+    <rect x="314" y="176" width="8" height="60" rx="2" fill="#F2C8A9"/>
   </g>
-
-  <!-- Left side: Brand logo oval & clear Latin lockup -->
-  <g transform="translate(88, 108)">
-    <ellipse cx="74" cy="44" rx="72" ry="42" fill="#FFFFFF" stroke="#17191A" stroke-width="4"/>
+  <g transform="translate(80 92)">
+    <ellipse cx="74" cy="44" rx="72" ry="42" fill="#FFFFFF"/>
     <path d="M48 17H62V40L84 17H102L77 42.5L104 71H85.5L62 46V71H48V17Z" fill="#17191A"/>
     <path d="M18 57C37 39 76 30 128 28C86 37 52 48 25 66L18 57Z" fill="#D3221C"/>
   </g>
-
-  <text x="88" y="294" font-family="DejaVu Sans, Arial, sans-serif" font-size="64" font-weight="800" fill="#17191A">Khushi</text>
-  <text x="88" y="366" font-family="DejaVu Sans, Arial, sans-serif" font-size="64" font-weight="800" fill="#17191A">Aluminium</text>
-  <rect x="88" y="392" width="120" height="6" fill="#D3221C"/>
-  <text x="88" y="438" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="600" fill="#4A332B">Fabrication &amp; Glass House</text>
-  <text x="88" y="486" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" fill="#52595B">Koini Bazar, Gopalganj, Bihar 841427</text>
-  <text x="88" y="528" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#52595B">Windows · Doors · Partitions · Steel Railing · Glass · Framing</text>
+  ${text('Khushi', 76, 306, 92, 'url(#head)')}
+  ${text('Aluminium', 76, 402, 92, 'url(#head)')}
+  ${text('Fabrication & Glass House', 80, 464, 28, '#FFFFFF')}
+  ${text('Koini Bazar, Gopalganj, Bihar', 80, 508, 24, '#BDB7B1')}
 </svg>`;
 
 await sharp(Buffer.from(ogSvg))
@@ -87,8 +97,8 @@ const manifest = {
   short_name: 'Khushi Aluminium',
   start_url: '/',
   display: 'standalone',
-  background_color: '#F7F5F1',
-  theme_color: '#17191A',
+  background_color: '#0a0a0a',
+  theme_color: '#0a0a0a',
   icons: [
     { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
     { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },

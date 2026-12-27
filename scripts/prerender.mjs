@@ -39,8 +39,24 @@ function escapeHtml(value) {
     .replace(/"/g, '&quot;');
 }
 
+/** Fonts the first screen needs, per language. Vite adds a hash to the names, so look them up. */
+const PRELOAD_FONTS = {
+  hi: ['poppins-devanagari-300-normal', 'poppins-devanagari-400-normal'],
+  en: ['inter-latin-wght-normal'],
+};
+
+function fontPreloads(lang) {
+  const files = fs.readdirSync(path.join(distDir, 'assets'));
+  return PRELOAD_FONTS[lang].map((name) => {
+    const file = files.find((f) => f.startsWith(name) && f.endsWith('.woff2'));
+    if (!file) throw new Error(`Font ${name} not found in dist/assets.`);
+    return `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />`;
+  });
+}
+
 function buildHeadTags(meta) {
   const lines = [
+    ...fontPreloads(meta.htmlLang),
     `<link rel="canonical" href="${escapeHtml(meta.canonicalUrl)}" />`,
     `<link rel="alternate" hreflang="hi-IN" href="${escapeHtml(meta.hiUrl)}" />`,
     `<link rel="alternate" hreflang="en-IN" href="${escapeHtml(meta.enUrl)}" />`,

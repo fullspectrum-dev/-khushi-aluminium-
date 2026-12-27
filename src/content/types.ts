@@ -34,6 +34,45 @@ export interface ServiceCopy {
   readonly seoDescription: string;
 }
 
+export interface FaqCopy {
+  readonly q: string;
+  readonly a: string;
+}
+
+/** Work kinds that have a line icon. */
+export type WorkIconName =
+  | 'window'
+  | 'arch'
+  | 'openable'
+  | 'mesh'
+  | 'door'
+  | 'meshDoor'
+  | 'cupboard'
+  | 'showcase'
+  | 'railing'
+  | 'partition'
+  | 'glass'
+  | 'frame'
+  | 'upvc';
+
+export type CarouselKey = ServiceSlug | 'upvc';
+
+export interface CarouselCardCopy {
+  /** Shown in italic. */
+  readonly first: string;
+  readonly rest: string;
+  readonly sentence: string;
+  readonly bullets: readonly string[];
+}
+
+export interface ServicePageCopy {
+  /** Typed after the service name in the hero. */
+  readonly typed: readonly string[];
+  readonly bullets: readonly string[];
+  /** Short titles for the first three measurePoints. */
+  readonly measureTitles: readonly [string, string, string];
+}
+
 export interface SiteCopy {
   readonly langLabel: string;
   readonly skipToContent: string;
@@ -48,6 +87,21 @@ export interface SiteCopy {
     readonly switchLangLabel: string;
     readonly switchLangAria: string;
     readonly primaryNavAria: string;
+    readonly shop: string;
+    readonly groupWindows: string;
+    readonly groupGlass: string;
+    readonly groupSteel: string;
+    readonly upvc: string;
+    readonly upvcHint: string;
+    readonly unsureTitle: string;
+    readonly unsureText: string;
+    readonly howMade: string;
+    readonly howMadeHint: string;
+    readonly ourWorkshop: string;
+    readonly ourWorkshopHint: string;
+    readonly visitShop: string;
+    readonly facebook: string;
+    readonly facebookHint: string;
   };
   readonly hero: {
     readonly headline: string;
@@ -59,6 +113,69 @@ export interface SiteCopy {
     readonly windowOpenState: string;
     readonly windowClosedState: string;
     readonly illustrationNote: string;
+    readonly phrases: readonly string[];
+  };
+  readonly motion: {
+    readonly pause: string;
+    readonly play: string;
+    readonly previous: string;
+    readonly next: string;
+  };
+  readonly strip: {
+    readonly line: string;
+    readonly items: readonly { readonly icon: WorkIconName; readonly label: string }[];
+  };
+  readonly reelPlace: string;
+  readonly carousel: {
+    readonly heading: readonly [string, string];
+    readonly illustrationTag: string;
+    readonly drawingTag: string;
+    readonly cards: Record<CarouselKey, CarouselCardCopy>;
+  };
+  readonly bento: {
+    readonly heading: string;
+    readonly stepsNumber: string;
+    readonly stepsUnit: string;
+    readonly stepsTextBefore: string;
+    readonly stepsTextBold: string;
+    readonly stepsTextAfter: string;
+    readonly stepsLink: string;
+    readonly showVideo: string;
+    readonly shutterNumber: string;
+    readonly shutterText: string;
+    readonly kindsText: string;
+    readonly seeWork: string;
+    readonly photosText: string;
+    readonly directions: string;
+    readonly hoursNumber: string;
+    readonly hoursText: string;
+  };
+  readonly dock: {
+    readonly aria: string;
+    readonly items: readonly { readonly icon: WorkIconName; readonly label: string; readonly target: CarouselKey }[];
+  };
+  readonly wall: {
+    readonly aria: string;
+    readonly viewPhoto: string;
+  };
+  readonly measureCards: {
+    readonly heading: string;
+    readonly reviewsHeading: string;
+  };
+  readonly faq: {
+    readonly heading: string;
+    readonly lead: string;
+    readonly measureQuestion: string;
+    readonly work: FaqCopy;
+    readonly measure: FaqCopy;
+    readonly unknown: FaqCopy;
+    readonly cost: FaqCopy;
+    readonly whereQuestion: string;
+    readonly photos: FaqCopy;
+  };
+  readonly cta: {
+    readonly heading: string;
+    readonly text: string;
   };
   readonly process: {
     readonly heading: string;
@@ -86,6 +203,7 @@ export interface SiteCopy {
     readonly filterWindows: string;
     readonly filterDoors: string;
     readonly filterWorkshop: string;
+    readonly filterShopfront: string;
     readonly placeholderTitle: string;
     readonly placeholderSub: string;
     readonly shopfrontMaskNote: string;
@@ -181,25 +299,35 @@ export interface SiteCopy {
     readonly facebookLink: string;
     readonly homeLink: string;
     readonly rights: string;
-  };
-  readonly mobileBar: {
-    readonly call: string;
-    readonly whatsapp: string;
+    readonly windowsHeading: string;
+    readonly glassHeading: string;
+    readonly shopHeading: string;
+    readonly contactHeading: string;
+    readonly fiberWork: string;
   };
   readonly servicePage: {
     readonly breadcrumbHome: string;
-    readonly breadcrumbServices: string;
     readonly photosHeading: string;
     readonly noPhotosNote: string;
-    readonly nextServiceLabel: string;
-    readonly allServicesLink: string;
     readonly enquiryHeading: string;
+    readonly sendSize: string;
+    readonly beforeHeading: string;
+    readonly statementHeading: string;
+    readonly orbitHeading: string;
+    readonly listHeading: string;
+    readonly currentPage: string;
+    readonly viewAllWork: string;
+    readonly closingHeading: string;
+    readonly items: Record<ServiceSlug, ServicePageCopy>;
   };
   readonly workPage: {
     readonly heading: string;
     readonly lead: string;
     readonly emptyCategory: string;
-    readonly askOnWhatsapp: string;
+    readonly heroHeading: string;
+    readonly showAll: string;
+    readonly categories: Record<'windows' | 'doors' | 'workshop' | 'shopfront', string>;
+    readonly askAboutThis: string;
   };
   readonly contactPage: {
     readonly heading: string;
@@ -211,7 +339,6 @@ export interface SiteCopy {
     readonly body: string;
     readonly goHome: string;
     readonly messageWhatsapp: string;
-    readonly windowAria: string;
   };
   readonly seo: {
     readonly homeTitle: string;

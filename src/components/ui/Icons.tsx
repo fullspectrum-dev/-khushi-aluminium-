@@ -12,9 +12,9 @@ export function PhoneIcon({ size = 18, className, ...props }: IconProps) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="square"
-      strokeLinejoin="miter"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
       className={className}
       {...props}
@@ -53,8 +53,8 @@ export function MenuIcon({ size = 22, className, ...props }: IconProps) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="square"
+      strokeWidth={1.7}
+      strokeLinecap="round"
       aria-hidden="true"
       className={className}
       {...props}
@@ -74,8 +74,8 @@ export function CloseIcon({ size = 22, className, ...props }: IconProps) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="square"
+      strokeWidth={1.7}
+      strokeLinecap="round"
       aria-hidden="true"
       className={className}
       {...props}
@@ -94,9 +94,9 @@ export function ArrowRightIcon({ size = 18, className, ...props }: IconProps) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="square"
-      strokeLinejoin="miter"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
       className={className}
       {...props}
@@ -115,9 +115,9 @@ export function ArrowLeftIcon({ size = 18, className, ...props }: IconProps) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="square"
-      strokeLinejoin="miter"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
       className={className}
       {...props}
@@ -136,9 +136,9 @@ export function ArrowUpRightIcon({ size = 16, className, ...props }: IconProps) 
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="square"
-      strokeLinejoin="miter"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
       className={className}
       {...props}
@@ -157,9 +157,9 @@ export function MapPinIcon({ size = 18, className, ...props }: IconProps) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="square"
-      strokeLinejoin="miter"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
       className={className}
       {...props}
@@ -178,9 +178,9 @@ export function CopyIcon({ size = 16, className, ...props }: IconProps) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="square"
-      strokeLinejoin="miter"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
       className={className}
       {...props}
@@ -200,8 +200,8 @@ export function CheckIcon({ size = 16, className, ...props }: IconProps) {
       fill="none"
       stroke="currentColor"
       strokeWidth={2.4}
-      strokeLinecap="square"
-      strokeLinejoin="miter"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
       className={className}
       {...props}
@@ -211,7 +211,7 @@ export function CheckIcon({ size = 16, className, ...props }: IconProps) {
   );
 }
 
-export function SlideHandleIcon({ size = 16, className, ...props }: IconProps) {
+export function ChevronDownIcon({ size = 14, className, ...props }: IconProps) {
   return (
     <svg
       width={size}
@@ -219,14 +219,114 @@ export function SlideHandleIcon({ size = 16, className, ...props }: IconProps) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="square"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
       className={className}
       {...props}
     >
-      <polyline points="8 7 3 12 8 17" />
-      <polyline points="16 7 21 12 16 17" />
+      <path d="M6 9.5l6 6 6-6" />
+    </svg>
+  );
+}
+
+export function PlusIcon({ size = 20, className, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <path d="M12 4v16M4 12h16" />
+    </svg>
+  );
+}
+
+export function PauseIcon({ size = 18, className, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <path d="M9 6v12M15 6v12" />
+    </svg>
+  );
+}
+
+export function PlayIcon({ size = 18, className, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <path d="M8 5.5v13l10.5-6.5z" />
+    </svg>
+  );
+}
+
+export function FacebookIcon({ size = 18, className, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <path d="M14 21v-8h3l.5-3.5H14V7.4c0-1 .4-1.9 1.9-1.9H17.6V2.6S16.300 2.400 15 2.400c-2.700 0-4.500 1.700-4.500 4.600v2.500h-3V13h3v8z" />
+    </svg>
+  );
+}
+
+export function ClockIcon({ size = 18, className, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <path d="M12 3a9 9 0 1 0 .01 0M12 7v5l3.500 2" />
     </svg>
   );
 }

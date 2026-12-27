@@ -7,7 +7,13 @@ const rawDir = path.join(rootDir, 'raw-photos');
 const outDir = path.join(rootDir, 'public', 'photos');
 const manifestPath = path.join(rootDir, 'src', 'content', 'photo-manifest.ts');
 
-const TARGET_WIDTHS = [480, 800, 1200, 1800];
+const TARGET_WIDTHS = [240, 480, 800, 1200, 1800];
+
+// Shown edge to edge in the home reel, so they also get a version at the original's own width.
+const FULL_WIDTH_IDS = new Set(['window-kitchen', 'window-arch-black', 'sliding-unit-six', 'cupboard-loft', 'shopfront']);
+
+// Existing files are kept. Run with --force after changing the touch-up settings or replacing an original.
+const force = process.argv.includes('--force');
 
 const EXPECTED = [
   { id: 'window-field-wide', filename: 'window-field-wide.jpg', fallback: [1600, 1000] },
@@ -69,7 +75,7 @@ const entries = {};
 let processedCount = 0;
 let missingCount = 0;
 
-for (const item of EXPECTED) {
+async function processPhoto(item) {
   const inputPath = path.join(rawDir, item.filename);
   if (!fs.existsSync(inputPath)) {
     missingCount += 1;
@@ -80,9 +86,9 @@ for (const item of EXPECTED) {
       width: item.fallback[0],
       height: item.fallback[1],
       widths: [],
-      blurDataUrl: null,
+      tint: '#1a1512',
     };
-    continue;
+    return;
   }
 
   // Auto-orient from EXIF, strip all metadata (default without .withMetadata())
@@ -103,24 +109,27 @@ for (const item of EXPECTED) {
   if (widths.length === 0) {
     widths.push(srcWidth);
   }
-
-  for (const w of widths) {
-    await sharp(rotatedBuffer)
-      .resize({ width: w, withoutEnlargement: true })
-      .avif({ quality: 52, effort: 4 })
-      .toFile(path.join(outDir, `${item.id}-${w}.avif`));
-
-    await sharp(rotatedBuffer)
-      .resize({ width: w, withoutEnlargement: true })
-      .webp({ quality: 78 })
-      .toFile(path.join(outDir, `${item.id}-${w}.webp`));
+  // Also keep the full original width when the largest step would throw away a lot of real detail.
+  const largest = widths[widths.length - 1];
+  if (largest < srcWidth && (FULL_WIDTH_IDS.has(item.id) || largest < srcWidth * 0.7)) {
+    widths.push(srcWidth);
   }
 
-  const blurBuf = await sharp(rotatedBuffer)
-    .resize({ width: 20 })
-    .webp({ quality: 45 })
-    .toBuffer();
-  const blurDataUrl = `data:image/webp;base64,${blurBuf.toString('base64')}`;
+  for (const w of widths) {
+    const avifPath = path.join(outDir, `${item.id}-${w}.avif`);
+    const webpPath = path.join(outDir, `${item.id}-${w}.webp`);
+    const resized = () => sharp(rotatedBuffer).resize({ width: w, withoutEnlargement: true });
+    if (force || !fs.existsSync(avifPath)) await resized().avif({ quality: 52, effort: 4 }).toFile(avifPath);
+    if (force || !fs.existsSync(webpPath)) await resized().webp({ quality: 78 }).toFile(webpPath);
+  }
+
+  // One dark colour taken from the photo, used behind it in the framed cards.
+  const { channels } = await sharp(rotatedBuffer).resize({ width: 40 }).removeAlpha().stats();
+  const mean = channels.slice(0, 3).map((c) => c.mean);
+  const grey = (mean[0] + mean[1] + mean[2]) / 3;
+  const tint = `#${mean
+    .map((v) => Math.max(0, Math.min(255, Math.round((grey + (v - grey) * 2.4) * 0.36))).toString(16).padStart(2, '0'))
+    .join('')}`;
 
   entries[item.id] = {
     id: item.id,
@@ -129,11 +138,20 @@ for (const item of EXPECTED) {
     width: srcWidth,
     height: srcHeight,
     widths,
-    blurDataUrl,
+    tint,
   };
   processedCount += 1;
   console.log(`Optimized ${item.filename} (${srcWidth}x${srcHeight}) -> widths [${widths.join(', ')}]`);
 }
+
+// Four at a time; keys are reserved first so the manifest keeps its order.
+for (const item of EXPECTED) entries[item.id] = null;
+const queue = [...EXPECTED];
+await Promise.all(
+  Array.from({ length: 4 }, async () => {
+    for (let item = queue.shift(); item; item = queue.shift()) await processPhoto(item);
+  }),
+);
 
 const fileContent = `export interface PhotoManifestEntry {
   readonly id: string;
@@ -142,7 +160,7 @@ const fileContent = `export interface PhotoManifestEntry {
   readonly width: number;
   readonly height: number;
   readonly widths: readonly number[];
-  readonly blurDataUrl: string | null;
+  readonly tint: string;
 }
 
 /**

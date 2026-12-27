@@ -1,19 +1,10 @@
-/**
- * Shared shutter-track motion tokens.
- * Heavy powder-coated aluminium shutter on a clean roller track:
- * crisp start, long damped settle, zero bounce.
- */
+/** Timing for the sliding window drawing: quick start, long damped settle, no bounce. */
 export const MOTION = {
-  easeShutterCss: 'cubic-bezier(0.16, 1, 0.3, 1)',
-  easeShutterGsap: 'power3.out',
-  easeTrackGsap: 'power2.inOut',
   heroOpenDuration: 1.2,
   heroCloseDuration: 1.05,
   heroOpenDelay: 0.25,
   heroLoopPause: 1.0,
   heroTargetOpenRatio: 0.68,
-  drawerDuration: 0.38,
-  previewSwapDuration: 0.22,
 } as const;
 
 export function prefersReducedMotionOrLowPower(): boolean {

@@ -1,7 +1,8 @@
 import { getPrimaryContact, type Locale } from '../../content/business.ts';
 import { getCopy } from '../../content/copy.ts';
 import { buildQuickWhatsappUrl } from '../../lib/whatsapp.ts';
-import { WhatsAppIcon } from '../ui/Icons.tsx';
+import { ButtonLink } from '../ui/Button.tsx';
+import { Reveal, SplitHeading } from '../ui/Reveal.tsx';
 
 // public/upvc/<file>.webp - illustrative artwork, not photos of the shop's work.
 const PICTURES = [
@@ -14,43 +15,26 @@ const PICTURES = [
 ] as const;
 
 export function UpvcSection({ locale }: { locale: Locale }) {
-  const copy = getCopy(locale).upvc;
+  const { upvc: copy, carousel } = getCopy(locale);
 
   return (
-    <section id="upvc" aria-labelledby="upvc-heading" className="bg-wall py-14 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <h2 id="upvc-heading" className="text-3xl font-normal text-ink sm:text-4xl lg:text-5xl">
-          {copy.heading}
-        </h2>
-        <p className="mt-3 text-base text-ink-soft sm:text-lg">{copy.lead}</p>
-
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
+    <section id="upvc" aria-labelledby="upvc-heading" className="section">
+      <div className="wrap">
+        <SplitHeading id="upvc-heading" lines={[copy.heading]} />
+        <p className="lead mt-3">{copy.lead}</p>
+        <p className="mt-2 small text-copper-3">{copy.note}</p>
+        <Reveal className="upvc-grid">
           {PICTURES.map((picture) => (
-            <figure key={picture.file} className="m-0">
-              <div className="rounded-md bg-frame p-2">
-                <img
-                  src={`/upvc/${picture.file}.webp`}
-                  alt={picture[locale]}
-                  loading="lazy"
-                  decoding="async"
-                  className="block aspect-square w-full bg-white object-contain"
-                />
-              </div>
-              <figcaption className="mt-2.5 font-hand text-sm text-ink-soft">{picture[locale]}</figcaption>
+            <figure key={picture.file} className="card">
+              <span className="tag">{carousel.illustrationTag}</span>
+              <img src={`/upvc/${picture.file}.webp`} alt={picture[locale]} loading="lazy" decoding="async" />
+              <figcaption>{picture[locale]}</figcaption>
             </figure>
           ))}
+        </Reveal>
+        <div className="mt-8">
+          <ButtonLink href={buildQuickWhatsappUrl(getPrimaryContact().id, locale)}>{copy.cta}</ButtonLink>
         </div>
-
-        <p className="mt-4 text-xs text-ink-soft">{copy.note}</p>
-        <a
-          href={buildQuickWhatsappUrl(getPrimaryContact().id, locale)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-md bg-wa px-5 text-sm font-medium text-white no-underline hover:bg-wa-hover"
-        >
-          <WhatsAppIcon size={18} />
-          <span>{copy.cta}</span>
-        </a>
       </div>
     </section>
   );

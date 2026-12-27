@@ -1,316 +1,263 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { BUSINESS, getPrimaryContact, type Locale } from '../../content/business.ts';
 import { getCopy } from '../../content/copy.ts';
+import type { WorkIconName } from '../../content/types.ts';
+import { useFocusTrap } from '../../lib/hooks.ts';
 import { buildTelHref } from '../../lib/phone.ts';
 import { useRouter } from '../../lib/router-context.tsx';
-import {
-  contactPath,
-  homePath,
-  switchLocalePath,
-  workPath,
-} from '../../lib/routes.ts';
+import { contactPath, homePath, servicePath, switchLocalePath, workKindPath, workPath } from '../../lib/routes.ts';
 import { buildQuickWhatsappUrl } from '../../lib/whatsapp.ts';
 import { BrandLogo } from '../ui/BrandLogo.tsx';
-import { CloseIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from '../ui/Icons.tsx';
+import { ButtonLink } from '../ui/Button.tsx';
+import { ArrowRightIcon, ChevronDownIcon, ClockIcon, CloseIcon, FacebookIcon, MapPinIcon, MenuIcon, PhoneIcon } from '../ui/Icons.tsx';
 import { AppLink } from '../ui/Link.tsx';
+import { WorkIcon } from '../ui/WorkIcons.tsx';
 
-function toggleTheme() {
-  const dark = document.documentElement.classList.toggle('dark');
-  try {
-    localStorage.setItem('theme', dark ? 'dark' : 'light');
-  } catch {
-    // Storage blocked: the choice lasts for this page only.
-  }
+interface MenuItem {
+  readonly href: string;
+  readonly icon: ReactNode;
+  readonly name: string;
+  readonly hint?: string;
 }
 
+function useMenus(locale: Locale) {
+  const copy = getCopy(locale);
+  const nav = copy.nav;
+  const service = (slug: Parameters<typeof servicePath>[1], icon: WorkIconName): MenuItem => ({
+    href: servicePath(locale, slug),
+    icon: <WorkIcon name={icon} size={19} />,
+    name: copy.services.items[slug].name,
+    hint: copy.services.items[slug].indexHint,
+  });
+  const services: readonly { heading: string; items: readonly MenuItem[] }[] = [
+    {
+      heading: nav.groupWindows,
+      items: [
+        service('aluminium-windows', 'window'),
+        service('aluminium-doors', 'door'),
+        { href: workKindPath(locale, 'upvc'), icon: <WorkIcon name="upvc" size={19} />, name: nav.upvc, hint: nav.upvcHint },
+      ],
+    },
+    { heading: nav.groupGlass, items: [service('glass-work', 'glass'), service('partitions', 'partition')] },
+    { heading: nav.groupSteel, items: [service('steel-railing', 'railing'), service('photo-framing', 'frame')] },
+  ];
+  const shop: readonly MenuItem[] = [
+    { href: `${servicePath(locale, 'aluminium-windows')}#process`, icon: <WorkIcon name="openable" size={19} />, name: nav.howMade, hint: nav.howMadeHint },
+    { href: `${contactPath(locale)}#workshop`, icon: <ClockIcon size={19} />, name: nav.ourWorkshop, hint: nav.ourWorkshopHint },
+    { href: `${contactPath(locale)}#visit`, icon: <MapPinIcon size={19} />, name: nav.visitShop, hint: copy.bento.hoursText },
+    { href: BUSINESS.facebookUrl, icon: <FacebookIcon size={19} />, name: nav.facebook, hint: nav.facebookHint },
+  ];
+  return { services, shop };
+}
+
+function MenuRow({ item, onPick }: { item: MenuItem; onPick: () => void }) {
+  const external = item.href.startsWith('https:');
+  return (
+    <AppLink href={item.href} className="drop-row" onClick={onPick} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+      <span className="icon-box">{item.icon}</span>
+      <span>
+        <b>{item.name}</b>
+        {item.hint ? <small>{item.hint}</small> : null}
+      </span>
+    </AppLink>
+  );
+}
+
+type Panel = 'services' | 'shop';
+
 export function Header({ locale }: { locale: Locale }) {
-  const copy = getCopy(locale).nav;
+  const copy = getCopy(locale);
+  const nav = copy.nav;
   const { pathname, route } = useRouter();
-  const [scrolled, setScrolled] = useState(false);
+  const { services, shop } = useMenus(locale);
+  const primary = getPrimaryContact();
+  const other: Locale = locale === 'hi' ? 'en' : 'hi';
+
+  const [panel, setPanel] = useState<Panel | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [section, setSection] = useState<Panel | null>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const closeTimer = useRef(0);
 
-  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
-  const drawerRef = useRef<HTMLDivElement | null>(null);
-  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const closeMenu = useCallback(() => {
+    setMenuOpen(false);
+    menuButton.current?.focus();
+  }, []);
+  useFocusTrap(headerRef, menuOpen, closeMenu);
 
-  const otherLocale: Locale = locale === 'hi' ? 'en' : 'hi';
-  const langSwitchHref = switchLocalePath(pathname, otherLocale);
-  const servicesHref = `${homePath(locale)}#services`;
-  const primaryContact = getPrimaryContact();
+  const closeAll = useCallback(() => {
+    setPanel(null);
+    setMenuOpen(false);
+  }, []);
+  useEffect(closeAll, [pathname, closeAll]);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
+    if (!panel) return;
+    const outside = (event: Event) => {
+      if (!headerRef.current?.contains(event.target as Node)) setPanel(null);
     };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('focusin', outside);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('focusin', outside);
+    };
+  }, [panel]);
+
+  // The mobile menu has no place on a wide screen.
+  useEffect(() => {
+    const wide = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => { if (wide.matches) setMenuOpen(false); };
+    wide.addEventListener('change', onChange);
+    return () => wide.removeEventListener('change', onChange);
   }, []);
 
-  // Close drawer on route change
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
-  // Trap focus inside mobile shutter drawer & restore focus on close
-  useEffect(() => {
-    if (!menuOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const focusTimer = window.setTimeout(() => {
-      closeButtonRef.current?.focus();
-    }, 30);
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+  const dropdown = (id: Panel, label: string, body: ReactNode, className: string) => {
+    const open = panel === id;
+    const focusIn = (host: HTMLElement) => window.setTimeout(() => host.querySelector<HTMLElement>('.drop a')?.focus(), 30);
+    const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+      const host = event.currentTarget;
+      const links = [...host.querySelectorAll<HTMLElement>('.drop a')];
+      const at = links.indexOf(document.activeElement as HTMLElement);
+      if (event.key === 'Escape' && open) {
+        setPanel(null);
+        host.querySelector('button')?.focus();
+      } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         event.preventDefault();
-        setMenuOpen(false);
-        return;
-      }
-      if (event.key === 'Tab' && drawerRef.current) {
-        const focusables = drawerRef.current.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
-        );
-        if (focusables.length === 0) return;
-        const first = focusables[0]!;
-        const last = focusables[focusables.length - 1]!;
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
+        if (!open) {
+          setPanel(id);
+          focusIn(host);
+        } else {
+          links[(at + (event.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length]?.focus();
         }
       }
     };
+    return (
+      <div
+        style={{ position: id === 'shop' ? 'relative' : undefined }}
+        onKeyDown={onKeyDown}
+        onPointerEnter={(e) => {
+          if (e.pointerType !== 'mouse') return;
+          window.clearTimeout(closeTimer.current);
+          setPanel(id);
+        }}
+        onPointerLeave={(e) => {
+          if (e.pointerType !== 'mouse') return;
+          closeTimer.current = window.setTimeout(() => setPanel((p) => (p === id ? null : p)), 160);
+        }}
+      >
+        <button
+          type="button"
+          className="nav-link"
+          aria-expanded={open}
+          aria-controls={`drop-${id}`}
+          onClick={(e) => {
+            // A mouse has already opened it by hovering, so its click must not close it again.
+            const byMouse = e.detail > 0 && window.matchMedia('(hover: hover)').matches;
+            setPanel(open && !byMouse ? null : id);
+          }}
+        >
+          {label} <ChevronDownIcon className="chev" />
+        </button>
+        {open ? <div id={`drop-${id}`} className={`drop copper-edge ${className}`}>{body}</div> : null}
+      </div>
+    );
+  };
 
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.clearTimeout(focusTimer);
-      document.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = prevOverflow;
-      menuButtonRef.current?.focus();
-    };
-  }, [menuOpen]);
+  const whatsapp = buildQuickWhatsappUrl(primary.id, locale);
+  const langLink = (
+    <AppLink href={switchLocalePath(pathname, other)} hrefLang={`${other}-IN`} className="lang">
+      <span aria-hidden="true">{nav.switchLangLabel}</span>
+      <span className="sr-only">{`${nav.switchLangLabel} (${nav.switchLangAria})`}</span>
+    </AppLink>
+  );
 
   return (
     <>
-      <header
-        className={`sticky top-0 z-40 w-full border-b border-frame/20 bg-wall/95 backdrop-blur-sm transition-[background-color,box-shadow] duration-200 ${
-          scrolled ? 'shadow-sm' : ''
-        }`}
-      >
-        <div
-          className={`mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 ${
-            scrolled ? 'h-12 md:h-14' : 'h-12 md:h-16'
-          }`}
-        >
-          {/* Zone 1: Brand mark & single-line short name */}
-          <AppLink
-            href={homePath(locale)}
-            aria-label={copy.homeAria}
-            className="flex min-h-11 shrink-0 items-center gap-2.5 whitespace-nowrap text-ink no-underline"
-          >
-            <BrandLogo className="h-7 w-auto shrink-0 md:h-9" />
-            <span className="text-base font-medium text-ink whitespace-nowrap sm:text-lg">
-              {BUSINESS.shortName[locale]}
-            </span>
+      {menuOpen ? <div className="sheet-back" onClick={closeMenu} /> : null}
+      <header ref={headerRef} className="header">
+        <div className="pill copper-edge">
+          <AppLink href={homePath(locale)} aria-label={nav.homeAria} className="brand">
+            <BrandLogo />
+            <span>{BUSINESS.shortName[locale]}</span>
           </AppLink>
 
-          {/* Zone 2: Desktop navigation links */}
-          <nav
-            aria-label={copy.primaryNavAria}
-            className="hidden items-center gap-7 md:flex"
-          >
-            <AppLink
-              href={workPath(locale)}
-              aria-current={route.kind === 'work' ? 'page' : undefined}
-              className={`whitespace-nowrap shrink-0 text-[15px] font-medium no-underline underline-offset-4 transition-colors hover:text-ink hover:underline ${
-                route.kind === 'work' ? 'text-ink underline decoration-sign-red decoration-2' : 'text-ink-soft'
-              }`}
-            >
-              {copy.work}
-            </AppLink>
-            <AppLink
-              href={servicesHref}
-              aria-current={route.kind === 'service' ? 'page' : undefined}
-              className={`whitespace-nowrap shrink-0 text-[15px] font-medium no-underline underline-offset-4 transition-colors hover:text-ink hover:underline ${
-                route.kind === 'service' ? 'text-ink underline decoration-sign-red decoration-2' : 'text-ink-soft'
-              }`}
-            >
-              {copy.services}
-            </AppLink>
-            <AppLink
-              href={contactPath(locale)}
-              aria-current={route.kind === 'contact' ? 'page' : undefined}
-              className={`whitespace-nowrap shrink-0 text-[15px] font-medium no-underline underline-offset-4 transition-colors hover:text-ink hover:underline ${
-                route.kind === 'contact' ? 'text-ink underline decoration-sign-red decoration-2' : 'text-ink-soft'
-              }`}
-            >
-              {copy.contact}
-            </AppLink>
+          <nav className="nav" aria-label={nav.primaryNavAria}>
+            {dropdown('services', nav.services, (
+              <>
+                <div className="drop-cols">
+                  {services.map((group) => (
+                    <div key={group.heading}>
+                      <p className="drop-head">{group.heading}</p>
+                      {group.items.map((item) => <MenuRow key={item.href} item={item} onPick={closeAll} />)}
+                    </div>
+                  ))}
+                </div>
+                <div className="drop-foot">
+                  <p>
+                    <b className="font-medium">{nav.unsureTitle}</b>
+                    <br />
+                    <span className="quiet">{nav.unsureText}</span>
+                  </p>
+                  <ButtonLink href={whatsapp} kind="copper" className="btn-small">WhatsApp <ArrowRightIcon size={16} /></ButtonLink>
+                </div>
+              </>
+            ), '')}
+            {dropdown('shop', nav.shop, shop.map((item) => <MenuRow key={item.href} item={item} onPick={closeAll} />), 'drop-shop')}
+            <AppLink href={workPath(locale)} className="nav-link" aria-current={route.kind === 'work' ? 'page' : undefined}>{nav.work}</AppLink>
+            <AppLink href={contactPath(locale)} className="nav-link" aria-current={route.kind === 'contact' ? 'page' : undefined}>{nav.contact}</AppLink>
           </nav>
 
-          {/* Zone 3: Language switch + primary call button (desktop) / menu trigger (mobile) */}
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <div className="pill-end">
+            {langLink}
+            <ButtonLink href={buildTelHref(primary.id)} className="pill-call">{nav.call}</ButtonLink>
             <button
+              ref={menuButton}
               type="button"
-              onClick={toggleTheme}
-              aria-label={locale === 'hi' ? 'डार्क मोड बदलें' : 'Toggle dark mode'}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-frame/30 text-lg text-ink transition-colors hover:bg-wall-deep"
-            >
-              <span aria-hidden="true" className="dark:hidden">☾</span>
-              <span aria-hidden="true" className="hidden dark:inline">☀</span>
-            </button>
-            <AppLink
-              href={langSwitchHref}
-              hrefLang={otherLocale === 'hi' ? 'hi-IN' : 'en-IN'}
-              className="relative inline-flex h-10 min-w-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-md border border-frame/30 bg-transparent px-2.5 text-sm font-medium text-ink no-underline transition-colors hover:bg-wall-deep"
-            >
-              <span>{copy.switchLangLabel}</span>
-              <span className="sr-only"> ({copy.switchLangAria})</span>
-            </AppLink>
-
-            <a
-              href={buildTelHref(primaryContact.id)}
-              className="hidden h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-md bg-sign-red px-4 text-sm font-medium text-white no-underline transition-colors hover:bg-sign-red-hover md:inline-flex"
-            >
-              <PhoneIcon size={16} />
-              <span>{copy.call}</span>
-            </a>
-
-            <button
-              ref={menuButtonRef}
-              type="button"
-              onClick={() => setMenuOpen(true)}
+              className="menu-btn"
               aria-expanded={menuOpen}
-              aria-controls="mobile-shutter-menu"
-              aria-label={copy.menuOpen}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-frame/30 text-ink transition-colors hover:bg-wall-deep md:hidden"
+              aria-controls="mobile-menu"
+              aria-label={menuOpen ? nav.menuClose : nav.menuOpen}
+              onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
             >
-              <MenuIcon size={20} />
+              {menuOpen ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
             </button>
           </div>
         </div>
-      </header>
 
-      {/* Mobile sideways-sliding shutter drawer */}
-      <div
-        aria-hidden={!menuOpen}
-        className={`fixed inset-0 z-50 overflow-hidden md:hidden ${
-          menuOpen ? 'visible pointer-events-auto' : 'invisible pointer-events-none'
-        }`}
-      >
-        {/* Backdrop */}
-        <div
-          onClick={() => setMenuOpen(false)}
-          className={`absolute inset-0 bg-frame/70 transition-opacity duration-300 ${
-            menuOpen ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
-
-        {/* Sliding shutter panel */}
-        <div
-          ref={drawerRef}
-          id="mobile-shutter-menu"
-          role="dialog"
-          aria-modal="true"
-          aria-label={copy.primaryNavAria}
-          className={`absolute top-0 right-0 flex h-full w-[min(86vw,340px)] flex-col border-l-4 border-frame bg-wall shadow-2xl transition-transform duration-300 ease-[var(--ease-shutter)] ${
-            menuOpen ? 'translate-x-0' : 'translate-x-full'
-          }`}
-        >
-          {/* Shutter interlock trim */}
-          <div className="flex h-14 items-center justify-between border-b border-frame/20 px-4">
-            <span className="text-base font-medium text-ink">
-              {BUSINESS.shortName[locale]}
-            </span>
-            <button
-              ref={closeButtonRef}
-              type="button"
-              onClick={() => setMenuOpen(false)}
-              aria-label={copy.menuClose}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-frame/30 text-ink hover:bg-wall-deep"
-            >
-              <CloseIcon size={20} />
-            </button>
-          </div>
-
-          <nav className="flex flex-1 flex-col divide-y divide-frame/15 overflow-y-auto px-4 py-2">
-            <AppLink
-              href={homePath(locale)}
-              onClick={() => setMenuOpen(false)}
-              className="flex min-h-14 items-center text-2xl font-medium text-ink no-underline"
-            >
-              {getCopy(locale).footer.homeLink}
-            </AppLink>
-            <AppLink
-              href={workPath(locale)}
-              onClick={() => setMenuOpen(false)}
-              className="flex min-h-14 items-center text-2xl font-medium text-ink no-underline"
-            >
-              {copy.work}
-            </AppLink>
-            <AppLink
-              href={servicesHref}
-              onClick={() => setMenuOpen(false)}
-              className="flex min-h-14 items-center text-2xl font-medium text-ink no-underline"
-            >
-              {copy.services}
-            </AppLink>
-            <AppLink
-              href={contactPath(locale)}
-              onClick={() => setMenuOpen(false)}
-              className="flex min-h-14 items-center text-2xl font-medium text-ink no-underline"
-            >
-              {copy.contact}
-            </AppLink>
-            <AppLink
-              href={langSwitchHref}
-              onClick={() => setMenuOpen(false)}
-              className="flex min-h-14 items-center justify-between text-base font-medium text-sign-red-text no-underline"
-            >
-              <span>{copy.switchLangAria}</span>
-              <span className="border border-frame/30 px-2.5 py-1 text-sm text-ink">
-                {copy.switchLangLabel}
-              </span>
-            </AppLink>
-          </nav>
-
-          {/* Direct contacts inside drawer */}
-          <div className="border-t border-frame/20 bg-wall-deep p-4 pb-safe">
-            <div className="flex flex-col gap-2.5">
+        {menuOpen ? (
+          <nav id="mobile-menu" className="sheet" aria-label={nav.primaryNavAria}>
+            {([['services', nav.services, services.flatMap((g) => g.items)], ['shop', nav.shop, shop]] as const).map(([id, label, items]) => (
+              <div key={id}>
+                <button type="button" className="sheet-row" aria-expanded={section === id} aria-controls={`sheet-${id}`} onClick={() => setSection(section === id ? null : id)}>
+                  {label} <ChevronDownIcon size={18} className="chev" />
+                </button>
+                {section === id ? (
+                  <div id={`sheet-${id}`} className="sheet-sub">
+                    {items.map((item) => <MenuRow key={item.href} item={item} onPick={closeAll} />)}
+                  </div>
+                ) : null}
+              </div>
+            ))}
+            <AppLink href={workPath(locale)} className="sheet-row" onClick={closeAll}>{nav.work}</AppLink>
+            <AppLink href={contactPath(locale)} className="sheet-row" onClick={closeAll}>{nav.contact}</AppLink>
+            <AppLink href={switchLocalePath(pathname, other)} hrefLang={`${other}-IN`} className="sheet-row" onClick={closeAll}>{nav.switchLangAria}</AppLink>
+            <div className="py-3">
               {BUSINESS.contacts.map((person) => (
-                <div key={person.id} className="flex items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium text-ink">{person.name[locale]}</p>
-                    <p className="text-xs tabular-nums text-ink-soft">{person.phoneDisplay}</p>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-1.5">
-                    <a
-                      href={buildTelHref(person.id)}
-                      aria-label={`${copy.call} - ${person.name[locale]}`}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-md bg-sign-red text-white"
-                    >
-                      <PhoneIcon size={17} />
-                    </a>
-                    <a
-                      href={buildQuickWhatsappUrl(person.id, locale)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`WhatsApp - ${person.name[locale]}`}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-md bg-wa text-white"
-                    >
-                      <WhatsAppIcon size={18} />
-                    </a>
-                  </div>
-                </div>
+                <a key={person.id} href={buildTelHref(person.id)} className="sheet-contact">
+                  <span>{person.name[locale]}</span>
+                  <span className="flex items-center gap-2 tabular-nums quiet"><PhoneIcon size={15} /> {person.phoneDisplay}</span>
+                </a>
               ))}
             </div>
-          </div>
-        </div>
-      </div>
+            <div className="grid gap-3">
+              <ButtonLink href={workPath(locale)} kind="secondary" className="btn-block" onClick={closeAll}>{nav.work}</ButtonLink>
+              <ButtonLink href={whatsapp} className="btn-block">WhatsApp</ButtonLink>
+            </div>
+          </nav>
+        ) : null}
+      </header>
     </>
   );
 }

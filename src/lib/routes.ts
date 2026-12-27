@@ -55,8 +55,18 @@ export function contactPath(locale: Locale): string {
   return locale === 'en' ? '/en/contact' : '/contact';
 }
 
+/** The size enquiry tool on the contact page. */
+export function enquiryPath(locale: Locale): string {
+  return `${contactPath(locale)}#enquiry-section`;
+}
+
 export function servicePath(locale: Locale, slug: ServiceSlug): string {
   return locale === 'en' ? `/en/services/${slug}` : `/services/${slug}`;
+}
+
+/** uPVC has no page of its own; it is a section of the windows page. */
+export function workKindPath(locale: Locale, key: ServiceSlug | 'upvc'): string {
+  return key === 'upvc' ? `${servicePath(locale, 'aluminium-windows')}#upvc` : servicePath(locale, key);
 }
 
 export function switchLocalePath(currentPathname: string, targetLocale: Locale): string {

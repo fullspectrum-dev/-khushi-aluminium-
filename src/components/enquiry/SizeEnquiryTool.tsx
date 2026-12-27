@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState, type MouseEvent } from 'react';
+import { useEffect, useId, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
 import { BUSINESS, type Locale, type ServiceSlug } from '../../content/business.ts';
 import { getCopy } from '../../content/copy.ts';
 import { getServiceDefinition, SERVICES } from '../../content/services.ts';
@@ -17,19 +17,25 @@ import {
   type EnquiryErrors,
   type EnquiryFormValues,
 } from '../../lib/whatsapp.ts';
+import { SplitHeading } from '../ui/Reveal.tsx';
 import { CheckIcon, CopyIcon, PhoneIcon, WhatsAppIcon } from '../ui/Icons.tsx';
 import { LiveProportionDrawing } from '../window/LiveProportionDrawing.tsx';
 
 interface SizeEnquiryToolProps {
   locale: Locale;
   initialService?: ServiceSlug;
-  heading?: string;
+  heading: string;
+  lead?: string;
+  /** The heading is the page's main title. */
+  pageTitle?: boolean;
 }
 
 export function SizeEnquiryTool({
   locale,
   initialService = 'aluminium-windows',
   heading,
+  lead,
+  pageTitle = false,
 }: SizeEnquiryToolProps) {
   const siteCopy = getCopy(locale);
   const copy = siteCopy.enquiry;
@@ -144,489 +150,199 @@ export function SizeEnquiryTool({
   const selectedContact =
     BUSINESS.contacts.find((c) => c.id === values.contactId) ?? BUSINESS.contacts[0]!;
 
+  const feet = effectiveUnit === 'ft-in';
+  const measureInput = (
+    label: string,
+    unit: string,
+    field: 'widthFeet' | 'widthInches' | 'heightFeet' | 'heightInches' | 'lengthFeet' | 'lengthInches',
+    invalid: boolean,
+    placeholder: string,
+  ) => (
+    <label className="field">
+      <span>{unit}<span className="sr-only"> - {label}</span></span>
+      <input type="text" inputMode="numeric" value={values[field]} onChange={(e) => updateField(field, e.target.value)} aria-invalid={invalid} placeholder={placeholder} className="input tabular-nums" />
+    </label>
+  );
+  const choice = (selected: boolean, onClick: () => void, children: ReactNode, key?: string | number) => (
+    <button key={key} type="button" aria-pressed={selected} onClick={onClick} className="opt">{children}</button>
+  );
+  const error = (text?: string) => (text ? <p role="alert" className="err">{text}</p> : null);
+
   return (
-    <section
-      id="enquiry-section"
-      aria-labelledby={`${uid}-heading`}
-      className="scroll-mt-16 bg-wall-deep/75 py-14 sm:py-20 md:scroll-mt-20 lg:py-24"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <h2
-            id={`${uid}-heading`}
-            className="text-3xl font-normal text-ink sm:text-4xl lg:text-5xl"
-          >
-            {heading ?? copy.heading}
-          </h2>
-          <p className="mt-3 text-base text-ink-soft sm:text-lg">{copy.lead}</p>
-        </div>
+    <section id="enquiry-section" data-hide-float aria-labelledby={`${uid}-heading`} className={pageTitle ? 'px-4 pt-28 pb-16 lg:pt-36' : 'section px-4!'}>
+      <div className="centre mb-10">
+        <SplitHeading id={`${uid}-heading`} as={pageTitle ? 'h1' : 'h2'} lines={[heading]} />
+        <p className="lead mt-3">{lead ?? copy.lead}</p>
+      </div>
 
-        <form
-          onSubmit={(e) => e.preventDefault()}
-          noValidate
-          className="mt-8 border-2 border-frame bg-wall p-5 sm:p-8"
-        >
-          <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* Left / main inputs */}
-            <div className="space-y-8 lg:col-span-7">
-              {/* Step 1: Choose service */}
-              <fieldset className="m-0 border-0 p-0">
-                <legend className="text-xl font-medium text-ink">
-                  {copy.stepWork}
-                </legend>
-                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  {SERVICES.map((svc) => {
-                    const selected = values.service === svc.slug;
-                    return (
-                      <button
-                        key={svc.slug}
-                        type="button"
-                        aria-pressed={selected}
-                        onClick={() => updateField('service', svc.slug)}
-                        className={`min-h-12 rounded-md border px-3 py-2.5 text-left text-sm font-medium transition-colors sm:text-base ${
-                          selected
-                            ? 'border-frame bg-frame text-white'
-                            : 'border-frame/30 bg-surface shadow-card text-ink hover:border-frame hover:bg-wall-deep'
-                        }`}
-                      >
-                        {siteCopy.services.items[svc.slug].name}
-                      </button>
-                    );
-                  })}
-                </div>
-              </fieldset>
+      <div className="enq">
+        <form onSubmit={(e) => e.preventDefault()} noValidate className="card enq-form">
+          {/* Work, size and details */}
+          <div className="enq-col enq-main">
+            <fieldset>
+              <legend>{copy.stepWork}</legend>
+              <div className="opts">
+                {SERVICES.map((svc) => choice(values.service === svc.slug, () => updateField('service', svc.slug), siteCopy.services.items[svc.slug].name, svc.slug))}
+              </div>
+            </fieldset>
 
-              {/* Step 2: Measurements */}
-              <div className="border-t border-frame/20 pt-6">
-              <fieldset className="m-0 border-0 p-0">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <legend className="text-xl font-medium text-ink">
-                    {copy.stepSize}
-                  </legend>
-
-                  {serviceDef.measurementMode !== 'inches-only' && !values.unknownSize ? (
-                    <div
-                      role="group"
-                      aria-label={copy.unitLabel}
-                      className="inline-flex border border-frame/35 bg-surface shadow-card"
-                    >
-                      <button
-                        type="button"
-                        aria-pressed={effectiveUnit === 'ft-in'}
-                        onClick={() => updateField('unit', 'ft-in')}
-                        className={`min-h-10 px-3 text-xs font-medium sm:text-sm ${
-                          effectiveUnit === 'ft-in'
-                            ? 'bg-frame text-white'
-                            : 'text-ink hover:bg-wall-deep'
-                        }`}
-                      >
-                        {copy.unitFeetInches}
-                      </button>
-                      <button
-                        type="button"
-                        aria-pressed={effectiveUnit === 'in'}
-                        onClick={() => updateField('unit', 'in')}
-                        className={`min-h-10 px-3 text-xs font-medium sm:text-sm ${
-                          effectiveUnit === 'in'
-                            ? 'bg-frame text-white'
-                            : 'text-ink hover:bg-wall-deep'
-                        }`}
-                      >
-                        {copy.unitInches}
-                      </button>
-                    </div>
-                  ) : null}
-                </div>
-
-                {/* "Don't know the size? No problem" toggle */}
-                <label className="mt-4 flex min-h-12 cursor-pointer items-start gap-3 border border-frame/25 bg-surface shadow-card p-3">
-                  <input
-                    type="checkbox"
-                    checked={values.unknownSize}
-                    onChange={(e) => updateField('unknownSize', e.target.checked)}
-                    className="mt-1 h-5 w-5 shrink-0 accent-frame"
-                  />
-                  <span>
-                    <span className="block text-sm font-medium text-ink sm:text-base">
-                      {copy.unknownSizeToggle}
-                    </span>
-                    <span className="block text-xs text-ink-soft sm:text-sm">
-                      {copy.unknownSizeHint}
-                    </span>
-                  </span>
+            <fieldset>
+              <legend>{copy.stepSize}</legend>
+              <div className="grid gap-4">
+                <label className="check">
+                  <input type="checkbox" checked={values.unknownSize} onChange={(e) => updateField('unknownSize', e.target.checked)} />
+                  <span>{copy.unknownSizeToggle}<small>{copy.unknownSizeHint}</small></span>
                 </label>
 
                 {!values.unknownSize ? (
-                  <div className="mt-5 space-y-4">
+                  <>
+                    {serviceDef.measurementMode !== 'inches-only' ? (
+                      <div role="group" aria-label={copy.unitLabel} className="opts">
+                        {choice(feet, () => updateField('unit', 'ft-in'), copy.unitFeetInches)}
+                        {choice(!feet, () => updateField('unit', 'in'), copy.unitInches)}
+                      </div>
+                    ) : null}
+
                     {serviceDef.measurementMode === 'running-length' ? (
-                      /* Running length for steel railing */
                       <div>
-                        <p className="mb-1.5 text-sm font-normal text-ink">{copy.lengthLabel}</p>
-                        <div className="grid grid-cols-2 gap-3 sm:max-w-sm">
-                          {effectiveUnit === 'ft-in' ? (
-                            <label className="block">
-                              <span className="text-xs text-ink-soft">{copy.feetShort}</span>
-                              <input
-                                type="text"
-                                inputMode="numeric"
-                                value={values.lengthFeet}
-                                onChange={(e) => updateField('lengthFeet', e.target.value)}
-                                aria-invalid={Boolean(errors.length)}
-                                placeholder="0"
-                                className="mt-1 block h-12 w-full rounded-md border border-frame/40 bg-white px-3 text-base font-medium tabular-nums text-ink"
-                              />
-                            </label>
-                          ) : null}
-                          <label className="block">
-                            <span className="text-xs text-ink-soft">{copy.inchesShort}</span>
-                            <input
-                              type="text"
-                              inputMode="numeric"
-                              value={values.lengthInches}
-                              onChange={(e) => updateField('lengthInches', e.target.value)}
-                              aria-invalid={Boolean(errors.length)}
-                              placeholder="0"
-                              className="mt-1 block h-12 w-full rounded-md border border-frame/40 bg-white px-3 text-base font-medium tabular-nums text-ink"
-                            />
-                          </label>
+                        <p className="mb-2">{copy.lengthLabel}</p>
+                        <div className={feet ? 'pair' : ''}>
+                          {feet ? measureInput(copy.lengthLabel, copy.feetShort, 'lengthFeet', Boolean(errors.length), '0') : null}
+                          {measureInput(copy.lengthLabel, copy.inchesShort, 'lengthInches', Boolean(errors.length), '0')}
                         </div>
-                        {errors.length ? (
-                          <p role="alert" className="mt-1.5 text-sm font-normal text-sign-red-text">
-                            {errors.length}
-                          </p>
-                        ) : null}
+                        {error(errors.length)}
                       </div>
                     ) : (
-                      /* Width & Height inputs */
                       <div className="grid gap-4 sm:grid-cols-2">
                         <div>
-                          <p className="mb-1.5 text-sm font-normal text-ink">{copy.widthLabel}</p>
-                          <div className={`grid gap-2 ${effectiveUnit === 'ft-in' ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                            {effectiveUnit === 'ft-in' ? (
-                              <label className="block">
-                                <span className="text-xs text-ink-soft">{copy.feetShort}</span>
-                                <input
-                                  type="text"
-                                  inputMode="numeric"
-                                  value={values.widthFeet}
-                                  onChange={(e) => updateField('widthFeet', e.target.value)}
-                                  aria-invalid={Boolean(errors.width)}
-                                  placeholder="5"
-                                  className="mt-1 block h-12 w-full rounded-md border border-frame/40 bg-white px-3 text-base font-medium tabular-nums text-ink"
-                                />
-                              </label>
-                            ) : null}
-                            <label className="block">
-                              <span className="text-xs text-ink-soft">{copy.inchesShort}</span>
-                              <input
-                                type="text"
-                                inputMode="numeric"
-                                value={values.widthInches}
-                                onChange={(e) => updateField('widthInches', e.target.value)}
-                                aria-invalid={Boolean(errors.width)}
-                                placeholder={effectiveUnit === 'in' ? '12' : '0'}
-                                className="mt-1 block h-12 w-full rounded-md border border-frame/40 bg-white px-3 text-base font-medium tabular-nums text-ink"
-                              />
-                            </label>
+                          <p className="mb-2">{copy.widthLabel}</p>
+                          <div className={feet ? 'pair' : ''}>
+                            {feet ? measureInput(copy.widthLabel, copy.feetShort, 'widthFeet', Boolean(errors.width), '5') : null}
+                            {measureInput(copy.widthLabel, copy.inchesShort, 'widthInches', Boolean(errors.width), feet ? '0' : '12')}
                           </div>
-                          {errors.width ? (
-                            <p role="alert" className="mt-1.5 text-sm font-normal text-sign-red-text">
-                              {errors.width}
-                            </p>
-                          ) : null}
+                          {error(errors.width)}
                         </div>
-
                         <div>
-                          <p className="mb-1.5 text-sm font-normal text-ink">{copy.heightLabel}</p>
-                          <div className={`grid gap-2 ${effectiveUnit === 'ft-in' ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                            {effectiveUnit === 'ft-in' ? (
-                              <label className="block">
-                                <span className="text-xs text-ink-soft">{copy.feetShort}</span>
-                                <input
-                                  type="text"
-                                  inputMode="numeric"
-                                  value={values.heightFeet}
-                                  onChange={(e) => updateField('heightFeet', e.target.value)}
-                                  aria-invalid={Boolean(errors.height)}
-                                  placeholder="4"
-                                  className="mt-1 block h-12 w-full rounded-md border border-frame/40 bg-white px-3 text-base font-medium tabular-nums text-ink"
-                                />
-                              </label>
-                            ) : null}
-                            <label className="block">
-                              <span className="text-xs text-ink-soft">{copy.inchesShort}</span>
-                              <input
-                                type="text"
-                                inputMode="numeric"
-                                value={values.heightInches}
-                                onChange={(e) => updateField('heightInches', e.target.value)}
-                                aria-invalid={Boolean(errors.height)}
-                                placeholder={effectiveUnit === 'in' ? '18' : '0'}
-                                className="mt-1 block h-12 w-full rounded-md border border-frame/40 bg-white px-3 text-base font-medium tabular-nums text-ink"
-                              />
-                            </label>
+                          <p className="mb-2">{copy.heightLabel}</p>
+                          <div className={feet ? 'pair' : ''}>
+                            {feet ? measureInput(copy.heightLabel, copy.feetShort, 'heightFeet', Boolean(errors.height), '4') : null}
+                            {measureInput(copy.heightLabel, copy.inchesShort, 'heightInches', Boolean(errors.height), feet ? '0' : '18')}
                           </div>
-                          {errors.height ? (
-                            <p role="alert" className="mt-1.5 text-sm font-normal text-sign-red-text">
-                              {errors.height}
-                            </p>
-                          ) : null}
+                          {error(errors.height)}
                         </div>
                       </div>
                     )}
 
-                    {/* Quantity & shutters */}
                     <div className="flex flex-wrap items-end gap-4">
                       {serviceDef.measurementMode !== 'running-length' ? (
-                        <div className="w-28">
-                          <label className="block">
-                            <span className="text-sm font-medium text-ink">
-                              {copy.quantityLabel}
-                            </span>
-                            <input
-                              type="text"
-                              inputMode="numeric"
-                              value={values.quantity}
-                              onChange={(e) => updateField('quantity', e.target.value)}
-                              aria-invalid={Boolean(errors.quantity)}
-                              className="mt-1 block h-12 w-full rounded-md border border-frame/40 bg-white px-3 text-base font-medium tabular-nums text-ink"
-                            />
-                          </label>
-                        </div>
+                        <label className="field w-28">
+                          <span>{copy.quantityLabel}</span>
+                          <input type="text" inputMode="numeric" value={values.quantity} onChange={(e) => updateField('quantity', e.target.value)} aria-invalid={Boolean(errors.quantity)} className="input tabular-nums" />
+                        </label>
                       ) : null}
-
                       {serviceDef.supportsShutters ? (
-                        <div>
-                          <p className="mb-1 text-sm font-normal text-ink">
-                            {copy.shuttersLabel}
-                          </p>
-                          <div className="inline-flex border border-frame/35 bg-surface shadow-card">
-                            {([2, 3] as const).map((count) => (
-                              <button
-                                key={count}
-                                type="button"
-                                aria-pressed={values.shutters === count}
-                                onClick={() => updateField('shutters', count)}
-                                className={`min-h-12 px-4 text-sm font-medium ${
-                                  values.shutters === count
-                                    ? 'bg-frame text-white'
-                                    : 'text-ink hover:bg-wall-deep'
-                                }`}
-                              >
-                                {count === 2 ? copy.shuttersTwo : copy.shuttersThree}
-                              </button>
-                            ))}
+                        <div role="group" aria-label={copy.shuttersLabel} className="field">
+                          <span>{copy.shuttersLabel}</span>
+                          <div className="flex gap-2">
+                            {([2, 3] as const).map((count) => choice(values.shutters === count, () => updateField('shutters', count), count === 2 ? copy.shuttersTwo : copy.shuttersThree, count))}
                           </div>
                         </div>
                       ) : null}
                     </div>
-                    {errors.quantity ? (
-                      <p role="alert" className="mt-1 text-sm font-normal text-sign-red-text">
-                        {errors.quantity}
-                      </p>
-                    ) : null}
+                    {error(errors.quantity)}
 
-                    {/* Approximate area / running length readout - NEVER a price */}
-                    {serviceDef.measurementMode === 'running-length' &&
-                    metrics.lengthTotalInches !== null ? (
-                      <div className="border border-frame/25 bg-surface shadow-card p-3.5">
-                        <p className="text-sm font-normal text-ink tabular-nums">
-                          {copy.runningLengthPrefix}:{' '}
-                          <span className="text-lg font-medium">
-                            {formatFeetFromInches(metrics.lengthTotalInches)} {copy.runningLengthUnit}
-                          </span>
-                        </p>
-                        <p className="mt-0.5 text-xs text-ink-soft">{copy.areaApproxNote}</p>
+                    {/* Approximate area or running length. Never a price. */}
+                    {serviceDef.measurementMode === 'running-length' && metrics.lengthTotalInches !== null ? (
+                      <div className="note tabular-nums">
+                        {copy.runningLengthPrefix}: <span className="text-lg">{formatFeetFromInches(metrics.lengthTotalInches)} {copy.runningLengthUnit}</span>
+                        <p className="text-[13px] text-white/70">{copy.areaApproxNote}</p>
                       </div>
                     ) : null}
-
                     {serviceDef.measurementMode !== 'running-length' && totalAreaSqFt > 0 ? (
-                      <div className="border border-frame/25 bg-surface shadow-card p-3.5">
-                        <p className="text-sm font-normal text-ink tabular-nums">
-                          {copy.areaPrefix}:{' '}
-                          <span className="text-lg font-medium">
-                            {formatAreaSqFt(totalAreaSqFt)} {copy.areaUnit}
-                          </span>
-                          {metrics.quantity > 1 ? (
-                            <span className="ml-2 text-xs font-normal text-ink-soft">
-                              ({formatAreaSqFt(singleAreaSqFt)} × {metrics.quantity})
-                            </span>
-                          ) : null}
-                        </p>
-                        <p className="mt-0.5 text-xs text-ink-soft">{copy.areaApproxNote}</p>
+                      <div className="note tabular-nums">
+                        {copy.areaPrefix}: <span className="text-lg">{`${formatAreaSqFt(totalAreaSqFt)} ${copy.areaUnit}`}</span>
+                        {metrics.quantity > 1 ? <span className="ml-2 text-[13px] text-white/70">({formatAreaSqFt(singleAreaSqFt)} × {metrics.quantity})</span> : null}
+                        <p className="text-[13px] text-white/70">{copy.areaApproxNote}</p>
                       </div>
                     ) : null}
-                  </div>
+                  </>
                 ) : null}
-              </fieldset>
               </div>
+            </fieldset>
 
-              {/* Step 3: Name, village/area, optional note */}
-              <div className="border-t border-frame/20 pt-6">
-              <fieldset className="m-0 border-0 p-0">
-                <legend className="text-xl font-medium text-ink">
-                  {copy.stepDetails}
-                </legend>
-                <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                  <label className="block">
-                    <span className="text-sm font-medium text-ink">{copy.nameLabel}</span>
-                    <input
-                      type="text"
-                      value={values.name}
-                      onChange={(e) => updateField('name', e.target.value)}
-                      placeholder={copy.namePlaceholder}
-                      autoComplete="name"
-                      className="mt-1 block h-12 w-full rounded-md border border-frame/40 bg-white px-3 text-base text-ink"
-                    />
-                  </label>
-                  <label className="block">
-                    <span className="text-sm font-medium text-ink">{copy.placeLabel}</span>
-                    <input
-                      type="text"
-                      value={values.place}
-                      onChange={(e) => updateField('place', e.target.value)}
-                      placeholder={copy.placePlaceholder}
-                      className="mt-1 block h-12 w-full rounded-md border border-frame/40 bg-white px-3 text-base text-ink"
-                    />
-                  </label>
-                </div>
-                <label className="mt-4 block">
-                  <span className="text-sm font-medium text-ink">{copy.noteLabel}</span>
-                  <textarea
-                    rows={2}
-                    value={values.note}
-                    onChange={(e) => updateField('note', e.target.value)}
-                    placeholder={copy.notePlaceholder}
-                    className="mt-1 block w-full rounded-md border border-frame/40 bg-white px-3 py-2.5 text-base text-ink"
-                  />
+            <fieldset>
+              <legend>{copy.stepDetails}</legend>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="field">
+                  <span>{copy.nameLabel}</span>
+                  <input type="text" value={values.name} maxLength={100} onChange={(e) => updateField('name', e.target.value)} placeholder={copy.namePlaceholder} autoComplete="name" className="input" />
                 </label>
-              </fieldset>
+                <label className="field">
+                  <span>{copy.placeLabel}</span>
+                  <input type="text" value={values.place} maxLength={120} onChange={(e) => updateField('place', e.target.value)} placeholder={copy.placePlaceholder} className="input" />
+                </label>
+                <label className="field sm:col-span-2">
+                  <span>{copy.noteLabel}</span>
+                  <textarea rows={2} value={values.note} maxLength={500} onChange={(e) => updateField('note', e.target.value)} placeholder={copy.notePlaceholder} className="input" />
+                </label>
               </div>
+            </fieldset>
+          </div>
 
-              {/* Step 4: Choose recipient */}
-              <div className="border-t border-frame/20 pt-6">
-              <fieldset className="m-0 border-0 p-0">
-                <legend className="text-xl font-medium text-ink">
-                  {copy.stepContact}
-                </legend>
-                <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                  {BUSINESS.contacts.map((person) => {
-                    const selected = values.contactId === person.id;
-                    return (
-                      <button
-                        key={person.id}
-                        type="button"
-                        aria-pressed={selected}
-                        onClick={() => updateField('contactId', person.id)}
-                        className={`flex min-h-14 items-center justify-between rounded-md border px-4 py-2.5 text-left transition-colors ${
-                          selected
-                            ? 'border-frame bg-frame text-white'
-                            : 'border-frame/35 bg-surface shadow-card text-ink hover:border-frame'
-                        }`}
-                      >
-                        <span>
-                          <span className="block text-lg font-medium">
-                            {person.name[locale]}
-                          </span>
-                          <span
-                            className={`block text-xs tabular-nums ${
-                              selected ? 'text-alu' : 'text-ink-soft'
-                            }`}
-                          >
-                            {person.phoneDisplay}
-                          </span>
-                        </span>
-                        <span
-                          className={`text-xs font-medium ${
-                            selected ? 'text-sign-yel' : 'text-ink-soft'
-                          }`}
-                        >
-                          {person.role[locale]}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </fieldset>
+          {/* Who receives it */}
+          <div className="enq-col enq-who">
+            <fieldset>
+              <legend>{copy.stepContact}</legend>
+              <div className="grid gap-2">
+                {BUSINESS.contacts.map((person) =>
+                  choice(values.contactId === person.id, () => updateField('contactId', person.id), (
+                    <>
+                      {person.name[locale]}
+                      <small className="tabular-nums">{person.phoneDisplay}</small>
+                    </>
+                  ), person.id),
+                )}
               </div>
+            </fieldset>
+            <div>
+              <p className="quiet small">{siteCopy.visit.hoursLabel}</p>
+              <p className="mt-1 text-[15px]">{BUSINESS.hours.display[locale]}</p>
             </div>
+          </div>
 
-            {/* Right column: Live drawing + message preview + submit actions */}
-            <div className="flex flex-col gap-5 lg:col-span-5">
-              {serviceDef.supportsLiveDrawing && !values.unknownSize ? (
-                <LiveProportionDrawing
-                  kind={values.service === 'aluminium-doors' ? 'door' : 'window'}
-                  widthInches={metrics.widthTotalInches}
-                  heightInches={metrics.heightTotalInches}
-                  widthText={widthText}
-                  heightText={heightText}
-                  shutters={values.shutters}
-                  caption={copy.liveDrawingCaption}
-                  note={copy.liveDrawingNote}
-                />
-              ) : null}
-
-              {/* Message preview */}
-              <div className="border border-frame/25 bg-surface shadow-card p-4">
-                <p className="text-sm font-medium text-ink">{copy.previewHeading}</p>
-                <pre className="m-0 mt-2 max-h-60 overflow-auto whitespace-pre-wrap break-words border-t border-frame/15 pt-2.5 text-sm leading-relaxed text-ink">
-                  {message}
-                </pre>
+          {/* Drawing, message and send buttons */}
+          <div className="enq-col enq-send">
+            {serviceDef.supportsLiveDrawing && !values.unknownSize ? (
+              <LiveProportionDrawing
+                kind={values.service === 'aluminium-doors' ? 'door' : 'window'}
+                widthInches={metrics.widthTotalInches}
+                heightInches={metrics.heightTotalInches}
+                widthText={widthText}
+                heightText={heightText}
+                shutters={values.shutters}
+                caption={copy.liveDrawingCaption}
+                note={copy.liveDrawingNote}
+              />
+            ) : null}
+            <div className="inner">
+              <p className="quiet small mb-2">{copy.previewHeading}</p>
+              <pre className="msg" tabIndex={0} aria-label={copy.previewHeading}>{message}</pre>
+            </div>
+            <div className="grid gap-3">
+              <a href={waUrl} target="_blank" rel="noopener noreferrer" onClick={handleOpenWhatsapp} className="btn btn-primary btn-block gap-2">
+                <WhatsAppIcon size={19} /> {copy.submitWhatsapp}
+              </a>
+              <div className="grid grid-cols-2 gap-3">
+                <button type="button" onClick={() => void handleCopyMessage()} className="btn btn-secondary btn-small gap-2 px-2!">
+                  {copyState === 'copied' ? <CheckIcon size={16} /> : <CopyIcon size={16} />} {copyState === 'copied' ? copy.copiedMessage : copy.copyMessage}
+                </button>
+                <a href={buildTelHref(selectedContact.id)} className="btn btn-secondary btn-small gap-2 px-2!"><PhoneIcon size={16} /> {copy.callInstead}</a>
               </div>
-
-              {/* Primary WhatsApp anchor + copy + call fallbacks */}
-              <div className="space-y-3">
-                <a
-                  href={waUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={handleOpenWhatsapp}
-                  className="inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-md bg-wa px-5 text-base font-medium text-white no-underline transition-colors hover:bg-wa-hover"
-                >
-                  <WhatsAppIcon size={20} />
-                  <span>{copy.submitWhatsapp}</span>
-                </a>
-
-                <div className="grid grid-cols-2 gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => void handleCopyMessage()}
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-frame/40 bg-white px-3 text-sm font-medium text-ink hover:bg-wall-deep"
-                  >
-                    {copyState === 'copied' ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
-                    <span>{copyState === 'copied' ? copy.copiedMessage : copy.copyMessage}</span>
-                  </button>
-                  <a
-                    href={buildTelHref(selectedContact.id)}
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-sign-red px-3 text-sm font-medium text-white no-underline hover:bg-sign-red-hover"
-                  >
-                    <PhoneIcon size={16} />
-                    <span>{copy.callInstead}</span>
-                  </a>
-                </div>
-
-                {/* Live status notice */}
-                <div aria-live="polite" className="min-h-6">
-                  {statusMessage ? (
-                    <p
-                      className={`m-0 border p-3 text-sm font-normal ${
-                        validation.valid && statusMessage === copy.openedNotice
-                          ? 'border-wa/40 bg-wa/10 text-wa'
-                          : 'border-sign-red/40 bg-sign-red/10 text-sign-red-text'
-                      }`}
-                    >
-                      {statusMessage}
-                    </p>
-                  ) : null}
-                  {copyState === 'failed' ? (
-                    <p className="m-0 mt-1 text-xs font-normal text-sign-red-text">
-                      {copy.copyFailed}
-                    </p>
-                  ) : null}
-                </div>
-
-                <p className="m-0 text-xs leading-relaxed text-ink-soft">{copy.privacyNote}</p>
+              <div aria-live="polite">
+                {statusMessage ? <p className={statusMessage === copy.openedNotice ? 'note' : 'err'}>{statusMessage}</p> : null}
+                {copyState === 'failed' ? <p className="err">{copy.copyFailed}</p> : null}
               </div>
+              <p className="quiet text-[13px]">{copy.privacyNote}</p>
             </div>
           </div>
         </form>

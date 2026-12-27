@@ -49,11 +49,11 @@ export function LiveProportionDrawing({
   const innerH = Math.max(24, drawH - frameT * 2);
 
   return (
-    <figure className="m-0 flex flex-col border border-frame/20 bg-[#F4F5F2] p-4">
-      <div className="mb-2 flex items-center justify-between gap-2 border-b border-frame/15 pb-2">
-        <span className="text-sm font-medium text-ink">{caption}</span>
+    <figure className="inner">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <span className="text-sm">{caption}</span>
         {kind === 'window' ? (
-          <span className="text-xs tabular-nums text-ink-soft">{shutters}T</span>
+          <span className="text-xs tabular-nums quiet">{shutters}T</span>
         ) : null}
       </div>
 
@@ -64,7 +64,7 @@ export function LiveProportionDrawing({
         className="mx-auto block h-auto w-full max-w-[440px]"
       >
         {/* Subtle drafting grid */}
-        <g stroke="#17191A" strokeOpacity="0.06" strokeWidth="1">
+        <g stroke="#d9a978" strokeOpacity="0.06" strokeWidth="1">
           {[38, 95, 152, 190, 228, 285, 342].map((gx) => (
             <line key={gx} x1={gx} y1="0" x2={gx} y2="280" />
           ))}
@@ -74,20 +74,20 @@ export function LiveProportionDrawing({
         </g>
 
         {/* Outer frame */}
-        <rect x={x0} y={y0} width={drawW} height={drawH} fill="#17191A" />
+        <rect x={x0} y={y0} width={drawW} height={drawH} fill="#21160f" />
         <rect
           x={x0 + 1}
           y={y0 + 1}
           width={drawW - 2}
           height={drawH - 2}
           fill="none"
-          stroke="#C9CED0"
+          stroke="#e8c9a4"
           strokeOpacity="0.45"
           strokeWidth="0.9"
         />
 
         {/* Mitre cuts */}
-        <g stroke="#C9CED0" strokeOpacity="0.6" strokeWidth="0.9">
+        <g stroke="#e8c9a4" strokeOpacity="0.6" strokeWidth="0.9">
           <line x1={x0} y1={y0} x2={innerX} y2={innerY} />
           <line x1={x0 + drawW} y1={y0} x2={innerX + innerW} y2={innerY} />
           <line x1={x0} y1={y0 + drawH} x2={innerX} y2={innerY + innerH} />
@@ -97,7 +97,7 @@ export function LiveProportionDrawing({
         {kind === 'window' ? (
           <g>
             {/* Inner track recess */}
-            <rect x={innerX} y={innerY} width={innerW} height={innerH} fill="#E0EAE2" />
+            <rect x={innerX} y={innerY} width={innerW} height={innerH} fill="#1a120d" />
             {/* Shutters */}
             {Array.from({ length: shutters }).map((_, i) => {
               const overlap = 4;
@@ -112,15 +112,15 @@ export function LiveProportionDrawing({
                     y={innerY + 1}
                     width={sW}
                     height={innerH - 4}
-                    fill={i % 2 === 0 ? '#17191A' : '#23272A'}
+                    fill={i % 2 === 0 ? '#21160f' : '#2b1d14'}
                   />
                   <rect
                     x={sX + stile}
                     y={innerY + stile}
                     width={Math.max(8, sW - stile * 2)}
                     height={Math.max(8, innerH - stile * 2 - 2)}
-                    fill={i % 2 === 0 ? '#E6EFE8' : '#D9E6DC'}
-                    stroke="#0A0B0C"
+                    fill={i % 2 === 0 ? '#4a3526' : '#3d2b1f'}
+                    stroke="#d9a978"
                     strokeWidth="1.2"
                   />
                   {/* Diagonal glass sheen */}
@@ -130,12 +130,12 @@ export function LiveProportionDrawing({
                     x2={sX + sW - stile - 4}
                     y2={innerY + stile + 6}
                     stroke="#FFFFFF"
-                    strokeOpacity="0.65"
+                    strokeOpacity="0.14"
                     strokeWidth="3"
                   />
                   {/* Slide indicator arrow on outer shutters */}
                   {isLast || i === 0 ? (
-                    <g stroke="#17191A" strokeOpacity="0.5" strokeWidth="1.2" fill="none">
+                    <g stroke="#d9a978" strokeOpacity="0.5" strokeWidth="1.2" fill="none">
                       <line
                         x1={sX + sW * 0.36}
                         y1={innerY + innerH * 0.5}
@@ -160,35 +160,35 @@ export function LiveProportionDrawing({
                       y={innerY + innerH * 0.5 - 12}
                       width="3.5"
                       height="24"
-                      fill="#C9CED0"
+                      fill="#e8c9a4"
                     />
                   ) : null}
                 </g>
               );
             })}
             {/* Bottom tracks */}
-            <rect x={innerX} y={innerY + innerH - 3.5} width={innerW} height="3.5" fill="#17191A" />
+            <rect x={innerX} y={innerY + innerH - 3.5} width={innerW} height="3.5" fill="#21160f" />
             <line
               x1={innerX}
               y1={innerY + innerH - 1.5}
               x2={innerX + innerW}
               y2={innerY + innerH - 1.5}
-              stroke="#C9CED0"
+              stroke="#e8c9a4"
               strokeWidth="1"
             />
           </g>
         ) : (
           <g>
             {/* Door leaf */}
-            <rect x={innerX} y={innerY} width={innerW} height={innerH} fill="#4A332B" />
+            <rect x={innerX} y={innerY} width={innerW} height={innerH} fill="#2b1d14" />
             {/* Upper glass bay */}
             <rect
               x={innerX + 8}
               y={innerY + 8}
               width={Math.max(12, innerW - 16)}
               height={Math.max(16, innerH * 0.52)}
-              fill="#E4ECE6"
-              stroke="#17191A"
+              fill="#4a3526"
+              stroke="#d9a978"
               strokeWidth="1.4"
             />
             {/* Mid rail */}
@@ -197,7 +197,7 @@ export function LiveProportionDrawing({
               y={innerY + 8 + innerH * 0.52}
               width={innerW}
               height="9"
-              fill="#35231D"
+              fill="#5b3c27"
             />
             {/* Lower solid panel */}
             <rect
@@ -205,8 +205,8 @@ export function LiveProportionDrawing({
               y={innerY + 20 + innerH * 0.52}
               width={Math.max(12, innerW - 16)}
               height={Math.max(12, innerH * 0.48 - 28)}
-              fill="#5D4238"
-              stroke="#17191A"
+              fill="#3d2b1f"
+              stroke="#d9a978"
               strokeWidth="1.2"
             />
             {/* Hinges */}
@@ -217,7 +217,7 @@ export function LiveProportionDrawing({
                 y={innerY + innerH * frac - 6}
                 width="4"
                 height="12"
-                fill="#C9CED0"
+                fill="#e8c9a4"
               />
             ))}
             {/* Handle */}
@@ -226,19 +226,19 @@ export function LiveProportionDrawing({
               y={innerY + innerH * 0.54}
               width="5"
               height="18"
-              fill="#C9CED0"
+              fill="#e8c9a4"
             />
             <rect
               x={innerX + innerW - 18}
               y={innerY + innerH * 0.54 + 5}
               width="12"
               height="3.5"
-              fill="#17191A"
+              fill="#21160f"
             />
             {/* Swing dashed lines */}
             <path
               d={`M${innerX} ${innerY} L${innerX + innerW} ${innerY + innerH * 0.54} L${innerX} ${innerY + innerH}`}
-              stroke="#17191A"
+              stroke="#d9a978"
               strokeOpacity="0.38"
               strokeDasharray="4 4"
               strokeWidth="1"
@@ -249,7 +249,7 @@ export function LiveProportionDrawing({
 
         {/* Dimension line - Width (only rendered when a real width is entered) */}
         {hasRealWidth && widthText ? (
-          <g stroke="#B21B16" fill="#B21B16" strokeWidth="1.3">
+          <g stroke="#e8c9a4" fill="#e8c9a4" strokeWidth="1.3">
             <line x1={x0} y1={y0 - 28} x2={x0} y2={y0 - 4} strokeOpacity="0.55" strokeDasharray="3 2" />
             <line x1={x0 + drawW} y1={y0 - 28} x2={x0 + drawW} y2={y0 - 4} strokeOpacity="0.55" strokeDasharray="3 2" />
             <line x1={x0 + 5} y1={y0 - 18} x2={x0 + drawW - 5} y2={y0 - 18} />
@@ -260,10 +260,9 @@ export function LiveProportionDrawing({
               y={y0 - 25}
               textAnchor="middle"
               stroke="none"
-              fill="#17191A"
+              fill="#ffffff"
               fontSize="12"
               fontWeight="400"
-              className="font-hand"
             >
               {widthText}
             </text>
@@ -272,7 +271,7 @@ export function LiveProportionDrawing({
 
         {/* Dimension line - Height (only rendered when a real height is entered) */}
         {hasRealHeight && heightText ? (
-          <g stroke="#B21B16" fill="#B21B16" strokeWidth="1.3">
+          <g stroke="#e8c9a4" fill="#e8c9a4" strokeWidth="1.3">
             <line x1={x0 + drawW + 4} y1={y0} x2={x0 + drawW + 28} y2={y0} strokeOpacity="0.55" strokeDasharray="3 2" />
             <line x1={x0 + drawW + 4} y1={y0 + drawH} x2={x0 + drawW + 28} y2={y0 + drawH} strokeOpacity="0.55" strokeDasharray="3 2" />
             <line x1={x0 + drawW + 18} y1={y0 + 5} x2={x0 + drawW + 18} y2={y0 + drawH - 5} />
@@ -283,10 +282,9 @@ export function LiveProportionDrawing({
               y={y0 + drawH / 2 + 4}
               textAnchor="start"
               stroke="none"
-              fill="#17191A"
+              fill="#ffffff"
               fontSize="11.5"
               fontWeight="400"
-              className="font-hand"
             >
               {heightText}
             </text>
@@ -294,7 +292,7 @@ export function LiveProportionDrawing({
         ) : null}
       </svg>
 
-      <figcaption className="mt-2 border-t border-frame/15 pt-2 text-xs text-ink-soft">
+      <figcaption className="mt-2 text-[13px] quiet">
         {note}
       </figcaption>
     </figure>

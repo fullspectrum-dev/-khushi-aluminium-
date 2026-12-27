@@ -1,13 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { flushSync } from 'react-dom';
 import type { Locale } from '../../content/business.ts';
 import { getCopy } from '../../content/copy.ts';
 import { prefersReducedMotionOrLowPower } from '../../lib/motion.ts';
+import { SplitHeading } from '../ui/Reveal.tsx';
 import { WindowProcessStage } from './WindowProcessStage.tsx';
-
-interface WindowProcessSectionProps {
-  locale: Locale;
-}
 
 /**
  * Signature pinned 4-stage scroll section: "कैसे बनती है आपकी खिड़की".
@@ -16,7 +13,7 @@ interface WindowProcessSectionProps {
  * - Falls back to four readable static illustrated steps when JS is off,
  *   prefers-reduced-motion is enabled, deviceMemory <= 2, or Save-Data is active.
  */
-export function WindowProcessSection({ locale }: WindowProcessSectionProps) {
+export function WindowProcessSection({ locale }: { locale: Locale }) {
   const copy = getCopy(locale).process;
   const sectionRef = useRef<HTMLElement | null>(null);
   const pinRef = useRef<HTMLDivElement | null>(null);
@@ -53,7 +50,7 @@ export function WindowProcessSection({ locale }: WindowProcessSectionProps) {
         mm.add('(min-width: 1024px)', () => {
           const trigger = ScrollTrigger.create({
             trigger: pinRef.current,
-            start: 'top top+=72',
+            start: 'center center+=40',
             end: '+=1600',
             pin: true,
             scrub: 0.35,
@@ -70,7 +67,7 @@ export function WindowProcessSection({ locale }: WindowProcessSectionProps) {
         mm.add('(max-width: 1023px)', () => {
           const trigger = ScrollTrigger.create({
             trigger: pinRef.current,
-            start: 'top top+=56',
+            start: 'top top+=92',
             end: '+=850',
             pin: true,
             scrub: 0.3,
@@ -110,131 +107,52 @@ export function WindowProcessSection({ locale }: WindowProcessSectionProps) {
   const heightLabel = locale === 'hi' ? 'ऊँचाई' : 'Height';
 
   return (
-    <section
-      ref={sectionRef}
-      id="process"
-      aria-labelledby="process-heading"
-      className="relative overflow-x-clip bg-wall py-14 sm:py-20 lg:py-24"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <h2
-            id="process-heading"
-            className="text-3xl font-normal text-ink sm:text-4xl lg:text-5xl"
-          >
-            {copy.heading}
-          </h2>
-          <p className="mt-3 text-base text-ink-soft sm:text-lg">{copy.lead}</p>
-        </div>
+    <section ref={sectionRef} id="process" aria-labelledby="process-heading" className="section overflow-x-clip">
+      <div className="wrap">
+        <SplitHeading id="process-heading" lines={[copy.heading]} />
+        <p className="lead mt-3">{copy.lead}</p>
 
-        {/* Interactive pinned canvas (progressive enhancement) */}
-        <div ref={pinRef} className={useStatic ? 'hidden' : 'mt-8 sm:mt-10'}>
-          <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-7">
+        <div ref={pinRef} className={useStatic ? 'hidden' : 'mt-10'}>
+          <div className="proc">
+            <div className="card proc-stage">
               <WindowProcessStage
                 progress={progress}
                 widthLabel={widthLabel}
                 heightLabel={heightLabel}
                 ariaLabel={`${copy.stageLabel} ${activeStage.index}: ${activeStage.title} - ${activeStage.summary}`}
               />
-              {/* Thin horizontal two-track progress bar */}
-              <div className="mt-3 flex items-center gap-1.5" aria-hidden="true">
-                {copy.stages.map((stage, idx) => {
-                  const fill = Math.max(0, Math.min(1, progress - (idx - 0.5)));
-                  const pct = (idx === 0 ? Math.max(0.25, fill) : fill) * 100;
-                  return (
-                    <svg
-                      key={stage.id}
-                      viewBox="0 0 100 6"
-                      preserveAspectRatio="none"
-                      className="h-1.5 flex-1 border border-frame/20 bg-wall-deep text-ink"
-                    >
-                      <rect x="0" y="0" width={pct} height="6" fill="currentColor" />
-                    </svg>
-                  );
-                })}
+              <div className="proc-bar" aria-hidden="true">
+                {copy.stages.map((stage, idx) => (
+                  <i key={stage.id} style={{ '--p': `${Math.max(idx === 0 ? 0.25 : 0, Math.min(1, progress - (idx - 0.5))) * 100}%` } as CSSProperties} />
+                ))}
               </div>
             </div>
-
-            <div className="lg:col-span-5">
-              {/* Interactive stage selector tabs */}
-              <ol className="m-0 grid list-none grid-cols-4 gap-1.5 border-b border-frame/20 pb-3 p-0 lg:grid-cols-1 lg:gap-0 lg:border-b-0 lg:pb-0">
-                {copy.stages.map((stage, idx) => {
-                  const isCurrent = idx === activeIndex;
-                  return (
-                    <li key={stage.id} className="lg:border-b lg:border-frame/15">
-                      <button
-                        type="button"
-                        onClick={() => setProgress(idx)}
-                        aria-current={isCurrent ? 'step' : undefined}
-                        className={`flex min-h-12 w-full flex-col items-start justify-center rounded-md px-2.5 py-2 text-left transition-colors lg:flex-row lg:items-baseline lg:justify-between lg:px-3 lg:py-4 ${
-                          isCurrent
-                            ? 'bg-frame text-white'
-                            : 'bg-transparent text-ink-soft hover:bg-wall-deep hover:text-ink'
-                        }`}
-                      >
-                        <span className="flex items-baseline gap-2.5">
-                          <span
-                            className={`text-xs tabular-nums ${
-                              isCurrent ? 'text-sign-yel' : 'text-ink-soft'
-                            }`}
-                          >
-                            {stage.index}
-                          </span>
-                          <span className="font-hand text-base font-normal sm:text-lg lg:text-2xl">
-                            {stage.title}
-                          </span>
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
+            <div>
+              <ol className="proc-tabs">
+                {copy.stages.map((stage, idx) => (
+                  <li key={stage.id}>
+                    <button type="button" onClick={() => setProgress(idx)} aria-current={idx === activeIndex ? 'step' : undefined}>
+                      <span>{stage.index}</span>{stage.title}
+                    </button>
+                  </li>
+                ))}
               </ol>
-
-              {/* Active stage explanation */}
-              <div className="mt-4 min-h-[112px] border border-frame/15 bg-surface shadow-card p-4 sm:p-5">
-                <p className="text-xs font-normal tabular-nums text-sign-red-text">
-                  {copy.stageLabel} {activeStage.index} / 04 - {activeStage.title}
-                </p>
-                <p className="mt-1.5 text-lg font-medium text-ink sm:text-xl">
-                  {activeStage.summary}
-                </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft sm:text-base">
-                  {activeStage.detail}
-                </p>
+              <div className="proc-text">
+                <p className="text-lg">{activeStage.summary}</p>
+                <p className="mt-2 text-[15px] text-white/70">{activeStage.detail}</p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Static 4-step sequence (JS off, reduced motion, low-memory, Save-Data) */}
-        <ol
-          data-testid="process-static-steps"
-          className={
-            useStatic
-              ? 'm-0 mt-10 grid list-none gap-6 p-0 sm:grid-cols-2 lg:gap-8'
-              : 'hidden'
-          }
-        >
+        {/* All four steps as a list: no JavaScript, reduced motion, weak device or data saver */}
+        <ol data-testid="process-static-steps" className={useStatic ? 'proc-static' : 'hidden'}>
           {copy.stages.map((stage, idx) => (
-            <li
-              key={stage.id}
-              className="flex flex-col border border-frame/20 bg-surface shadow-card p-4 sm:p-5"
-            >
-              <WindowProcessStage
-                progress={idx}
-                widthLabel={widthLabel}
-                heightLabel={heightLabel}
-                ariaLabel={`${copy.stageLabel} ${stage.index}: ${stage.title}`}
-              />
-              <div className="mt-4 flex items-baseline gap-2.5">
-                <span className="text-xs font-medium tabular-nums text-sign-red-text">
-                  {stage.index}
-                </span>
-                <h3 className="font-hand text-2xl font-normal text-ink">{stage.title}</h3>
-              </div>
-              <p className="mt-1.5 font-normal text-ink">{stage.summary}</p>
-              <p className="mt-1 text-sm text-ink-soft">{stage.detail}</p>
+            <li key={stage.id} className="card p-5">
+              <WindowProcessStage progress={idx} widthLabel={widthLabel} heightLabel={heightLabel} ariaLabel={`${copy.stageLabel} ${stage.index}: ${stage.title}`} />
+              <h3 className="mt-4 text-2xl"><span className="mr-3 font-mono text-sm text-copper-2">{stage.index}</span>{stage.title}</h3>
+              <p className="mt-2">{stage.summary}</p>
+              <p className="mt-1 text-[15px] text-white/70">{stage.detail}</p>
             </li>
           ))}
         </ol>

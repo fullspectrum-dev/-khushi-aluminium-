@@ -1,17 +1,22 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { GALLERY_PHOTOS } from '../../src/content/gallery.ts';
+
+const PHOTO_COUNT = GALLERY_PHOTOS.length;
 
 const PAGE_TYPES = [
   { name: 'home-hi', path: '/' },
   { name: 'home-en', path: '/en/' },
   { name: 'service-windows', path: '/services/aluminium-windows/' },
   { name: 'service-railing-en', path: '/en/services/steel-railing/' },
+  { name: 'service-partitions', path: '/services/partitions/' },
   { name: 'work', path: '/work/' },
   { name: 'contact', path: '/contact/' },
   { name: 'not-found', path: '/404.html' },
 ];
 
 const VIEWPORTS = [
+  { width: 320, height: 640 },
   { width: 360, height: 640 },
   { width: 390, height: 844 },
   { width: 768, height: 1024 },
@@ -32,8 +37,8 @@ test.describe('Khushi Aluminium static out/ verification', () => {
     await page.setViewportSize({ width: 360, height: 640 });
     await page.goto('/', { waitUntil: 'networkidle' });
 
-    const primaryCta = page.locator('section a[href="#enquiry-section"]').first();
-    const callCta = page.locator('section a[href="tel:+919625369398"]').first();
+    const primaryCta = page.locator('section a[href="/contact#enquiry-section"]').first();
+    const callCta = page.locator('header a[href="tel:+919625369398"]').first();
     await expect(primaryCta).toBeVisible();
     await expect(callCta).toBeVisible();
 
@@ -59,6 +64,7 @@ test.describe('Khushi Aluminium static out/ verification', () => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
 
     const slider = page.getByRole('slider').first();
+    await slider.scrollIntoViewIfNeeded();
     const leftShutter = slider.locator('g[data-shutter="left"]');
     const rightShutter = slider.locator('g[data-shutter="right"]');
     await expect(slider).toBeVisible();
@@ -69,8 +75,8 @@ test.describe('Khushi Aluminium static out/ verification', () => {
       return match ? Number(match[1]) : 0;
     };
 
-    // Wait for initial 0.25s delay + 1.2s right shutter glide (now inside the 1s open wait)
-    await page.waitForTimeout(1700);
+    // The loop starts once the window is on screen: 0.25s delay + 1.2s right shutter glide
+    await expect.poll(async () => getTranslateX(rightShutter), { timeout: 6000 }).toBeLessThan(-155);
     const openedVal = Number(await slider.getAttribute('aria-valuenow'));
     expect(openedVal).toBeGreaterThanOrEqual(50);
     expect(await getTranslateX(rightShutter)).toBeLessThan(-100);
@@ -159,9 +165,9 @@ test.describe('Khushi Aluminium static out/ verification', () => {
     await firstTile.click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
-    await expect(dialog).toContainText('1 / 20');
+    await expect(dialog).toContainText(`1 / ${PHOTO_COUNT}`);
     await page.keyboard.press('ArrowRight');
-    await expect(dialog).toContainText('2 / 20');
+    await expect(dialog).toContainText(`2 / ${PHOTO_COUNT}`);
     await page.keyboard.press('Escape');
     await expect(dialog).toHaveCount(0);
     await expect(firstTile).toBeFocused();
@@ -174,8 +180,15 @@ test.describe('Khushi Aluminium static out/ verification', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
       'खिड़की ऐसी, कि बाहर देखने का मन करे।',
     );
-    await expect(page.getByText('कैसे बनती है आपकी खिड़की')).toBeVisible();
-    await expect(page.getByText('नाप बताइए, बात शुरू करते हैं')).toBeVisible();
+    await expect(page.getByText('अक्सर पूछे जाने वाले सवाल')).toBeVisible();
+    // FAQ answers are open, and nothing waits for a scroll effect
+    await expect(page.locator('.faq-a').first()).toBeVisible();
+    await expect(page.locator('.rv-wait, .split-wait')).toHaveCount(0);
+
+    await page.goto('/services/aluminium-windows/', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByText('कैसे बनती है आपकी खिड़की').first()).toBeVisible();
+    await expect(page.getByTestId('process-static-steps').locator('li')).toHaveCount(4);
 
     await page.goto('/en/', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
@@ -187,11 +200,78 @@ test.describe('Khushi Aluminium static out/ verification', () => {
   test('reduced motion shows static 4-step process sequence', async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: 'reduce' });
     const page = await context.newPage();
-    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.goto('/services/aluminium-windows/', { waitUntil: 'networkidle' });
     const staticSteps = page.getByTestId('process-static-steps').locator('li');
     await expect(staticSteps).toHaveCount(4);
     await expect(staticSteps.first()).toBeVisible();
     await context.close();
+  });
+
+  test('services dropdown works by keyboard', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/en/', { waitUntil: 'networkidle' });
+    const button = page.getByRole('button', { name: 'Services' });
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#drop-services a').first()).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(page.locator('#drop-services a').nth(1)).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#drop-services')).toHaveCount(0);
+    await expect(button).toBeFocused();
+
+    await page.keyboard.press('ArrowDown');
+    await expect(page.locator('#drop-services a').first()).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/en\/services\/aluminium-windows/);
+    await expect(page.locator('#drop-services')).toHaveCount(0);
+  });
+
+  test('mobile menu traps focus, locks scroll and returns focus on Escape', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/en/', { waitUntil: 'networkidle' });
+    const menuButton = page.getByRole('button', { name: 'Open menu' });
+    await menuButton.click();
+    await expect(page.locator('#mobile-menu')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('hidden');
+    for (let i = 0; i < 25; i += 1) {
+      await page.keyboard.press('Tab');
+      expect(await page.evaluate(() => Boolean(document.activeElement?.closest('header')))).toBe(true);
+    }
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#mobile-menu')).toHaveCount(0);
+    await expect(menuButton).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('');
+  });
+
+  test('FAQ opens one answer at a time', async ({ page }) => {
+    await page.goto('/en/', { waitUntil: 'networkidle' });
+    const first = page.locator('.faq-q').nth(0);
+    const second = page.locator('.faq-q').nth(1);
+    await first.click();
+    await expect(first).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('.faq-a').nth(0)).toBeVisible();
+    await second.click();
+    await expect(first).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('.faq-a').nth(0)).toBeHidden();
+    await expect(page.locator('.faq-a').nth(1)).toBeVisible();
+    await second.click();
+    await expect(second).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('jump links land on their section', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    for (const [path, id] of [
+      ['/en/contact/#visit', 'visit'],
+      ['/en/services/aluminium-windows/#upvc', 'upvc'],
+    ] as const) {
+      await page.goto(path, { waitUntil: 'networkidle' });
+      await expect
+        .poll(() => page.evaluate((el) => Math.abs((document.getElementById(el)?.getBoundingClientRect().top ?? 999) - 112), id), { timeout: 5000 })
+        .toBeLessThan(40);
+    }
   });
 
   for (const pt of PAGE_TYPES) {
