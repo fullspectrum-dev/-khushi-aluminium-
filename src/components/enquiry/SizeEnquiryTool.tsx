@@ -332,7 +332,7 @@ export function SizeEnquiryTool({
               <a href={waUrl} target="_blank" rel="noopener noreferrer" onClick={handleOpenWhatsapp} className="btn btn-primary btn-block gap-2">
                 <WhatsAppIcon size={19} /> {copy.submitWhatsapp}
               </a>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid gap-3 min-[360px]:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                 <button type="button" onClick={() => void handleCopyMessage()} className="btn btn-secondary btn-small gap-2 px-2!">
                   {copyState === 'copied' ? <CheckIcon size={16} /> : <CopyIcon size={16} />} {copyState === 'copied' ? copy.copiedMessage : copy.copyMessage}
                 </button>

@@ -20,8 +20,19 @@ export function WindowProcessSection({ locale }: { locale: Locale }) {
 
   const [progress, setProgress] = useState<number>(0);
   const [useStatic, setUseStatic] = useState<boolean>(true);
+  const [portrait, setPortrait] = useState<boolean | null>(null);
+
+  // Turning the phone changes whether the pinned view fits, so set it up again.
+  useEffect(() => {
+    const query = window.matchMedia('(orientation: portrait)');
+    const sync = () => setPortrait(query.matches);
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, []);
 
   useEffect(() => {
+    if (portrait === null) return;
     if (prefersReducedMotionOrLowPower()) {
       setUseStatic(true);
       return;
@@ -44,6 +55,12 @@ export function WindowProcessSection({ locale }: { locale: Locale }) {
         // Wait one frame for the interactive pinned container layout to settle
         await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()));
         if (!active || !pinRef.current || !sectionRef.current) return;
+
+        // A screen too short for the whole pinned view gets the four steps as a list instead.
+        if (pinRef.current.offsetHeight > window.innerHeight - 110) {
+          setUseStatic(true);
+          return;
+        }
 
         const mm = gsap.matchMedia();
 
@@ -99,7 +116,7 @@ export function WindowProcessSection({ locale }: { locale: Locale }) {
       active = false;
       cleanup?.();
     };
-  }, []);
+  }, [portrait]);
 
   const activeIndex = Math.min(3, Math.max(0, Math.round(progress)));
   const activeStage = copy.stages[activeIndex] ?? copy.stages[0]!;

@@ -84,13 +84,15 @@ export interface ParticleField {
 
 const COLOURS = ['#b0794f', '#d9a978', '#f3e4d3'];
 
-export function createParticles(canvas: HTMLCanvasElement, names: readonly ShapeName[], options: { centreY: number; scale: number }): ParticleField {
+export function createParticles(canvas: HTMLCanvasElement, names: readonly ShapeName[], options: { centreY: number; scale: number; above?: HTMLElement | null }): ParticleField {
   const ctx = canvas.getContext('2d');
   const count = window.innerWidth < 768 ? 700 : 1400;
   const shapes = names.map((name) => shape(name, count));
   const noise = new Float32Array(count * 3).map(() => rand(1.5));
   let width = 0;
   let height = 0;
+  let size = 0;
+  let centre = 0;
   let morph = 0;
   let shown = 0;
   let open = 0;
@@ -106,6 +108,15 @@ export function createParticles(canvas: HTMLCanvasElement, names: readonly Shape
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+    centre = height * options.centreY;
+    size = Math.min(width * 0.29, height * options.scale);
+    // On narrow screens the text is stacked underneath, so use the space between the header and the text.
+    if (options.above && options.above.offsetWidth > width * 0.6) {
+      const top = 84;
+      const bottom = options.above.getBoundingClientRect().top - canvas.getBoundingClientRect().top;
+      centre = Math.max(top, (top + bottom) / 2);
+      size = Math.min(size, Math.max(36, (bottom - top) * 0.4));
+    }
   };
 
   const draw = (now: number) => {
@@ -125,9 +136,8 @@ export function createParticles(canvas: HTMLCanvasElement, names: readonly Shape
     const turn = names[0] === 'sphere' ? angle : Math.sin(angle) * 0.75;
     const cos = Math.cos(turn);
     const sin = Math.sin(turn);
-    const size = Math.min(width * 0.29, height * options.scale);
     const cx = width / 2;
-    const cy = height * options.centreY;
+    const cy = centre;
     const hole = 1 + open * 0.75;
 
     ctx.clearRect(0, 0, width, height);

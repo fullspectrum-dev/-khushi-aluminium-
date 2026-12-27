@@ -261,6 +261,23 @@ test.describe('Khushi Aluminium static out/ verification', () => {
     await expect(second).toHaveAttribute('aria-expanded', 'false');
   });
 
+  test('every page type fits phones, sideways phones, tablets and desktops', async ({ page }) => {
+    for (const pt of PAGE_TYPES) {
+      await page.goto(pt.path, { waitUntil: 'load' });
+      for (const vp of [...VIEWPORTS, { width: 844, height: 390 }]) {
+        await page.setViewportSize(vp);
+        const problem = await page.evaluate(() => {
+          const pill = document.querySelector('.pill')!;
+          const edge = pill.getBoundingClientRect().right;
+          const inside = [...pill.querySelectorAll('a, button')].every((el) => el.getBoundingClientRect().right <= edge);
+          const overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+          return { inside, overflow: overflow > 1 };
+        });
+        expect(problem, `${pt.path} at ${vp.width}x${vp.height}`).toEqual({ inside: true, overflow: false });
+      }
+    }
+  });
+
   test('jump links land on their section', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     for (const [path, id] of [
