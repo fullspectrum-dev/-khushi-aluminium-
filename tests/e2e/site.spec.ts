@@ -7,6 +7,7 @@ const PHOTO_COUNT = GALLERY_PHOTOS.length;
 const PAGE_TYPES = [
   { name: 'home-hi', path: '/' },
   { name: 'home-en', path: '/en/' },
+  { name: 'areas', path: '/areas/' },
   { name: 'service-windows', path: '/services/aluminium-windows/' },
   { name: 'service-railing-en', path: '/en/services/steel-railing/' },
   { name: 'service-partitions', path: '/services/partitions/' },
@@ -180,7 +181,7 @@ test.describe('Khushi Aluminium static out/ verification', () => {
     const page = await context.newPage();
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
-      'कोईनी बाजार, गोपालगंज में एल्युमिनियम खिड़की',
+      'खुशी एल्युमिनियम, कोईनी बाजार, NH-27, गोपालगंज',
     );
     await expect(page.getByText('अक्सर पूछे जाने वाले सवाल')).toBeVisible();
     // FAQ answers are open, and nothing waits for a scroll effect
@@ -194,7 +195,7 @@ test.describe('Khushi Aluminium static out/ verification', () => {
 
     await page.goto('/en/', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
-      'Aluminium windows, doors and glass work in Koini Bazar, Gopalganj',
+      'Khushi Aluminium, Koini Bazar, NH-27, Gopalganj',
     );
     await context.close();
   });

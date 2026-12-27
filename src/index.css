@@ -321,6 +321,21 @@ a.mock:hover img, button:hover > .mock img { transform: scale(1.05); }
 html:not(.settled) :is(.strip p, .svc-title) { font-family: var(--font-sans); }
 html:not(.settled) .svc-title em { font-style: normal; }
 
+/* ---------- Areas page ---------- */
+.areas-top { padding-top: 150px; }
+.areas-lead { max-width: 640px; margin: 18px auto 0; color: var(--quiet); }
+.area-card { margin-top: 32px; padding: 26px 20px; }
+.area-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 20px; margin-top: 16px; }
+.area-list a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 50px; border-top: 1px solid var(--line); transition: color 0.2s; }
+.area-list a:hover { color: #e8c9a4; }
+.area-list svg { flex: none; width: 15px; color: #d9a978; }
+.area-card h2, .area-notes h2 { font-size: 24px; font-weight: 300; line-height: 1.35; color: #fff; }
+.area-notes { max-width: 720px; margin: 56px auto 0; }
+.area-notes ol { margin: 14px 0 40px; padding-left: 22px; list-style: decimal; color: var(--quiet); }
+.area-notes li { margin-top: 8px; }
+.area-notes .chips li { margin: 0; }
+.area-work { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid rgb(176 121 79 / 0.45); border-radius: 100px; color: #e8c9a4; }
+
 /* ---------- Bento ---------- */
 .bento { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: 20px; }
 .bento::-webkit-scrollbar { display: none; }

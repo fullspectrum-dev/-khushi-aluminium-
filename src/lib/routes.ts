@@ -14,6 +14,7 @@ export type ParsedRoute =
   | { readonly kind: 'service'; readonly locale: Locale; readonly slug: ServiceSlug }
   | { readonly kind: 'work'; readonly locale: Locale }
   | { readonly kind: 'contact'; readonly locale: Locale }
+  | { readonly kind: 'areas'; readonly locale: Locale }
   | { readonly kind: 'not-found'; readonly locale: Locale };
 
 export function normalizePathname(rawPath: string): string {
@@ -32,6 +33,7 @@ export function parseRoute(rawPath: string): ParsedRoute {
   if (rest === '/' || rest === '') return { kind: 'home', locale };
   if (rest === '/work') return { kind: 'work', locale };
   if (rest === '/contact') return { kind: 'contact', locale };
+  if (rest === '/areas') return { kind: 'areas', locale };
 
   if (rest.startsWith('/services/')) {
     const slug = rest.slice('/services/'.length);
@@ -53,6 +55,10 @@ export function workPath(locale: Locale): string {
 
 export function contactPath(locale: Locale): string {
   return locale === 'en' ? '/en/contact' : '/contact';
+}
+
+export function areasPath(locale: Locale): string {
+  return locale === 'en' ? '/en/areas' : '/areas';
 }
 
 /** The size enquiry tool on the contact page. */
@@ -78,6 +84,8 @@ export function switchLocalePath(currentPathname: string, targetLocale: Locale):
       return workPath(targetLocale);
     case 'contact':
       return contactPath(targetLocale);
+    case 'areas':
+      return areasPath(targetLocale);
     case 'service':
       return servicePath(targetLocale, route.slug);
     case 'not-found':
@@ -86,7 +94,7 @@ export function switchLocalePath(currentPathname: string, targetLocale: Locale):
 }
 
 export function getAllStaticPaths(): readonly string[] {
-  const paths: string[] = ['/', '/work', '/contact', '/en', '/en/work', '/en/contact'];
+  const paths: string[] = ['/', '/work', '/contact', '/areas', '/en', '/en/work', '/en/contact', '/en/areas'];
   for (const slug of SERVICE_SLUGS) {
     paths.push(`/services/${slug}`, `/en/services/${slug}`);
   }

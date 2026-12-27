@@ -2,7 +2,9 @@ import { useId, useState, type ReactNode } from 'react';
 import { BUSINESS, type Locale, type ServiceSlug } from '../../content/business.ts';
 import { getCopy } from '../../content/copy.ts';
 import { buildMapsDirectionsHref } from '../../lib/phone.ts';
+import { areasPath } from '../../lib/routes.ts';
 import { ArrowUpRightIcon, PlusIcon } from './Icons.tsx';
+import { AppLink } from './Link.tsx';
 import { Reveal, SplitHeading } from './Reveal.tsx';
 
 export function FaqSection({ locale, service }: { locale: Locale; service?: ServiceSlug }) {
@@ -25,6 +27,16 @@ export function FaqSection({ locale, service }: { locale: Locale; service?: Serv
       </p>
     ),
   };
+  const areas: { q: string; a: ReactNode } = {
+    q: faq.areas.q,
+    a: (
+      <p>
+        {faq.areas.a}
+        <br />
+        <AppLink className="text-link" href={areasPath(locale)}>{copy.footer.areas}</AppLink>
+      </p>
+    ),
+  };
   const text = (item: { q: string; a: string }) => ({ q: item.q, a: <p>{item.a}</p> });
   const items = service
     ? [
@@ -35,8 +47,9 @@ export function FaqSection({ locale, service }: { locale: Locale; service?: Serv
         text(faq.unknown),
         text(faq.cost),
         where,
+        areas,
       ]
-    : [text(faq.work), text(faq.measure), text(faq.unknown), text(faq.cost), where, text(faq.photos)];
+    : [text(faq.work), text(faq.measure), text(faq.unknown), text(faq.cost), where, areas, text(faq.photos)];
 
   return (
     <section className="section later" aria-labelledby={`${uid}-h`}>

@@ -4,10 +4,12 @@ export function buildTelHref(contactId: ContactId): string {
   return `tel:${getContact(contactId).phoneE164}`;
 }
 
-export function buildMapsDirectionsHref(): string {
+/** Route to the shop. Without a start point, Google Maps uses where the person is. */
+export function buildMapsDirectionsHref(origin?: string): string {
   const { latitude, longitude } = BUSINESS.geo;
   const params = new URLSearchParams({
     api: '1',
+    ...(origin ? { origin } : {}),
     destination: `${latitude},${longitude}`,
     destination_place_id: BUSINESS.googlePlaceId,
   });

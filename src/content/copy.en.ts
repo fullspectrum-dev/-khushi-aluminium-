@@ -30,7 +30,7 @@ export const COPY_EN: SiteCopy = {
     facebookHint: 'Our page',
   },
   hero: {
-    headline: 'Aluminium windows, doors and glass work in Koini Bazar, Gopalganj',
+    headline: 'Khushi Aluminium, Koini Bazar, NH-27, Gopalganj - aluminium windows, doors and glass work',
     lead: 'Aluminium doors, windows, partitions, steel railing, glass work and photo framing in Koini Bazar, Gopalganj, Bihar.',
     primaryCta: 'Send size on WhatsApp',
     secondaryCta: 'View our work',
@@ -176,6 +176,10 @@ export const COPY_EN: SiteCopy = {
       a: "We don't list prices on the website. Send your size and the type of work on WhatsApp, or call, and ask for the price.",
     },
     whereQuestion: 'Where is the shop and when is it open?',
+    areas: {
+      q: 'Can people from other parts of Gopalganj and Siwan contact you?',
+      a: 'Yes. Send your size and the name of your village or town on WhatsApp from anywhere in the two districts, or visit the shop. For fitting at a distant place, please ask on a call first.',
+    },
     photos: {
       q: 'Are these photos of your own work?',
       a: 'Yes, the gallery photos are from our shop and finished sites. Only the uPVC pictures and the line drawings are illustrations.',
@@ -446,6 +450,7 @@ export const COPY_EN: SiteCopy = {
     shopHeading: 'Shop',
     contactHeading: 'Contact',
     fiberWork: 'Fiber work',
+    areas: 'Gopalganj and Siwan',
   },
   servicePage: {
     breadcrumbHome: 'Home',
@@ -505,6 +510,19 @@ export const COPY_EN: SiteCopy = {
     heading: 'Tell us the size',
     lead: 'Fill in what you know, then send it on WhatsApp. Or call either number.',
   },
+  areasPage: {
+    heading: 'For Gopalganj and Siwan districts',
+    lead: 'The shop is in Koini Bazar, on the south side of NH 27, in Manjha block of Gopalganj district. Find your place below and open the route to the shop.',
+    districtHeading: '{district} district',
+    routeHint: 'Tap a place to see the way to the shop on Google Maps.',
+    routeAria: 'Route from {place} to the shop on Google Maps',
+    farHeading: 'Coming from far away?',
+    farSteps: [
+      'Send the rough size and one photo of the opening on WhatsApp first.',
+      'Write the name of your village or town, so we know where the work is.',
+      'Ask about fitting at your place and the price on the call, before you travel.',
+    ],
+  },
   notFound: {
     code: '404',
     heading: 'This page is not here.',
@@ -513,12 +531,14 @@ export const COPY_EN: SiteCopy = {
     messageWhatsapp: 'Message on WhatsApp',
   },
   seo: {
-    homeTitle: 'Aluminium Windows, Doors & Glass, Gopalganj | Khushi Aluminium',
+    homeTitle: 'Khushi Aluminium Koini Bazar NH-27',
     homeDescription: 'Aluminium doors, windows, partitions, steel railing, glass work and photo framing in Koini Bazar, Gopalganj. Send your size on WhatsApp or call.',
     workTitle: 'Our work - Aluminium Windows & Doors | Khushi Aluminium, Gopalganj',
     workDescription: 'Browse real window, door, and workshop photographs from Khushi Aluminium in Koini Bazar, Gopalganj.',
     contactTitle: 'Address, Phone & Hours - Khushi Aluminium, Gopalganj',
     contactDescription: 'Address, opening hours, directions, phone numbers, and WhatsApp size enquiry for Khushi Aluminium in Koini Bazar, Gopalganj.',
+    areasTitle: 'Aluminium Work for Gopalganj & Siwan | Khushi Aluminium',
+    areasDescription: 'Aluminium windows, doors, glass and steel railing for people from Manjha, Barauli, Gopalganj, Siwan and nearby. See the route to our Koini Bazar shop on NH 27.',
     notFoundTitle: 'Page not found - Khushi Aluminium',
   },
 };

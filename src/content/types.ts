@@ -167,6 +167,7 @@ export interface SiteCopy {
     readonly unknown: FaqCopy;
     readonly cost: FaqCopy;
     readonly whereQuestion: string;
+    readonly areas: { readonly q: string; readonly a: string };
     readonly photos: FaqCopy;
   };
   readonly cta: {
@@ -286,6 +287,7 @@ export interface SiteCopy {
     readonly shopHeading: string;
     readonly contactHeading: string;
     readonly fiberWork: string;
+    readonly areas: string;
   };
   readonly servicePage: {
     readonly breadcrumbHome: string;
@@ -314,6 +316,15 @@ export interface SiteCopy {
     readonly heading: string;
     readonly lead: string;
   };
+  readonly areasPage: {
+    readonly heading: string;
+    readonly lead: string;
+    readonly districtHeading: string;
+    readonly routeHint: string;
+    readonly routeAria: string;
+    readonly farHeading: string;
+    readonly farSteps: readonly string[];
+  };
   readonly notFound: {
     readonly code: string;
     readonly heading: string;
@@ -328,6 +339,8 @@ export interface SiteCopy {
     readonly workDescription: string;
     readonly contactTitle: string;
     readonly contactDescription: string;
+    readonly areasTitle: string;
+    readonly areasDescription: string;
     readonly notFoundTitle: string;
   };
 }

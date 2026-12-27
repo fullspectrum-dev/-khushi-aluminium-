@@ -1,4 +1,5 @@
 import { BUSINESS, type Locale, type ServiceSlug } from '../content/business.ts';
+import { DISTRICTS } from '../content/areas.ts';
 import { getCopy } from '../content/copy.ts';
 import { GALLERY_PHOTOS, getPhotosForService, type GalleryPhotoMeta } from '../content/gallery.ts';
 import { PHOTO_MANIFEST } from '../content/photo-manifest.ts';
@@ -43,6 +44,10 @@ function photoUrls(baseUrl: string, photos: readonly GalleryPhotoMeta[]): string
   });
 }
 
+/** The two districts the shop takes enquiries from. */
+const areaServed = (locale: Locale) =>
+  DISTRICTS.map((d) => ({ '@type': 'AdministrativeArea', name: `${d.name[locale]}, ${locale === 'hi' ? 'बिहार' : 'Bihar'}` }));
+
 export function buildBusinessJsonLd(baseUrl: string, locale: Locale): Record<string, unknown> {
   const copy = getCopy(locale);
   return {
@@ -65,6 +70,7 @@ export function buildBusinessJsonLd(baseUrl: string, locale: Locale): Record<str
     },
     geo: { '@type': 'GeoCoordinates', latitude: BUSINESS.geo.latitude, longitude: BUSINESS.geo.longitude },
     hasMap: buildMapsPlaceHref(),
+    areaServed: areaServed(locale),
     openingHours: BUSINESS.hours.schema,
     sameAs: [BUSINESS.facebookUrl],
     contactPoint: BUSINESS.contacts.map((c) => ({
@@ -100,7 +106,7 @@ interface PageContent {
 }
 
 function getPageContent(route: ReturnType<typeof parseRoute>): PageContent {
-  const { seo, nav, services } = getCopy(route.locale);
+  const { seo, nav, services, footer } = getCopy(route.locale);
   switch (route.kind) {
     case 'home':
       return { type: 'WebPage', title: seo.homeTitle, description: seo.homeDescription, photos: GALLERY_PHOTOS.filter((p) => p.featured) };
@@ -108,6 +114,8 @@ function getPageContent(route: ReturnType<typeof parseRoute>): PageContent {
       return { type: 'CollectionPage', title: seo.workTitle, description: seo.workDescription, crumb: nav.work, photos: GALLERY_PHOTOS };
     case 'contact':
       return { type: 'ContactPage', title: seo.contactTitle, description: seo.contactDescription, crumb: nav.contact, photos: [] };
+    case 'areas':
+      return { type: 'WebPage', title: seo.areasTitle, description: seo.areasDescription, crumb: footer.areas, photos: [] };
     case 'service': {
       const s = services.items[route.slug];
       return { type: 'WebPage', title: s.seoTitle, description: s.seoDescription, crumb: s.name, photos: getPhotosForService(route.slug), service: route.slug };
@@ -135,7 +143,7 @@ export function getPageMeta(rawPathname: string, baseUrl: string): PageMeta {
       '@id': websiteId(baseUrl),
       url: joinUrl(baseUrl, '/'),
       name: BUSINESS.shortName.en,
-      alternateName: [BUSINESS.shortName.hi, BUSINESS.fullName.en],
+      alternateName: [BUSINESS.shortName.hi, BUSINESS.fullName.en, copy.seo.homeTitle],
       inLanguage: ['hi-IN', 'en-IN'],
       publisher: { '@id': businessId(baseUrl) },
     },
@@ -162,7 +170,7 @@ export function getPageMeta(rawPathname: string, baseUrl: string): PageMeta {
       url: canonicalUrl,
       ...(imageUrls.length > 0 ? { image: imageUrls.slice(0, 5) } : {}),
       provider: { '@id': businessId(baseUrl) },
-      areaServed: { '@type': 'Place', name: BUSINESS.address.line[locale] },
+      areaServed: areaServed(locale),
     });
   }
   if (page.crumb) {

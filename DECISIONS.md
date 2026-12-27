@@ -12,7 +12,8 @@
 ## 2. Site URL and search
 - **Site address:** `scripts/site-url.mjs` picks `NEXT_PUBLIC_SITE_URL`, then Vercel's `VERCEL_PROJECT_PRODUCTION_URL`, then the live address written in that file. Anything that is not a public `https://` address stops the build. An earlier deploy fell back to `http://127.0.0.1:4173`, which told search engines that every page lived on a local computer.
 - **Structured data:** one linked graph per page (shop, website, page, service, breadcrumb), built in `src/lib/seo.ts` from `business.ts`. No ratings, reviews or prices, because the shop has given none.
-- **Place name:** headings and titles say Koini Bazar, Gopalganj, where the shop is. No other towns are listed, because the shop has not confirmed where else it works.
+- **Places:** headings and titles say Koini Bazar, Gopalganj, where the shop is. One page, `/areas`, covers Gopalganj and Siwan districts; each block opens the Google Maps route to the shop. There is no page per town, because Google treats those as doorway spam. The page invites enquiries and does not promise fitting everywhere.
+- **Home title:** "Khushi Aluminium Koini Bazar NH-27", chosen by the owner, in both languages.
 
 ## 3. Single Source of Truth & Anti-Trap Hygiene
 - **Decision:** Store every business fact (names, proprietor names, phone numbers, addresses, coordinates, Google Place ID, opening hours, Facebook URL, signboard statement) strictly inside `src/content/business.ts`. All `tel:` links come from `src/lib/phone.ts` and all WhatsApp links from `src/lib/whatsapp.ts`.

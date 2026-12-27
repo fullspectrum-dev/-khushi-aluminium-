@@ -33,9 +33,13 @@ describe('search engine basics in the built pages', () => {
     }
     const titles = pages.map(({ html }) => pick(html, /<title>([^<]+)/));
     const descriptions = pages.map(({ html }) => pick(html, /name="description" content="([^"]+)"/));
-    expect(new Set(titles).size).toBe(pages.length);
+    // Both home pages carry the title the owner chose.
+    expect(new Set(titles).size).toBe(pages.length - 1);
     expect(new Set(descriptions).size).toBe(pages.length);
-    for (const title of titles) expect(title).toMatch(/Gopalganj|गोपालगंज/);
+    pages.forEach(({ route }, i) => {
+      if (route === '/' || route === '/en') expect(titles[i]).toBe('Khushi Aluminium Koini Bazar NH-27');
+      else expect(titles[i]).toMatch(/Gopalganj|गोपालगंज/);
+    });
   });
 
   it('describes the shop in valid structured data with no reviews or ratings', () => {

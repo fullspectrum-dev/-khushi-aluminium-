@@ -30,7 +30,7 @@ describe('bilingual routing helpers', () => {
     expect(switchLocalePath('/en/contact', 'hi')).toBe('/contact');
   });
 
-  it('enumerates all 18 static bilingual routes', () => {
-    expect(getAllStaticPaths()).toHaveLength(18);
+  it('enumerates all 20 static bilingual routes', () => {
+    expect(getAllStaticPaths()).toHaveLength(20);
   });
 });

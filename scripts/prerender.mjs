@@ -99,9 +99,11 @@ const STATIC_ROUTES = [
   '/',
   '/work',
   '/contact',
+  '/areas',
   '/en',
   '/en/work',
   '/en/contact',
+  '/en/areas',
   ...SERVICE_SLUGS.flatMap((slug) => [`/services/${slug}`, `/en/services/${slug}`]),
 ];
 

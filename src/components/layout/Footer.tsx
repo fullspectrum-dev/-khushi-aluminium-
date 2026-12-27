@@ -3,7 +3,7 @@ import { BUSINESS, getPrimaryContact, type Locale, type ServiceSlug } from '../.
 import { getCopy } from '../../content/copy.ts';
 import { WORDMARK } from '../../content/wordmark.ts';
 import { buildMapsDirectionsHref, buildTelHref } from '../../lib/phone.ts';
-import { contactPath, homePath, servicePath, workKindPath, workPath } from '../../lib/routes.ts';
+import { areasPath, contactPath, homePath, servicePath, workKindPath, workPath } from '../../lib/routes.ts';
 import { buildQuickWhatsappUrl } from '../../lib/whatsapp.ts';
 import { BrandLogo } from '../ui/BrandLogo.tsx';
 import { ChevronDownIcon, FacebookIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from '../ui/Icons.tsx';
@@ -46,6 +46,7 @@ export function Footer({ locale }: { locale: Locale }) {
         <AppLink href={`${servicePath(locale, 'aluminium-windows')}#process`}>{copy.nav.howMade}</AppLink>,
         <AppLink href={`${contactPath(locale)}#workshop`}>{copy.nav.ourWorkshop}</AppLink>,
         <AppLink href={`${contactPath(locale)}#visit`}>{copy.nav.visitShop}</AppLink>,
+        <AppLink href={areasPath(locale)}>{foot.areas}</AppLink>,
       ],
     },
     {
